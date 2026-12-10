@@ -5,3 +5,7 @@ localhost {
 acoelho.dev, www.acoelho.dev {
     reverse_proxy web:80
 }
+
+provenance.pzlabs.tech {
+    reverse_proxy provenance-demo:3000
+}
