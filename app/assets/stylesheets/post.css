@@ -727,19 +727,19 @@ code[class*="language-"] {
   letter-spacing: -0.5px;
 }
 
+/* One grid for all of a card's figure/label pairs: the figure column fits the widest figure ("1,065"), at least
+   48px, so short and long figures stay right-aligned and their labels line up. */
 .post-result-parts {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(48px, max-content) max-content;
+  align-items: baseline;
+  gap: 6px 10px;
   width: fit-content;
   margin: 0 auto;
 }
 
 .post-result-part {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  align-items: baseline;
-  gap: 10px;
+  display: contents;
 }
 
 .post-result-part .post-result-figure {

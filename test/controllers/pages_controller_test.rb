@@ -91,8 +91,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1 + p.post-text", I18n.t("portfolio.provenance_pipeline.subtitle", locale: :en)
     assert_select "table.post-table", 2
     assert_select "table.post-table tbody tr", 18
-    assert_select ".post-result-card", 5
-    assert_select "img.js-zoomable-image, .post-image-placeholder", 6
+    assert_select ".post-result-card", 6
+    assert_select "img.js-zoomable-image, .post-image-placeholder", 10
     assert_select ".translation_missing", 0
   end
 
@@ -104,7 +104,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.post-code-link[href^='http']:not([target='_blank'][rel='noopener'])", 0
     assert_select "a.post-code-link[href^='mailto:']", 1
     assert_select "a.post-code-link[href^='https://www.linkedin.com/'], a.post-code-link[href^='https://wa.me/']", 2
-    assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 7
+    assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 8
+    assert_select "button.doc-button .doc-button-path", text: "docs/install.md:"
     assert_select "button.doc-button .doc-button-path", text: "docs/build-stages.md:"
   end
 
@@ -113,7 +114,25 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#how-built", 0
     assert_select "#plan ~ .post-quote-box.titled .post-text-title", I18n.t("portfolio.provenance_pipeline.how_built_heading", locale: :en)
-    assert_select ".post-result-card .post-result-part", 3
+    assert_select ".post-result-card .post-result-part", 5
+  end
+
+  test "provenance pipeline shows the live demo: its buttons, the video and the screenshots" do
+    demo = "https://provenance.pzlabs.tech"
+    get pages_provenance_pipeline_url(locale: :en)
+    assert_response :success
+    assert_select "button.post-cta-button[data-target=?][data-new-tab='true']", demo, 2
+    assert_select "a.post-code-link[href=?][target='_blank']", demo, 1
+    assert_select ".stack-tag", text: "Docker"
+    assert_select "a[href='#see-it']", 1
+    assert_select "a[href='#status']", 1
+    assert_select "#next", 0
+    assert_select "#see-it ~ video[controls][playsinline][preload='none']" do |videos|
+      assert_match %r{/assets/projects/provenance_pipeline/provenance_pipeline_demo-\w+\.mp4\z}, videos.first["src"]
+      assert_match %r{/assets/projects/provenance_pipeline/provenance_pipeline_demo_poster-\w+\.webp\z}, videos.first["poster"]
+    end
+    assert_select "#see-it ~ img.js-zoomable-image[src*='/screenshots/']", 4
+    assert_select "#status ~ button.post-cta-button", 1
   end
 
   test "provenance pipeline renders in Portuguese" do
