@@ -1,4 +1,4 @@
-import { collectRPSCoin } from 'index';
+import { collectRPSCoin } from 'play';
 import { Animations } from 'logic/animations';
 import { Elements } from 'logic/uiElements';
 

@@ -1,5 +1,5 @@
 pin "application", preload: true
-pin "index"
+pin "play"
 pin "common"
 
 pin "@hotwired/stimulus", to: "stimulus.min.js"

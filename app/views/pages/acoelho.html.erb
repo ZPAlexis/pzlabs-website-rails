@@ -32,8 +32,10 @@
     </script>
     <div class="post-container">
       <h1 class="post-heading title center">acoelho.dev<br><span class="post-heading-subtitle">Portfolio Website</span></h1>
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <p class="post-text center"><%= t('portfolio.acoelho.overview_1') %></p>
+
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
           <p class="post-text"><%= t('portfolio.acoelho.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.acoelho.stack_html') %></p>
@@ -46,26 +48,27 @@
               <div class="stack-tag portfolio">GitHub Actions</div>
             </div>
           </div>
+          <div class="post-overview-actions">
+            <button class="js-animated-button cta-button nav-button social" data-action="navigate" data-target="https://github.com/ZPAlexis/pzlabs-website-rails" data-new-tab="true"><%= image_tag "icons/icon_github_dark.png", class: "button-icon small", alt: "" %><%= t('projects.secondary_github_label') %></button>
+          </div>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.acoelho.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#architecture"><%= t('portfolio.acoelho.architecture') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#concepts"><%= t('portfolio.acoelho.concepts') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#evolution"><%= t('portfolio.acoelho.evolution') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#stack"><%= t('portfolio.acoelho.stack') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#gamification"><%= t('portfolio.acoelho.gamification') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#api"><%= t('portfolio.acoelho.api') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#deployment"><%= t('portfolio.acoelho.deployment') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#design"><%= t('portfolio.acoelho.design') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#timeline"><%= t('portfolio.acoelho.timeline') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#learnings"><%= t('portfolio.acoelho.learnings') %></a></p>
-        </div>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.acoelho.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#architecture"><%= t('portfolio.acoelho.architecture') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#concepts"><%= t('portfolio.acoelho.concepts') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#evolution"><%= t('portfolio.acoelho.evolution') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#stack"><%= t('portfolio.acoelho.stack') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#gamification"><%= t('portfolio.acoelho.gamification') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#api"><%= t('portfolio.acoelho.api') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#deployment"><%= t('portfolio.acoelho.deployment') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#design"><%= t('portfolio.acoelho.design') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#timeline"><%= t('portfolio.acoelho.timeline') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#learnings"><%= t('portfolio.acoelho.learnings') %></a></li>
+          </ol>
+        </nav>
       </div>
 
-      <div class="post-spacing"></div>
-      <p class="post-text"><%= t('portfolio.acoelho.overview_1') %></p>
-      
       <div class="post-spacing-large"></div>
       <h2 class="post-heading" id="architecture"><%= t('portfolio.acoelho.architecture') %></h2>
       <%= image_tag t('portfolio.acoelho.images.architecture'), class: "post-image shadow border js-zoomable-image" %>

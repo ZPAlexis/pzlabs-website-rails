@@ -1,13 +1,10 @@
 import { buttonActions } from 'logic/actions';
-import { mobileNavSelect, positionNavIndicator } from 'logic/mobile-nav';
 import { setupImageLightbox } from 'logic/lightbox';
 
 export const ButtonManager = {
   init() {
     this.setupButtons();
     this.setupAnimatedButtons();
-    this.setupMobileNav();
-    this.setupDropdownMenus();
     this.setupScrollToTop();
     this.setupSectionNav();
     setupImageLightbox();
@@ -51,92 +48,6 @@ export const ButtonManager = {
     });
   },
 
-  setupMobileNav() {
-    const mobileNavButtons = document.querySelectorAll('.js-mobile-nav-button');
-    if (mobileNavButtons.length === 0) return;
-
-    const indicator = document.querySelector('.js-mobile-nav-indicator');
-    const activeButton = document.querySelector('.js-mobile-nav-button.active-tab') || mobileNavButtons[0];
-    if (indicator) indicator.classList.add('no-transition');
-    positionNavIndicator(activeButton);
-    if (indicator) {
-      requestAnimationFrame(() => indicator.classList.remove('no-transition'));
-    }
-
-    mobileNavButtons.forEach((button) => {
-      const handlePressStart = () => {
-        if (button.disabled) return;
-        button.style.setProperty('transition', 'none');
-        button.classList.add('pressed');
-
-        const handlePressEnd = () => {
-          button.style.setProperty('transition', '');
-          button.classList.remove('pressed');
-          window.removeEventListener('pointerup', handlePressEnd);
-          window.removeEventListener('pointercancel', handlePressEnd);
-
-          mobileNavSelect(button);
-          positionNavIndicator(button);
-          this.executeAction(button);
-        };
-
-        window.addEventListener('pointerup', handlePressEnd);
-        window.addEventListener('pointercancel', handlePressEnd);
-      };
-
-      button.addEventListener('pointerdown', handlePressStart);
-    });
-  },
-
-  setupDropdownMenus() {
-    const menuContainers = document.querySelectorAll('.js-header-menu');
-
-    const closeAll = (except = null) => {
-      menuContainers.forEach(container => {
-        const drawer = container.querySelector('.js-header-drawer');
-        const button = container.querySelector('.js-menu-toggle');
-        if (drawer && drawer !== except) {
-          drawer.classList.remove('active');
-          button?.setAttribute('aria-expanded', 'false');
-        }
-      });
-    };
-
-    const handleOutsideClick = (e) => {
-      if (!e.target.closest('.js-header-menu')) {
-        closeAll();
-        document.removeEventListener('click', handleOutsideClick);
-      }
-    };
-
-    menuContainers.forEach(container => {
-      const toggleButton = container.querySelector('.js-menu-toggle');
-      const drawer = container.querySelector('.js-header-drawer');
-
-      if (!toggleButton || !drawer) return;
-
-      toggleButton.addEventListener('click', e => {
-        e.stopPropagation();
-        const isOpen = drawer.classList.toggle('active');
-        toggleButton.setAttribute('aria-expanded', isOpen);
-
-        if (isOpen) {
-          closeAll(drawer);
-          document.addEventListener('click', handleOutsideClick);
-        } else {
-          document.removeEventListener('click', handleOutsideClick);
-        }
-      });
-
-      drawer.addEventListener('click', e => {
-        if (e.target.closest('button')) {
-          closeAll();
-          document.removeEventListener('click', handleOutsideClick);
-        }
-      });
-    });
-  },
-
   setupScrollToTop() {
     const btn = document.querySelector('.js-return-to-top');
     if (!btn) return;
@@ -153,10 +64,12 @@ export const ButtonManager = {
   },
 
   setupSectionNav() {
-    const headings = Array.from(document.querySelectorAll('.post-section .post-heading[id]'));
+    // The page title (a case study's h1) starts the sequence, so the first section can go back up to it.
+    const headings = Array.from(document.querySelectorAll('.post-section .post-heading.title, .post-section .post-heading[id]'));
     if (headings.length === 0) return;
 
-    const sections = headings.map((el) => ({ id: el.id, title: el.textContent.trim(), el }));
+    const firstLine = (el) => (el.innerText || el.textContent).split('\n')[0].trim();
+    const sections = headings.map((el) => ({ id: el.id, title: firstLine(el), el }));
 
     const prevBtn = document.querySelector('.js-prev-section');
     const nextBtn = document.querySelector('.js-next-section');

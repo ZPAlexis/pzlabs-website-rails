@@ -12,7 +12,7 @@
   justify-content: center;
   flex: 1;
   margin: 20px;
-  max-width: var(--max-width-container);
+  max-width: min(var(--max-width-container), calc(100% - 40px));
 }
 
 .about-hero-image-container {
@@ -23,7 +23,7 @@
   align-self: center;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-button);
+  background-color: var(--color-surface);
   border-radius: 9999px;
 }
 
@@ -32,8 +32,7 @@
   height: 100%;
   object-fit: cover;
   border-radius: 9999px;
-  box-shadow: var(--shadow-md) var(--color-button-base-shadow);
-  border: 8px solid var(--color-button);
+  box-shadow: var(--ring-card);
 }
 
 .about-hero-bio-container {
@@ -44,12 +43,12 @@
   padding: 20px;
   justify-content: baseline;
   gap: 20px;
+  max-width: 100%;
 }
 
 .about-bio-name {
-  font-size: var(--font-size-h1);
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  font-size: var(--font-size-title);
+  color: var(--color-heading);
   margin: 0;
   white-space: nowrap;
 }
@@ -68,9 +67,17 @@
   flex-shrink: 0;
 }
 
+/* The bio icons are drawn in gold: show them in neutral grey until Phase 3 */
+.about-bio-title-icon img {
+  filter: grayscale(1) brightness(1.6);
+  opacity: 0.8;
+}
+
 .about-bio-title-text {
-  font-size: var(--font-size-body);
-  font-weight: 400;
+  font-size: var(--font-size-text);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
 }
 
 .about-hero-socials-container {
@@ -119,22 +126,20 @@
 
 .about-text-description {
   font-family: var(--font-family-accent);
-  font-size: var(--font-size-h3);
-  line-height: 150%;
-  letter-spacing: 1px;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
   width: 100%;
 }
 
 .about-text-description span {
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
-  font-weight: bold;
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
 }
 
 .about-text-title {
-  font-size: var(--font-size-h1);
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  font-size: var(--font-size-title);
+  color: var(--color-heading);
   text-align: start;
   width: 100%;
   margin: 0;
@@ -149,6 +154,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  align-self: stretch;
 
   max-width: var(--max-width-container);
 }
@@ -180,34 +186,41 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: 14px;
-  gap: 0px;
+  padding: 20px;
+  gap: 12px;
   box-sizing: border-box;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 
-  background-color: var(--color-button);
-  box-shadow: var(--shadow-md) var(--color-accent);
-  color: var(--color-background);
+  background-color: var(--color-surface);
+  color: var(--color-text);
 
   min-width: 240px;
+  box-shadow: var(--ring-card);
 }
 
 .about-skills-card.emphasis {
-  background-color: var(--color-primary-dark80);
-  box-shadow: inset var(--shadow-spread) var(--color-mobile-nav-shadow);
   color: var(--color-text);
   padding-bottom: 20px;
 }
 
 .about-skills-card.emphasis .about-skills-card-title {
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  color: var(--color-heading);
+}
+
+/* The technology cards: a grid that fills the row. A column is at least 232px, the room the longest label
+   ("Enriquecimento") needs beside its icon: three across on desktop, two on tablets, one on phones. */
+.about-skills-cards-container.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  /* The column above already caps the width. With a max-width here, the browser counts the columns against
+     800px even on narrow screens, and three columns would push the page sideways. */
+  max-width: none;
 }
 
 .about-skills-card.small-card {
-  flex: 0 1 clamp(160px, 30%, 260px);
-  min-width: 160px;
-  max-width: 260px;
+  min-width: 0;
+  padding: 14px 16px;
+  justify-content: center;
 }
 
 .about-skills-card.interests {
@@ -216,19 +229,20 @@
 }
 
 .about-skills-card.extra-gap {
-  gap: 8px;
+  gap: 12px;
 }
 
 .about-skills-tier-title {
-  font-size: var(--font-size-medium);
-  font-weight: bold;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--tracking-label);
   color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
   width: 100%;
   margin-top: 40px;
   margin-bottom: 10px;
+  line-height: var(--leading-small);
 }
 
 .about-section-divider {
@@ -236,8 +250,7 @@
   max-width: var(--max-width-container);
   margin: 40px auto;
   border: none;
-  border-top: 2px solid var(--color-border);
-  opacity: 0.5;
+  border-top: 1px solid var(--color-line-strong);
 }
 
 .about-skills-card.about-quote {
@@ -248,7 +261,7 @@
 .about-skills-card-title-wrapper {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 14px;
   width: 100%;
 }
 
@@ -258,23 +271,46 @@
   width: 38px;
   align-items: center;
   justify-content: center;
-  flex-shrink: 1;
-  min-width: 30px;
+  flex: 0 0 38px;
+  aspect-ratio: 1 / 1;
+}
+
+/* The card icons are drawn dark for light cards: each sits on a small light badge on the dark cards */
+.about-skills-card-icon {
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-button);
+}
+
+.about-skills-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The Solutions icons are drawn in gold: show them in dark grey until Phase 3 */
+.about-skills-card.emphasis .about-skills-card-icon img {
+  filter: grayscale(1) brightness(0.35);
 }
 
 .about-skills-card-title {
-  font-size: var(--font-size-h3);
-  text-transform: uppercase;
-  font-weight: bold;
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-title);
+  color: var(--color-heading);
   width: 100%;
-  line-height: 100%;
-  letter-spacing: 0px;
+  line-height: var(--leading-subtitle);
+  letter-spacing: var(--tracking-title);
+  font-family: var(--font-family-display);
 }
 
 .about-skills-card-title.skills {
-  font-size: clamp(var(--font-size-medium), 2vw, var(--font-size-body));
+  font-size: var(--font-size-text);
   text-transform: none;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-prose);
+  line-height: var(--leading-text);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-bold);
 }
 
 .about-skills-card-title.about-quote {
@@ -282,19 +318,19 @@
 }
 
 .about-skills-card-description {
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-text);
   font-family: var(--font-family-accent);
-  font-weight: 400;
-  letter-spacing: 0.5px;
-  line-height: 140%;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-prose);
+  line-height: var(--leading-text);
   white-space: normal;
   
 }
 
 .about-skills-card-description.about-quote {
-  font-size: var(--font-size-body);
-  font-family: var(--font-family-base);
-  letter-spacing: -1px;
+  font-size: var(--font-size-text);
+  font-family: var(--font-family-sans);
+  font-style: italic;
   max-width: 100%;
   min-height: 0;
 }
@@ -309,12 +345,9 @@
 }
 
 @media (max-width: 720px) {
-  .about-skills-card.small-card {
-    padding: 8px;
-    justify-content: center;
-  }
 
   .about-bio-name {
     align-self: center;
+    font-size: var(--font-size-title);
   }
 }

@@ -159,14 +159,118 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get projects_url(locale: :pt)
     assert_response :success
     assert_select ".project-container:first-child .project-title-text", "Provenance Pipeline"
-    assert_select ".project-container:first-child button[data-target=?]", "/pt/projects/provenance_pipeline"
-    assert_select ".project-container:first-child button[data-target=?]", "https://github.com/ZPAlexis/provenance-pipeline"
+    assert_select ".project-container:first-child a.project-card-link[href=?]", "/pt/projects/provenance_pipeline"
+    assert_select ".project-container:first-child a.project-secondary-link[href=?][target=_blank][aria-label=?]",
+      "https://github.com/ZPAlexis/provenance-pipeline", "Ver o código no GitHub"
+    assert_select ".project-secondary-link[href^='https://github.com/ZPAlexis/'][target=_blank]", 3
+    assert_select ".project-secondary-link[href=?][aria-label=?]", "https://gojiko.app", "Abrir o app JIKO"
+
+    get games_url(locale: :en)
+    assert_select ".project-secondary-link[href^='https://github.com/ZPAlexis/']", 2
   end
 
   test "about links to provenance pipeline in its own locale" do
     get about_url(locale: :pt)
     assert_response :success
-    assert_select "button[data-target=?]", "/pt/projects/provenance_pipeline"
+    assert_select "a.project-card-link[href=?]", "/pt/projects/provenance_pipeline"
     assert_select "#ai ~ p.about-text-description", text: I18n.t("about.ai_4", locale: :pt)
+  end
+
+  test "the header names Alexis, links to Projects, About and Contact, and switches language" do
+    get about_url(locale: :pt)
+    assert_response :success
+    assert_select "header .site-nav-name[href=?]", "/pt", text: "Alexis Coelho"
+    assert_select "header .site-nav-link[href=?]", "/pt/projects", text: "Projetos"
+    assert_select "header .site-nav-link[href=?][aria-current=page]", "/pt/about", text: "Sobre"
+    assert_select "header .site-nav-link[href=?]", "/pt#contact", text: "Contato"
+    assert_select "header .lang-switch-link[href=?]", "/en/about", text: "EN"
+    assert_select "header .lang-switch-link[href=?][aria-current=true]", "/pt/about", text: "PT"
+    assert_select "header a[href=?][target=_blank][rel=noopener]", "https://www.linkedin.com/in/coelhoalexis/", text: "LinkedIn"
+    assert_select "header a.site-nav-github[href=?][target=_blank][rel=noopener][aria-label=?]", "https://github.com/ZPAlexis", "GitHub"
+  end
+
+  test "the header's menu button controls the links, GitHub and LinkedIn, with no bottom bar" do
+    get root_url(locale: :en)
+    assert_response :success
+    assert_select "header button.js-site-menu-toggle[aria-controls=site-menu][aria-expanded=false][aria-label=?]", "Menu"
+    assert_select "header #site-menu .site-nav-link", 3
+    assert_select "header #site-menu a[href=?]", "https://www.linkedin.com/in/coelhoalexis/"
+    assert_select "header #site-menu a[href=?]", "https://github.com/ZPAlexis"
+    assert_select "header .site-nav-actions .lang-switch", 1
+    assert_select "header #site-menu .lang-switch", 0
+    assert_select ".mobile-nav", 0
+  end
+
+  test "the homepage keeps its non-game sections, with no coin game and a contact anchor" do
+    get root_url(locale: :en)
+    assert_response :success
+    assert_select "h1", 1
+    assert_select ".about-focus-container", 3
+    assert_select ".project-container", minimum: 6
+    assert_select "#contact"
+    assert_select ".cover-btn, .play-button, .js-coin-summary, .js-summary-menu-overlay, .game-analytics-section", 0
+    assert_select ".js-cover-text, .auto-text-container", 0
+  end
+
+  test "the footer says how the site was built on every page, and links to the coin game except on /play" do
+    get root_url(locale: :en)
+    assert_select "footer .footer-play", text: /#{Regexp.escape(I18n.t("footer.play_text", locale: :en))}/
+    assert_select "footer a.footer-play-link[href=?]", "/en/play"
+
+    get play_url(locale: :pt)
+    assert_select "footer .footer-play", text: /#{Regexp.escape(I18n.t("footer.play_text", locale: :pt))}/
+    assert_select "footer .footer-play-line", 0
+    assert_select "footer a.footer-play-link", 0
+  end
+
+  test "the footer links to this project's page and its source code, in each language" do
+    get root_url(locale: :pt)
+    assert_select "footer a[href=?]", "/pt/projects/acoelho", text: "Sobre este projeto"
+    assert_select "footer a[href=?][target=_blank]", "https://github.com/ZPAlexis/pzlabs-website-rails", text: "Código-fonte no GitHub"
+    assert_select "footer", text: /Desenvolvido por|Developed by/, count: 0
+  end
+
+  test "play holds the coin game, with its counter just below the header" do
+    get play_url(locale: :en)
+    assert_response :success
+    assert_select "title", "Coin game | Alexis Coelho"
+    assert_select "body.play-page"
+    assert_select "h1.play-title", I18n.t("play.title", locale: :en)
+    assert_select ".play-intro", I18n.t("play.intro", locale: :en)
+    assert_select ".site-subbar .js-coin-summary", 1
+    assert_select "header .js-coin-summary", 0
+    assert_select ".cover-btn", 1
+    assert_select ".fill-bar-section .play-button", 1
+    assert_select ".rock-paper-scissors-section .play-button", 3
+    assert_select ".game-analytics-section .api-total-coins", 1
+    assert_select ".js-summary-menu-overlay", 1
+    assert_select ".translation_missing", 0
+  end
+
+  test "play renders in Portuguese" do
+    get play_url(locale: :pt)
+    assert_response :success
+    assert_select "html[lang=?]", "pt-BR"
+    assert_select "h1.play-title", "Jogo da moeda"
+    assert_select ".translation_missing", 0
+  end
+
+  test "the coin counter appears only on /play" do
+    [ root_url(locale: :en), about_url(locale: :en), projects_url(locale: :en), pages_provenance_pipeline_url(locale: :en) ].each do |url|
+      get url
+      assert_select ".js-coin-summary", 0, "expected no coin counter on #{url}"
+    end
+  end
+
+  test "about's coin game button opens the game on /play" do
+    get about_url(locale: :en)
+    assert_select "button[data-target=?]", "/en/play?openSummary=true"
+  end
+
+  test "pages set no game cookie: only playing does" do
+    [ root_url(locale: :en), play_url(locale: :en), pages_acoelho_url(locale: :en) ].each do |url|
+      get url
+      assert_nil cookies["pzlabs_client_id"], "expected no game cookie after #{url}"
+    end
   end
 end

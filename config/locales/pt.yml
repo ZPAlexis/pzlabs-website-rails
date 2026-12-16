@@ -37,19 +37,30 @@ pt:
       flappy_astronaut:
         title: "Flappy Astronaut | Alexis Coelho"
         description: "Um jogo demo feito em Unity para aplicar conceitos de game-dev e C-sharp. Inspirado em Flappy Bird."
+      play:
+        title: "Jogo da moeda | Alexis Coelho"
+        description: "Cada moeda que você coleta é um evento enviado para a API deste site; as estatísticas abaixo formam um pequeno funil."
   buttons:
     rps_info_url: "https://pt.wikipedia.org/wiki/Pedra,_papel_e_tesoura"
   header:
-    about: "SOBRE"
-    projects: "PROJETOS"
-    home: "INÍCIO"
+    nav_label: "Principal"
+    projects: "Projetos"
+    about: "Sobre"
+    contact: "Contato"
+    language_label: "Idioma"
+    linkedin: "LinkedIn"
+    github: "GitHub"
+    menu_label: "Menu"
   footer:
-    credits: "Desenvolvido por: "
-    credits_2_html: "<a class='footer-small-font bold' href='/pt/projects/acoelho'>Sobre projeto</a> / <a class='footer-small-font bold' href='https://github.com/ZPAlexis'>Código fonte</a>"
-  mobile_nav:
-    home_nav: "Início"
-    projects_nav: "Projetos"
-    about_nav: "Sobre"
+    play_text: "Este site de portfólio foi construído à mão, do zero, e depois aprimorado com o Claude Code."
+    play_invite: "Confira o jogo da moeda da página inicial original:"
+    play_link: "Jogar\u00a0→"
+    about_project: "Sobre este projeto"
+    source_code: "Código-fonte no GitHub"
+  play:
+    title: "Jogo da moeda"
+    intro: "Cada moeda que você coleta é um evento enviado para a API deste site; as estatísticas abaixo formam um pequeno funil."
+    coin_counter_label: "Moedas coletadas"
   summary:
     title_html: "JOGO DA<br>MOEDA"
     tab_you: "VOCÊ"
@@ -88,10 +99,10 @@ pt:
     focus_text_3: "identificar e implementar a abordagem correta para o contexto específico de cada aplicação."
     about_text_bubble: "Oi!"
     about_text_html: "Meu nome é <span>Alexis Coelho</span>, sou <span>Engenheiro GTM</span> transformando necessidades de negócio em soluções prontas para produção, com foco em sistemas de receita e automação de workflows."
-    about_learn_more_btn: "VER MEU PERFIL"
+    about_learn_more_btn: "Ver meu perfil"
     about_projects_title: "Projetos"
     about_projects_description: "Uma lista dos projetos que desenvolvi, de aplicações web em produção a sistemas de gamificação e jogabilidade."
-    learn_more_btn: "SAIBA MAIS"
+    learn_more_btn: "Saiba mais"
     rps_title: "PEDRA PAPEL TESOURA"
     rps_you: "VOCÊ"
     rps_ai: "I.A."
@@ -114,13 +125,15 @@ pt:
     game_analytics_summary_percentage_all: "Você é um deles!"
     game_analytics_summary_percentage_none_html: "Ache todas as 3 moedas<br>para se juntar a eles!"
   projects:
+    secondary_github_label: "Ver o código no GitHub"
+    secondary_jiko_label: "Abrir o app JIKO"
     status:
       coming_soon: "Em Breve"
     back: "Ver Outros Projetos"
     provenance_pipeline_project_description: "Um CRM com governança de IA para buscas de emprego. Cada alteração rastreável, cada decisão humana."
     jiko_project_description: "App web de produtividade para monitorar sessões de foco e ajudar na análise de performance pessoal."
     n8n_whatsapp_project_description: "Uma automação que entrega atualizações de RSS via WhatsApp, com gerenciamento de participantes."
-    acoelho_project_description_html: "<b>Este site!</b><br>Website full-stack para portfólio e demonstração de elementos de gamificação."
+    acoelho_project_description_html: "<b>Este site!</b> Website full-stack para portfólio e demonstração de elementos de gamificação."
     trofy_project_description: "Mobile app de tarefas que gamifica objetivos pessoais para desenvolvimento de bons hábitos."
     bs_project_description: "O segundo jogo demo feito em Unity com uma mecânica no estilo “escolha 1 de 3”. Inspirado em Vampire Survivors."
     fa_project_description: "Um jogo demo feito em Unity para aplicar conceitos de game-dev e C-sharp. Inspirado em Flappy Bird."
@@ -184,8 +197,8 @@ pt:
     ai_3: "O que antes era uma grande quantidade de dados disponíveis publicamente para qualquer pessoa consumir agora está diluído por sistemas preditivos, projetados para detectar, aprender e reproduzir com base em dados existentes. Embora isso torne mais fácil e rápido encontrar informação, também levanta questões preocupantes sobre como esses sistemas são treinados e quais implicações futuras eles podem ter."
     ai_4: "Na prática, isso significa que eu começo todo projeto documentando a ideia e construindo minha própria estrutura, lógica e decisões de design. Só então a IA entra no processo, me ajudando a implementar, refatorar e refinar muito mais rápido do que eu conseguiria sozinho, sob a minha direção e revisão. Ainda lido com a tensão entre autoria, velocidade e controle, mas sempre chego à mesma conclusão: usada com cuidado e método, a IA eleva a qualidade do que eu entrego, sem substituir o raciocínio por trás dele."
     closing: "Obrigado pelo interesse no meu perfil. Se meu histórico, meus projetos, ou qualquer outra coisa te interessou, fique à vontade para enviar um e-mail ou WhatsApp e vamos conversar."
-    projects_btn: "CONHEÇA MEUS PROJETOS"
-    coin_game_btn: "EXPERIMENTE O JOGO DA MOEDA"
+    projects_btn: "Conheça meus projetos"
+    coin_game_btn: "Experimente o jogo da moeda"
     cta: "Entre em contato:"
     cta_projects: "Confira outros projetos:"
   portfolio:
@@ -842,6 +855,7 @@ pt:
       install_btn: "Rode no seu próprio computador"
       closing_1: "O CRM é o palco; a governança é o ator principal. Limites aplicados onde o dado é gravado, cada alteração registrada e cada decisão humana: a camada de que qualquer equipe precisa antes de colocar agentes de IA para trabalhar com os seus dados de receita."
       docs_btn: "Documentação completa no GitHub"
+      docs_card_btn: "Documentação técnica"
       closing_2_html: "Obrigado por conhecer mais sobre o Provenance Pipeline! Se quiser conversar sobre esse assunto, me envie uma mensagem por <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>E-mail</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> ou <a class='post-code-link bg' href='https://wa.me/+5511995873453' target='_blank' rel='noopener'>WhatsApp</a>."
       images:
         banner: "projects/provenance_pipeline/provenance_pipeline_banner.png"

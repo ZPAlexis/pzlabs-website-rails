@@ -5,7 +5,6 @@
  *= require header
  *= require footer
  *= require buttons
- *= require mobile-nav
 
  *= require index
  *= require coinSummary

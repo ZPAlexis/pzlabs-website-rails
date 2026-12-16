@@ -49,6 +49,12 @@ module Api
       assert_not_nil cookies["pzlabs_client_id"]
     end
 
+    test "reading the totals sets no cookie" do
+      get api_metrics_coins_url
+
+      assert_nil cookies["pzlabs_client_id"]
+    end
+
     test "cookie is httponly" do
       post api_record_event_url, params: { eventAction: "boxCoin" }, as: :json
 

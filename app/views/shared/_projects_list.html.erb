@@ -8,9 +8,7 @@
         tags: ["Ruby on Rails", "Python", "Claude API", "MCP"],
         path: pages_provenance_pipeline_path,
         i18n_key: "projects.provenance_pipeline_project_description",
-        short_text: true,
-        secondary_path: "https://github.com/ZPAlexis/provenance-pipeline",
-        secondary_icon: "icons/icon_github_dark.png"
+        links: [ { url: "https://github.com/ZPAlexis/provenance-pipeline", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
     %>
   <% end %>
 
@@ -22,8 +20,7 @@
         tags: ["Ruby on Rails", "PG", "Railway", "GitHub"],
         path: pages_jiko_path,
         i18n_key: "projects.jiko_project_description",
-        secondary_path: "https://gojiko.app",
-        secondary_icon: "projects/jiko/jiko_play_icon.svg"
+        links: [ { url: "https://gojiko.app", icon: "projects/jiko/jiko_play_icon.svg", icon_class: "play-icon", label: t('projects.secondary_jiko_label') } ]
     %>
   <% end %>
 
@@ -35,7 +32,7 @@
         tags: ["N8N", "Evolution API", "WhatsApp", "Docker"],
         path: pages_n8n_whatsapp_path,
         i18n_key: "projects.n8n_whatsapp_project_description",
-        short_text: true
+        links: [ { url: "https://github.com/ZPAlexis/n8n-evolution-whatsapp", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
     %>
   <% end %>
 
@@ -46,7 +43,8 @@
         image_path: "projects/acoelho/acoelho_icon.png",
         tags: ["Ruby on Rails", "Docker", "PostgreSQL", "i18n"],
         path: pages_acoelho_path,
-        i18n_key: "projects.acoelho_project_description_html"
+        i18n_key: "projects.acoelho_project_description_html",
+        links: [ { url: "https://github.com/ZPAlexis/pzlabs-website-rails", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
     %>
   <% end %>
 

@@ -11,7 +11,7 @@
   align-items: center;
   padding: 20px;
   box-sizing: border-box;
-  background-color: var(--color-primary-darker99);
+  background-color: color-mix(in srgb, var(--color-background) 94%, transparent);
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
@@ -34,6 +34,8 @@
   right: 0;
   z-index: 1;
   justify-content: center;
+  background-color: color-mix(in srgb, var(--color-surface-hover) 90%, transparent);
+  border-color: var(--color-line-strong);
 }
 
 .image-lightbox-overlay.zoomed .image-lightbox-close {

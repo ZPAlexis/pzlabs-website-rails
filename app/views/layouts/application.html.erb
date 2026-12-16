@@ -10,11 +10,18 @@
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%# Motion is an enhancement: the load fade runs only on a visible page that allows motion; otherwise content just shows. %>
+    <script nonce="<%= content_security_policy_nonce %>">
+      if (document.visibilityState === "visible" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion-ok");
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
     <%= yield :head %>
 
@@ -28,21 +35,26 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body data-locale="<%= I18n.locale %>"
+  <body class="<%= yield(:body_class) %>"
+        data-locale="<%= I18n.locale %>"
         data-icon-coin-idle="<%= asset_path('icons/coin_idle.gif') %>"
         data-icon-coin-spin="<%= asset_path('icons/coin_spin.gif') %>"
         data-icon-coin-gold="<%= asset_path('icons/coin-gold.svg') %>"
         data-icon-arrow-fill-right="<%= asset_path('icons/arrow-fill-right.svg') %>"
         data-rps-emojis="<%= { rock: asset_path('icons/rock-emoji.png'), paper: asset_path('icons/paper-emoji.png'), scissors: asset_path('icons/scissors-emoji.png') }.to_json %>">
     <%= render "shared/header" %>
+    <% if content_for?(:coin_counter) %>
+      <%# /play only: the coin counter, just below the header on the right %>
+      <div class="site-subbar">
+        <div class="site-subbar-inner"><%= yield :coin_counter %></div>
+      </div>
+    <% end %>
 
     <%= yield %>
     
     <%= render "shared/return_to_top" %>
     <%= render "shared/image_lightbox" %>
     <%= render "shared/footer" %>
-
-    <%= render "shared/mobile_nav" %>
   
     <%= yield :page_specific_js %>
   </body>

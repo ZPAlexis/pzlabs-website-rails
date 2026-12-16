@@ -37,19 +37,30 @@ en:
       flappy_astronaut:
         title: "Flappy Astronaut | Alexis Coelho"
         description: "A demo Unity game to implement game development and C-sharp concepts. Inspired by the game Flappy Bird."
+      play:
+        title: "Coin game | Alexis Coelho"
+        description: "Every coin you collect is an event sent to this site's API; the stats below are a small funnel."
   buttons:
     rps_info_url: "https://en.wikipedia.org/wiki/Rock_paper_scissors"
   header:
-    about: "ABOUT"
-    projects: "PROJECTS"
-    home: "HOME"
+    nav_label: "Main"
+    projects: "Projects"
+    about: "About"
+    contact: "Contact"
+    language_label: "Language"
+    linkedin: "LinkedIn"
+    github: "GitHub"
+    menu_label: "Menu"
   footer:
-    credits: "Developed by: "
-    credits_2_html: "<a class='footer-small-font bold' href='/en/projects/acoelho'>About project</a> / <a class='footer-small-font bold' href='https://github.com/ZPAlexis'>Source code</a>"
-  mobile_nav:
-    home_nav: "Home"
-    projects_nav: "Projects"
-    about_nav: "About"
+    play_text: "This portfolio website was hand-built from the ground up, and later improved with Claude Code."
+    play_invite: "Check out the coin game from the original landing page:"
+    play_link: "Play it\u00a0→"
+    about_project: "About this project"
+    source_code: "Source code on GitHub"
+  play:
+    title: "Coin game"
+    intro: "Every coin you collect is an event sent to this site's API; the stats below are a small funnel."
+    coin_counter_label: "Coins collected"
   summary:
     title_html: "COIN<br>GAME"
     tab_you: "YOU"
@@ -88,10 +99,10 @@ en:
     focus_text_3: "identifying and implementing the correct approach for each application's specific context."
     about_text_bubble: "Hi!"
     about_text_html: "I'm <span>Alexis Coelho</span>, a <span>GTM Engineer</span> turning business requirements into production-ready solutions, with a focus on revenue systems and workflow automation."
-    about_learn_more_btn: "VIEW MY PROFILE"
+    about_learn_more_btn: "View my profile"
     about_projects_title: "Projects"
     about_projects_description: "A list of the projects I built, from production web apps to gamified experiences and gameplay systems."
-    learn_more_btn: "LEARN MORE"
+    learn_more_btn: "Learn more"
     rps_title: "ROCK PAPER SCISSORS"
     rps_you: "YOU"
     rps_ai: "A.I."
@@ -114,13 +125,15 @@ en:
     game_analytics_summary_percentage_all: "You are one of them!"
     game_analytics_summary_percentage_none_html: "Find all 3 coins to join them!"
   projects:
+    secondary_github_label: "View the code on GitHub"
+    secondary_jiko_label: "Open the JIKO app"
     status:
       coming_soon: "Coming Soon"
     back: "Explore Other Projects"
     provenance_pipeline_project_description: "A CRM with governed AI agents for job searching. Every change traceable, every decision human."
     jiko_project_description: "Productivity web app to monitor your focus sessions in real time and track your long-term performance trends."
     n8n_whatsapp_project_description: "An automation engine that delivers  RSS updates via WhatsApp, with participant management."
-    acoelho_project_description_html: "<b>This site!</b><br>Full-stack portfolio website and showcase of gamified elements and experiences."
+    acoelho_project_description_html: "<b>This site!</b> Full-stack portfolio website and showcase of gamified elements and experiences."
     trofy_project_description: "To-do style mobile app that gamifies personal objectives to reinforce the development of good habits."
     bs_project_description: "The second demo Unity game with a “Pick 1 of 3” rogue-like style mechanic. Inspired by the game Vampire Survivors."
     fa_project_description: "A demo Unity game to implement game development and C-sharp concepts. Inspired by the game Flappy Bird."
@@ -184,8 +197,8 @@ en:
     ai_3: "What was once a large amount of data publicly available to be consumed by anyone is now diluted by predictive systems that are designed to detect, learn, and re-produce based existing data. While this makes it easier and faster to find information, it also brings worrying questions on the way these systems are trained and the future implications they could have."
     ai_4: "In practice, this means that I start every project by documenting the idea and building out my own structure, logic and design decisions. Only then does AI come into the process, helping me implement, refactor and polish much faster than I could alone, under my direction and review. I still wrestle with the tension between ownership, speed, and control, but I keep landing in the same place: used carefully and methodically, AI raises the quality of what I ship; it doesn't replace the thinking behind it."
     closing: "Thanks for the interest in my profile. If my background, projects, or anything else here caught your attention, feel free to send an email or WhatsApp, let's talk."
-    projects_btn: "EXPLORE MY PROJECTS"
-    coin_game_btn: "TRY THE COIN GAME"
+    projects_btn: "Explore my projects"
+    coin_game_btn: "Try the coin game"
     cta: "Get in touch:"
     cta_projects: "Explore other projects:"
   portfolio:
@@ -842,6 +855,7 @@ en:
       install_btn: "Run it on your own computer"
       closing_1: "The CRM is the setting; the governance is the point. Limits enforced where the data is written, every change on the record, and every decision human: the layer any team needs before it puts AI agents to work on its revenue data."
       docs_btn: "Full documentation on GitHub"
+      docs_card_btn: "Technical documentation"
       closing_2_html: "Thank you for checking out Provenance Pipeline! If you'd like to talk about this topic, send me a message via <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>Email</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> or <a class='post-code-link bg' href='https://wa.me/+5511995873453' target='_blank' rel='noopener'>WhatsApp</a>."
       images:
         banner: "projects/provenance_pipeline/provenance_pipeline_banner.png"
