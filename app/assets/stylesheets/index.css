@@ -106,127 +106,6 @@
   opacity: 0;
 }
 
-/* Homepage, Phase 1: the intro (photo, headline, one button) */
-.home-intro-section {
-  display: flex;
-  justify-content: center;
-  padding: 72px 20px 56px 20px;
-}
-
-.home-intro-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  width: 100%;
-  max-width: var(--max-width-container);
-}
-
-.home-intro-eyebrow {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-small);
-  color: var(--color-accent);
-  line-height: var(--leading-small);
-  letter-spacing: var(--tracking-text);
-}
-
-.home-intro-title {
-  margin: 0;
-  max-width: 720px;
-  font-size: var(--font-size-title);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--leading-title);
-  color: var(--color-text);
-  letter-spacing: var(--tracking-title);
-  font-family: var(--font-family-display);
-}
-
-.home-intro-title span {
-  color: var(--color-text-strong);
-  font-weight: var(--font-weight-title);
-}
-
-.home-intro-cta {
-}
-
-.about-me-head-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.about-me-head {
-  height: 96px;
-  display: block;
-}
-
-.about-me-chat-bubble-container {
-  display: flex;
-  flex-direction: row;
-}
-
-.about-me-chat-bubble-prism {
-  position: relative;
-  z-index: 1;
-  margin-right: -8px;
-}
-
-.about-me-chat-bubble {
-  position: relative;
-  z-index: 2;
-  background-color: var(--color-button);
-  border-radius: 18px;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-dark);
-  padding: 10px 16px;
-  line-height: var(--leading-small);
-  letter-spacing: var(--tracking-text);
-}
-
-/* Homepage, Phase 1: the three focus items */
-.about-focus-section {
-  display: flex;
-  justify-content: center;
-  padding: 0 20px;
-}
-
-.about-focus-list-container {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  width: 100%;
-  max-width: var(--max-width-container);
-  margin: 24px 0 var(--space-section) 0;
-}
-
-.about-focus-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: var(--padding-card);
-  background-color: var(--color-surface);
-  border-radius: var(--radius-card);
-  box-shadow: var(--ring-card);
-}
-
-.about-focus-title {
-  margin: 0;
-  font-size: var(--font-size-subtitle);
-  line-height: var(--leading-subtitle);
-  color: var(--color-heading);
-  letter-spacing: var(--tracking-title);
-  font-weight: var(--font-weight-title);
-  font-family: var(--font-family-display);
-}
-
-.about-focus-description {
-  font-size: var(--font-size-text);
-  line-height: var(--leading-text);
-  color: var(--color-text);
-  letter-spacing: var(--tracking-prose);
-}
-
 /* Section headings (Projects, Games) */
 .about-projects-section {
   display: flex;
@@ -456,71 +335,22 @@
   font-size: var(--font-size-tag);
 }
 
-/* Contact */
-.cta-section {
-  display: flex;
-  justify-content: center;
-  padding: 0 20px;
-}
-
-.cta-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: var(--max-width-container);
-  margin: var(--space-section) 0 0 0;
-  padding: var(--padding-card);
-  background-color: var(--color-surface);
-  border-radius: var(--radius-card);
-  box-shadow: var(--ring-card);
-}
-
-.cta-container.small {
-  margin: 20px 20px;
-  width: 100%;
-}
-
-.cta-container.center {
-  text-align: center;
-  margin: 80px 20px;
-}
-
-.cta-message {
-  line-height: var(--leading-text);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-heading);
-  font-size: var(--font-size-text);
-  letter-spacing: var(--tracking-prose);
-}
-
-.cta-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-}
-
-.cta-link-row {
+/* A tool's tag: its logo, then its name. The logo is a mask filled with the tag's text colour, so it follows the
+   palette (the files are app/assets/images/icons/tools/, see PagesHelper::TOOL_ICONS). */
+.tool-tag {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  padding-left: 10px;
 }
 
-.cta-link {
-  color: var(--color-accent);
-  line-height: var(--leading-text);
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .cta-link:hover {
-    text-decoration: underline;
-  }
-}
-
-.cta-icon {
-  object-fit: cover;
-  height: 22px;
+.tool-tag-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .game-analytics-section {
@@ -643,14 +473,6 @@
 
   .cover-btn {
     width: 100%;
-  }
-
-  .home-intro-section {
-    padding-top: 40px;
-  }
-
-  .about-focus-list-container {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Phones: the icon sits beside the title; the description and the tags take the card's full width */

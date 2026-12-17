@@ -103,7 +103,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.post-code-link[href^='#{repo}/blob/main/']", 7
     assert_select "a.post-code-link[href^='http']:not([target='_blank'][rel='noopener'])", 0
     assert_select "a.post-code-link[href^='mailto:']", 1
-    assert_select "a.post-code-link[href^='https://www.linkedin.com/'], a.post-code-link[href^='https://wa.me/']", 2
+    assert_select "a.post-code-link[href^='https://www.linkedin.com/']", 1
+    assert_select "a.post-code-link[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
     assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 8
     assert_select "button.doc-button .doc-button-path", text: "docs/install.md:"
     assert_select "button.doc-button .doc-button-path", text: "docs/build-stages.md:"
@@ -201,15 +202,132 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mobile-nav", 0
   end
 
-  test "the homepage keeps its non-game sections, with no coin game and a contact anchor" do
+  test "the homepage's hero says hi, states what Alexis builds, what Alexis is looking for, and leads to About or contact" do
     get root_url(locale: :en)
     assert_response :success
     assert_select "h1", 1
-    assert_select ".about-focus-container", 3
-    assert_select ".project-container", minimum: 6
-    assert_select "#contact"
+    assert_select ".home-hero-bubble", "Hi! I'm Alexis"
+    assert_select ".home-hero-title", I18n.t("home.hero.title", locale: :en)
+    assert_select ".home-hero h1.home-hero-statement", text: /\AI build the systems that generate and manage revenue pipeline/
+    assert_select ".home-hero-statement span", 3
+    assert_select ".home-hero-statement span", "governed AI agents"
+    assert_select ".home-hero-open", text: I18n.t("home.hero.open_to", locale: :en)
+    assert_select ".home-flow[aria-hidden=true] .home-flow-dot", 6
+    assert_select ".home-hero-actions a", 2
+    assert_select ".home-hero-actions a.cta-button.primary[href=?]", "/en/about", text: "View my profile"
+    assert_select ".home-hero-actions a[href=?]", "#contact", text: "Get in touch"
     assert_select ".cover-btn, .play-button, .js-coin-summary, .js-summary-menu-overlay, .game-analytics-section", 0
-    assert_select ".js-cover-text, .auto-text-container", 0
+  end
+
+  test "the app manifest names the site Alexis Coelho, with the face icon" do
+    get pwa_manifest_url(format: :json)
+    assert_response :success
+    manifest = JSON.parse(response.body)
+    assert_equal "Alexis Coelho", manifest["name"]
+    assert_equal "Alexis Coelho", manifest["short_name"]
+    assert_equal I18n.t("meta.description", locale: :en), manifest["description"]
+    assert_equal [ "/icon.png" ], manifest["icons"].map { |icon| icon["src"] }.uniq
+  end
+
+  test "about's opening ends with what Alexis is looking for" do
+    get about_url(locale: :en)
+    assert_select ".about-text-description.about-looking-for", I18n.t("about.looking_for", locale: :en)
+  end
+
+  test "the homepage never writes the email address whole, and its button carries the envelope" do
+    get root_url(locale: :en)
+    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    assert_not_includes response.body, address
+    assert_not_includes response.body, "mailto:"
+    assert_select "#contact a.home-contact-address[data-email-user=?][data-email-domain=?][data-email-show=true]",
+      PagesHelper::CONTACT_EMAIL[:user].reverse, PagesHelper::CONTACT_EMAIL[:domain].reverse
+    assert_select "#contact a.home-contact-address img.button-icon[alt='']", 1
+    assert_select "#contact", text: /Resume on request/, count: 0
+    assert_select "#contact a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
+  end
+
+  test "no page writes the WhatsApp number whole" do
+    [ root_url(locale: :en), about_url(locale: :pt), pages_provenance_pipeline_url(locale: :en),
+      pages_provenance_pipeline_url(locale: :pt) ].each do |url|
+      get url
+      assert_response :success
+      assert_not_includes response.body, PagesHelper::CONTACT_WHATSAPP, url
+      assert_not_includes response.body, "wa.me", url
+    end
+    get about_url(locale: :en)
+    assert_select "button[data-whatsapp=?]", PagesHelper::CONTACT_WHATSAPP.reverse, 2
+  end
+
+  test "the homepage shows the capabilities, the focus cards with their tools and proof, how I work and selected work" do
+    get root_url(locale: :en)
+    assert_select "h2.visually-hidden#focus-title", "What I can do for you"
+    assert_select ".tag-marquee.js-tag-marquee[role=group][aria-label=?]", "Capabilities"
+    assert_select ".tag-marquee-static li.stack-tag", 9
+    assert_select ".tag-marquee-rows .tag-marquee-window", 2
+    assert_select ".tag-marquee-rows .tag-marquee-list:not([aria-hidden]) li.stack-tag", 9
+    assert_select ".tag-marquee-rows .tag-marquee-list[aria-hidden=true] li.stack-tag", 18
+    assert_select ".tag-marquee li", text: /CRM Architecture|Workflow Automation/, count: 0
+
+    assert_select ".home-focus-card", 3
+    assert_select ".home-focus-card:first-child .home-focus-title", "CRM, funnel design and dashboards"
+    assert_select ".home-focus-card:last-child .home-focus-title", "AI processes and agents"
+    assert_select ".home-focus-card .stack-tag", 12
+    assert_select ".home-focus-card:first-child .stack-tag", text: "Salesforce"
+    assert_select ".home-focus-card .tool-tag .tool-tag-icon[style*='icons/tools/']", 12
+    assert_select ".home-focus-card .tool-tag", text: "SQL" do
+      assert_select ".tool-tag-icon[style*='icons/tools/database']"
+    end
+    assert_select ".home-focus-card .stack-tag", text: "JavaScript", count: 0
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/projects/n8n_whatsapp"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/about#background"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/projects/provenance_pipeline#solution"
+    assert_select ".home-focus-card a.home-proof-link[href=?][target=_blank][rel=noopener]", "https://provenance.pzlabs.tech"
+
+    assert_select "h2", text: "Implementation that sticks", count: 0
+    assert_select "h2#process-title + p.home-text", I18n.t("home.process.intro", locale: :en)
+    assert_select ".process-loop .process-step", 4
+    assert_select ".process-loop .process-step svg.process-step-icon[aria-hidden=true]", 4
+    assert_select ".process-band svg.process-step-icon", 1
+    assert_select ".process-loop .process-step-title", text: "Review"
+    assert_select ".process-band .process-step-title", "Document"
+
+    assert_select ".home-section .project-container", 3
+    assert_select ".home-section .project-container:nth-child(1) .project-title-text", "Provenance Pipeline"
+    assert_select ".home-section .project-container:nth-child(2) a.project-card-link[href=?]", "/en/projects/n8n_whatsapp"
+    assert_select ".home-section .project-container:nth-child(3) a.project-card-link[href=?]", "/en/projects/jiko"
+    assert_select "a.home-all-link[href=?]", "/en/projects"
+  end
+
+  test "every tool in the list has its logo" do
+    PagesHelper::TOOLS.values.flatten.each do |tool|
+      icon = PagesHelper::TOOL_ICONS[tool]
+      assert icon, "#{tool} has no logo in PagesHelper::TOOL_ICONS"
+      assert Rails.root.join("app/assets/images/icons/tools/#{icon}.png").exist?, "#{tool}'s logo file is missing"
+    end
+  end
+
+  test "the homepage renders in Portuguese, its links pointing at /pt pages" do
+    get root_url(locale: :pt)
+    assert_response :success
+    assert_select ".home-hero-bubble", "Oi! Sou o Alexis"
+    assert_select ".home-hero-statement span", "arquitetura de CRM"
+    assert_select ".home-hero-open", text: I18n.t("home.hero.open_to", locale: :pt)
+    assert_select ".home-hero-actions a.cta-button.primary[href=?]", "/pt/about", text: "Ver meu perfil"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/pt/about#background"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/pt/projects/provenance_pipeline#solution"
+    assert_select ".home-section .project-container a.project-card-link[href^='/pt/projects/']", 3
+    assert_select "a.home-all-link[href=?]", "/pt/projects"
+    assert_select ".home-section-title#work-title", "Meus projetos"
+  end
+
+  test "the homepage has the same keys in English and Portuguese" do
+    flatten = ->(hash, prefix = nil) do
+      hash.flat_map do |key, value|
+        path = [ prefix, key ].compact.join(".")
+        value.is_a?(Hash) ? flatten.call(value, path) : [ path ]
+      end
+    end
+    assert_equal flatten.call(I18n.t("home", locale: :en)).sort, flatten.call(I18n.t("home", locale: :pt)).sort
   end
 
   test "the footer says how the site was built on every page, and links to the coin game except on /play" do

@@ -174,6 +174,11 @@
   filter: invert(1) brightness(1.15);
 }
 
+/* ...and white on the blue ones, like their text */
+.cta-button.primary img[src*="_dark"] {
+  filter: brightness(0) invert(1);
+}
+
 /* The coin game's 3D buttons, on /play only */
 .gold-button {
   background-color: var(--color-button-gold);

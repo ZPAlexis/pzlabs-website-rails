@@ -132,6 +132,11 @@
   width: 100%;
 }
 
+/* What Alexis is looking for, closing the opening: in white, so it reads as the answer */
+.about-text-description.about-looking-for {
+  color: var(--color-heading);
+}
+
 .about-text-description span {
   color: var(--color-heading);
   font-weight: var(--font-weight-bold);

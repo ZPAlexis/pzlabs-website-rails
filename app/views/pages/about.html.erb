@@ -30,7 +30,7 @@
       <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="mailto:alexis@pzlabs.tech" data-new-tab="true">
         <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>Email
       </button>
-      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://wa.me/+5511995873453" data-new-tab="true">
+      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
         <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>WhatsApp
       </button>
     </div>
@@ -41,6 +41,7 @@
       <p class="about-text-description"><%= t('about.intro_1') %></p>
       <p class="about-text-description"><%= t('about.intro_2') %></p>
       <p class="about-text-description"><%= t('about.intro_3_html') %></p>
+      <p class="about-text-description about-looking-for"><%= t('about.looking_for') %></p>
     </div>
   </section>
 
@@ -432,7 +433,7 @@
       <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="mailto:alexis@pzlabs.tech" data-new-tab="true">
         <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>
       </button>
-      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="https://wa.me/+5511995873453" data-new-tab="true">
+      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
         <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>
       </button>
     </div>

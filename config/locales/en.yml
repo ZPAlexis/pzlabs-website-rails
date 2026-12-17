@@ -75,34 +75,11 @@ en:
     reset_text_btn: "RESET PROGRESS"
     reset_text: "Collect all to unlock"
   index:
-    intro_cover_html: "Solutions"
     coin_collected_text: "Coin Collected!"
-    intro_description: "Tools, automations, and architecture for revenue systems"
-    intro_cover_options:
-      - "Creating"
-      - "Engineering"
-      - "Designing"
-      - "Scoping"
-      - "Researching"
-      - "Mapping"
-      - "Implementing"
-      - "Coding"
-      - "Testing"
-      - "Iterating"
     fill_bar_text_guide: "Fill this bar"
     fill_bar_best_text: "Best Time!"
-    focus_auto_text_1: "Revenue Systems"
-    focus_text_1: "CRM architecture, pipeline logic, and dashboards leadership can commit to."
-    focus_auto_text_2: "Adoption"
-    focus_text_2: "designing systems people actually use, so the data behind the reporting is complete."
-    focus_auto_text_3: "My focus"
-    focus_text_3: "identifying and implementing the correct approach for each application's specific context."
-    about_text_bubble: "Hi!"
-    about_text_html: "I'm <span>Alexis Coelho</span>, a <span>GTM Engineer</span> turning business requirements into production-ready solutions, with a focus on revenue systems and workflow automation."
-    about_learn_more_btn: "View my profile"
     about_projects_title: "Projects"
     about_projects_description: "A list of the projects I built, from production web apps to gamified experiences and gameplay systems."
-    learn_more_btn: "Learn more"
     rps_title: "ROCK PAPER SCISSORS"
     rps_you: "YOU"
     rps_ai: "A.I."
@@ -111,7 +88,6 @@ en:
     rps_win: "You win!"
     rps_lose: "You lose."
     rps_tie: "Tie."
-    cta_text_html: "Have a question or<br>want to chat?<br><br>Get in touch:"
     game_analytics_title: "JOIN THE GAME"
     game_analytics_description_html: "total coins were collected<br>by everyone who played the game"
     tutorial_press_hint: "Press for hints!"
@@ -124,6 +100,58 @@ en:
     game_analytics_summary_coins_3: "You found all 3 coins!"
     game_analytics_summary_percentage_all: "You are one of them!"
     game_analytics_summary_percentage_none_html: "Find all 3 coins to join them!"
+  home:
+    hero:
+      bubble: "Hi! I'm Alexis"
+      title: "GTM Engineer · Revenue Operations"
+      value_html: "I build the systems that generate and manage revenue pipeline: <span>CRM architecture</span>, <span>workflow automation</span> and <span>governed AI agents</span>."
+      open_to: "Open to GTM Engineer, RevOps and Sales Ops roles · Remote"
+      profile_btn: "View my profile"
+      contact_btn: "Get in touch"
+    capabilities:
+      label: "Capabilities"
+      tags: ["Pipeline & Funnel Design", "Revenue Forecasting", "Analytics Dashboards", "Lifecycle Automation", "Waterfall Enrichment", "APIs & Webhooks", "Agents & Governance", "Human-in-the-Loop", "AI Evaluation"]
+    focus:
+      title: "What I can do for you"
+      automation:
+        title: "Business process automation"
+        text: "I find and automate the manual steps that can bottleneck a team, connecting the GTM stack so that data flows correctly between systems and reporting can be trusted."
+        proof_1: "The n8n WhatsApp case study"
+        proof_2: "My consulting work"
+      crm:
+        title: "CRM, funnel design and dashboards"
+        text: "I design the pipeline a revenue team runs on: the stages, the data each stage requires, validation that enforces it, and dashboards that help teams make decisions."
+        proof_1: "Provenance Pipeline, mapped to a revenue team"
+      ai:
+        title: "AI processes and agents"
+        text: "I put AI agents to work inside new and existing systems: scoped permissions, every change traceable, and humans holding the decisions that matter."
+        proof_1: "Provenance Pipeline"
+        proof_2: "Its live demo"
+    process:
+      title: "How I work"
+      intro: "The hard part is rarely the build. It's adoption: getting people to follow the process, so the data behind the reporting is complete. Every system I build follows the same loop:"
+      review:
+        title: "Review"
+        text: "I audit the current process: its stages, the gates between them, and how well the tools' structure matches what people actually do."
+      propose:
+        title: "Propose"
+        text: "I design the fix around the company's own strategy: the workflow stages, the data each one needs, and the automations around them."
+      implement:
+        title: "Implement"
+        text: "I build the systems and workflows around it, and train the teams involved to use them."
+      monitor:
+        title: "Monitor"
+        text: "I track the new process's data and results, and apply improvements based on usage feedback."
+      document:
+        title: "Document"
+        text: "Every change ships with documentation that teams can use for reference and training."
+    work:
+      title: "My projects"
+      all: "All projects"
+    contact:
+      title: "Contact"
+      email_label: "Email"
+      whatsapp: "WhatsApp"
   projects:
     secondary_github_label: "View the code on GitHub"
     secondary_jiko_label: "Open the JIKO app"
@@ -147,6 +175,7 @@ en:
     services: "Solutions"
     intro_1: "I'm Alexis Coelho, a Go-to-Market Engineer focused on building the systems that generate and manage revenue pipeline, for internal and external clients."
     intro_2: "My background spans revenue operations consulting across four countries, technical liaison work between Product and Sales teams, and hands-on full-stack application development."
+    looking_for: "Open to GTM Engineer, Revenue Operations and Sales Operations roles: remote from Brazil (UTC−3), full-time. I want to join a revenue team for the long term and build the systems it runs on."
     intro_3_html: "My career has been focused on CRM architecture, GTM stack integration, and workflow automation. The biggest challenge was never the build, it was adoption: getting people to follow the process so the data behind the reporting is complete."
     services_title: "Solutions"
     intro_4: "These are the categories of solutions that I specialize in:"
@@ -856,7 +885,7 @@ en:
       closing_1: "The CRM is the setting; the governance is the point. Limits enforced where the data is written, every change on the record, and every decision human: the layer any team needs before it puts AI agents to work on its revenue data."
       docs_btn: "Full documentation on GitHub"
       docs_card_btn: "Technical documentation"
-      closing_2_html: "Thank you for checking out Provenance Pipeline! If you'd like to talk about this topic, send me a message via <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>Email</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> or <a class='post-code-link bg' href='https://wa.me/+5511995873453' target='_blank' rel='noopener'>WhatsApp</a>."
+      closing_2_html: "Thank you for checking out Provenance Pipeline! If you'd like to talk about this topic, send me a message via <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>Email</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> or <a class='post-code-link bg' href='#' data-whatsapp='%{whatsapp}' target='_blank' rel='noopener'>WhatsApp</a>."
       images:
         banner: "projects/provenance_pipeline/provenance_pipeline_banner.png"
         icon: "projects/provenance_pipeline/provenance_pipeline_icon.png"

@@ -53,7 +53,7 @@ pt:
     menu_label: "Menu"
   footer:
     play_text: "Este site de portfólio foi construído à mão, do zero, e depois aprimorado com o Claude Code."
-    play_invite: "Confira o jogo da moeda da página inicial original:"
+    play_invite: "Confira a página inicial original com o jogo da moeda:"
     play_link: "Jogar\u00a0→"
     about_project: "Sobre este projeto"
     source_code: "Código-fonte no GitHub"
@@ -75,34 +75,11 @@ pt:
     reset_text_btn: "RESETAR PROGRESSO"
     reset_text: "Colete todas para desbloquear"
   index:
-    intro_cover_html: "Soluções"
     coin_collected_text: "Moeda Coletada!"
-    intro_description: "Ferramentas, automações e arquitetura para sistemas de receita"
-    intro_cover_options:
-      - "Criando"
-      - "Engenhando"
-      - "Desenhando"
-      - "Definindo"
-      - "Pesquisando"
-      - "Mapeando"
-      - "Implementando"
-      - "Programando"
-      - "Testando"
-      - "Iterando"
     fill_bar_text_guide: "Encha a barra"
     fill_bar_best_text: "Melhor Tempo!"
-    focus_auto_text_1: "Sistemas de Receita"
-    focus_text_1: "arquitetura de CRM, lógica de pipeline, e dashboards que sustentam as decisões da liderança."
-    focus_auto_text_2: "Adoção"
-    focus_text_2: "construindo sistemas que as pessoas realmente usam, para que os dados por trás dos relatórios sejam completos."
-    focus_auto_text_3: "Meu foco"
-    focus_text_3: "identificar e implementar a abordagem correta para o contexto específico de cada aplicação."
-    about_text_bubble: "Oi!"
-    about_text_html: "Meu nome é <span>Alexis Coelho</span>, sou <span>Engenheiro GTM</span> transformando necessidades de negócio em soluções prontas para produção, com foco em sistemas de receita e automação de workflows."
-    about_learn_more_btn: "Ver meu perfil"
     about_projects_title: "Projetos"
     about_projects_description: "Uma lista dos projetos que desenvolvi, de aplicações web em produção a sistemas de gamificação e jogabilidade."
-    learn_more_btn: "Saiba mais"
     rps_title: "PEDRA PAPEL TESOURA"
     rps_you: "VOCÊ"
     rps_ai: "I.A."
@@ -111,7 +88,6 @@ pt:
     rps_win: "Você ganhou!"
     rps_lose: "Você perdeu."
     rps_tie: "Empate."
-    cta_text_html: "Tem alguma pergunta ou quer conversar?<br><br>Entre em contato:"
     game_analytics_title: "ENTRE NO JOGO"
     game_analytics_description_html: "moedas foram coletadas no total<br>por todos que participaram do jogo"
     tutorial_press_hint: "Aperte para dicas!"
@@ -124,6 +100,58 @@ pt:
     game_analytics_summary_coins_3: "Você achou todas as 3 moedas!"
     game_analytics_summary_percentage_all: "Você é um deles!"
     game_analytics_summary_percentage_none_html: "Ache todas as 3 moedas<br>para se juntar a eles!"
+  home:
+    hero:
+      bubble: "Oi! Sou o Alexis"
+      title: "GTM Engineer · Revenue Operations"
+      value_html: "Construo os sistemas que geram e gerenciam pipeline de receita: <span>arquitetura de CRM</span>, <span>automação de workflows</span> e <span>governança de agentes de IA</span>."
+      open_to: "Aberto a vagas de GTM Engineer, RevOps e Sales Ops · Remoto"
+      profile_btn: "Ver meu perfil"
+      contact_btn: "Entre em contato"
+    capabilities:
+      label: "Competências"
+      tags: ["Pipeline & Funnel Design", "Revenue Forecasting", "Analytics Dashboards", "Lifecycle Automation", "Waterfall Enrichment", "APIs & Webhooks", "Agents & Governance", "Human-in-the-Loop", "AI Evaluation"]
+    focus:
+      title: "O que posso fazer por você"
+      automation:
+        title: "Automação de processos de negócio"
+        text: "Encontro e automatizo as etapas manuais que podem virar gargalos para um time, conectando a stack de GTM para que dados fluam corretamente entre sistemas e relatórios sejam confiáveis."
+        proof_1: "Estudo de caso n8n WhatsApp"
+        proof_2: "Meu trabalho de consultoria"
+      crm:
+        title: "CRM, design de funil e dashboards"
+        text: "Desenho o pipeline em que um time de receita opera: etapas, dados de que cada estágio precisa para avançar, as validações que garantem isso e dashboards que ajudam os times a tomar decisões."
+        proof_1: "Provenance Pipeline, aplicado a um time de receita"
+      ai:
+        title: "Processos e agentes de IA"
+        text: "Implemento agentes de IA para trabalhar dentro de sistemas novos ou existentes: permissões restritas, alterações rastreáveis e humanos decidindo o que realmente importa."
+        proof_1: "Provenance Pipeline"
+        proof_2: "A demo ao vivo"
+    process:
+      title: "Como eu trabalho"
+      intro: "A parte difícil raramente é construir. É a adoção: fazer as pessoas seguirem o processo, para que os dados por trás dos relatórios estejam completos. Todo sistema que construo segue o mesmo ciclo:"
+      review:
+        title: "Revisão"
+        text: "Faço uma auditoria do processo atual: etapas, critérios entre elas e o quanto a estrutura das ferramentas corresponde ao que as pessoas realmente fazem."
+      propose:
+        title: "Proposta"
+        text: "Desenho a solução em torno da estratégia da própria empresa: etapas do workflow em detalhes, dados de que cada uma precisa e automações ao redor delas."
+      implement:
+        title: "Implementação"
+        text: "Construo os sistemas e workflows propostos e treino os times envolvidos para usá-los."
+      monitor:
+        title: "Monitoramento"
+        text: "Acompanho os dados e resultados do novo processo e aplico melhorias com base no feedback de uso."
+      document:
+        title: "Documentação"
+        text: "Toda mudança acompanha documentação para times usarem como referência e treinamento."
+    work:
+      title: "Meus projetos"
+      all: "Todos os projetos"
+    contact:
+      title: "Contato"
+      email_label: "E-mail"
+      whatsapp: "WhatsApp"
   projects:
     secondary_github_label: "Ver o código no GitHub"
     secondary_jiko_label: "Abrir o app JIKO"
@@ -147,6 +175,7 @@ pt:
     services: "Soluções"
     intro_1: "Meu nome é Alexis Coelho, sou um Engenheiro GTM focado em construir os sistemas que geram e gerenciam pipeline de receita, para clientes internos e externos."
     intro_2: "Minha trajetória inclui consultoria em revenue operations em quatro países, atuação como elo técnico entre times de Produto e Vendas, e desenvolvimento de aplicações full-stack."
+    looking_for: "Aberto a vagas de GTM Engineer, Revenue Operations e Sales Operations: remoto, em tempo integral. Quero fazer parte de um time de receita a longo prazo e construir os sistemas em que ele opera."
     intro_3_html: "Minha carreira tem sido focada em arquitetura de CRM, integração da stack de GTM e automação de workflows. O maior desafio nunca foi a construção, foi a adoção: fazer com que o processo seja seguido para que os dados por trás dos relatórios sejam completos."
     services_title: "Soluções"
     intro_4: "Essas são as categorias de soluções em que atuo:"
@@ -856,7 +885,7 @@ pt:
       closing_1: "O CRM é o palco; a governança é o ator principal. Limites aplicados onde o dado é gravado, cada alteração registrada e cada decisão humana: a camada de que qualquer equipe precisa antes de colocar agentes de IA para trabalhar com os seus dados de receita."
       docs_btn: "Documentação completa no GitHub"
       docs_card_btn: "Documentação técnica"
-      closing_2_html: "Obrigado por conhecer mais sobre o Provenance Pipeline! Se quiser conversar sobre esse assunto, me envie uma mensagem por <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>E-mail</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> ou <a class='post-code-link bg' href='https://wa.me/+5511995873453' target='_blank' rel='noopener'>WhatsApp</a>."
+      closing_2_html: "Obrigado por conhecer mais sobre o Provenance Pipeline! Se quiser conversar sobre esse assunto, me envie uma mensagem por <a class='post-code-link bg' href='mailto:alexis@pzlabs.tech'>E-mail</a>, <a class='post-code-link bg' href='https://www.linkedin.com/in/coelhoalexis/' target='_blank' rel='noopener'>LinkedIn</a> ou <a class='post-code-link bg' href='#' data-whatsapp='%{whatsapp}' target='_blank' rel='noopener'>WhatsApp</a>."
       images:
         banner: "projects/provenance_pipeline/provenance_pipeline_banner.png"
         icon: "projects/provenance_pipeline/provenance_pipeline_icon.png"
