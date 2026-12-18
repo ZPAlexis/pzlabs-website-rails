@@ -1,5 +1,9 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-sans);
   color: var(--color-text);
   background-color: var(--color-background);
 
@@ -13,9 +17,13 @@ body {
   justify-content: flex-start;
 
   transition: background-color 0.15s;
-  
+
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
+  font-weight: var(--font-weight-regular);
 }
 
 body.no-scroll {
@@ -24,15 +32,50 @@ body.no-scroll {
 
 p {
   margin: 0;
-  font-size: var(--font-size-body);
 }
 
 p.small {
   font-size: var(--font-size-small);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
+}
+
+/* Titles and subtitles: white and bold. Emphasis inside prose: bold and white, so it stands out from the grey */
+h1, h2 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--font-weight-title);
+  color: var(--color-heading);
+}
+
+h3 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-subtitle);
+  line-height: var(--leading-subtitle);
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--font-weight-title);
+  color: var(--color-heading);
+}
+
+b, strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-strong);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
 }
 
 .main-container {
@@ -47,19 +90,15 @@ html {
 }
 
 .link {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   color: var(--color-link);
 }
 
 .button-link {
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   color: var(--color-link);
-  box-shadow: var(--shadow-lg)  var(--color-shadow);
-  border: var(--color-border);
-
-  border-style: solid;
-  border-width: 2px;
-  border-radius: 14px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
   padding: 0 20px;
   cursor: pointer;
 }
@@ -89,4 +128,32 @@ html {
 
 .indent {
   padding-left: 30px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Everything respects reduced motion: no smooth scrolling, no animation loops, near-instant transitions.
+   Transitions keep a tiny duration so the scripts that wait on transitionend still run. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

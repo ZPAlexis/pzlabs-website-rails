@@ -7,8 +7,8 @@
     <%= image_tag "projects/trofy/Cover_Trofy.jpg", class: "post-banner-image cover" %>
     <div class="post-container">
       <h1 class="post-heading title center">Trofy</h1>
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
           <p class="post-text"><%= t('portfolio.trofy.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.trofy.stack_html') %></p>
@@ -21,19 +21,20 @@
           </div>
           <p class="post-text"><%= t('portfolio.trofy.inspiration_html') %></p>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.trofy.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#concepts"><%= t('portfolio.trofy.concepts') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#user"><%= t('portfolio.trofy.user') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#stack"><%= t('portfolio.trofy.tech') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#logic"><%= t('portfolio.trofy.logic') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#design"><%= t('portfolio.trofy.design') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#wireframe"><%= t('portfolio.trofy.wireframe') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#roadmap"><%= t('portfolio.trofy.roadmap') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#demo"><%= t('portfolio.trofy.demo') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#learnings"><%= t('portfolio.trofy.learnings') %></a></p>
-        </div>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.trofy.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#concepts"><%= t('portfolio.trofy.concepts') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#user"><%= t('portfolio.trofy.user') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#stack"><%= t('portfolio.trofy.tech') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#logic"><%= t('portfolio.trofy.logic') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#design"><%= t('portfolio.trofy.design') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#wireframe"><%= t('portfolio.trofy.wireframe') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#roadmap"><%= t('portfolio.trofy.roadmap') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#demo"><%= t('portfolio.trofy.demo') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#learnings"><%= t('portfolio.trofy.learnings') %></a></li>
+          </ol>
+        </nav>
       </div>
 
       <div class="post-spacing-large"></div>

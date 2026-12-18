@@ -102,8 +102,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a.post-code-link[href^='#{repo}/blob/main/']", 7
     assert_select "a.post-code-link[href^='http']:not([target='_blank'][rel='noopener'])", 0
-    assert_select "a.post-code-link[href^='mailto:']", 1
-    assert_select "a.post-code-link[href^='https://www.linkedin.com/'], a.post-code-link[href^='https://wa.me/']", 2
+    assert_select "a.post-code-link[data-email-user][data-email-domain]", 1
+    assert_select "a.post-code-link[href^='https://www.linkedin.com/']", 1
+    assert_select "a.post-code-link[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
     assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 8
     assert_select "button.doc-button .doc-button-path", text: "docs/install.md:"
     assert_select "button.doc-button .doc-button-path", text: "docs/build-stages.md:"
@@ -159,14 +160,369 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get projects_url(locale: :pt)
     assert_response :success
     assert_select ".project-container:first-child .project-title-text", "Provenance Pipeline"
-    assert_select ".project-container:first-child button[data-target=?]", "/pt/projects/provenance_pipeline"
-    assert_select ".project-container:first-child button[data-target=?]", "https://github.com/ZPAlexis/provenance-pipeline"
+    assert_select ".project-container:first-child a.project-card-link[href=?]", "/pt/projects/provenance_pipeline"
+    assert_select ".project-container:first-child a.project-secondary-link[href=?][target=_blank][aria-label=?]",
+      "https://github.com/ZPAlexis/provenance-pipeline", "Ver o código no GitHub"
+    assert_select ".project-secondary-link[href^='https://github.com/ZPAlexis/'][target=_blank]", 3
+    assert_select ".project-secondary-link[href=?][aria-label=?]", "https://gojiko.app", "Abrir o app JIKO"
+
+    get games_url(locale: :en)
+    assert_select ".project-secondary-link[href^='https://github.com/ZPAlexis/']", 2
   end
 
   test "about links to provenance pipeline in its own locale" do
     get about_url(locale: :pt)
     assert_response :success
-    assert_select "button[data-target=?]", "/pt/projects/provenance_pipeline"
+    assert_select "a.project-card-link[href=?]", "/pt/projects/provenance_pipeline"
     assert_select "#ai ~ p.about-text-description", text: I18n.t("about.ai_4", locale: :pt)
+  end
+
+  test "the header names Alexis, links to Projects, About and Contact, and switches language" do
+    get about_url(locale: :pt)
+    assert_response :success
+    assert_select "header .site-nav-name[href=?]", "/pt", text: "Alexis Coelho"
+    assert_select "header .site-nav-link[href=?]", "/pt/projects", text: "Projetos"
+    assert_select "header .site-nav-link[href=?][aria-current=page]", "/pt/about", text: "Sobre"
+    assert_select "header .site-nav-link[href=?]", "/pt#contact", text: "Contato"
+    assert_select "header .lang-switch-link[href=?]", "/en/about", text: "EN"
+    assert_select "header .lang-switch-link[href=?][aria-current=true]", "/pt/about", text: "PT"
+    assert_select "header a[href=?][target=_blank][rel=noopener]", "https://www.linkedin.com/in/coelhoalexis/", text: "LinkedIn"
+    assert_select "header a.site-nav-github[href=?][target=_blank][rel=noopener][aria-label=?]", "https://github.com/ZPAlexis", "GitHub"
+  end
+
+  test "the header's menu button controls the links, GitHub and LinkedIn, with no bottom bar" do
+    get root_url(locale: :en)
+    assert_response :success
+    assert_select "header button.js-site-menu-toggle[aria-controls=site-menu][aria-expanded=false][aria-label=?]", "Menu"
+    assert_select "header #site-menu .site-nav-link", 3
+    assert_select "header #site-menu a[href=?]", "https://www.linkedin.com/in/coelhoalexis/"
+    assert_select "header #site-menu a[href=?]", "https://github.com/ZPAlexis"
+    assert_select "header .site-nav-actions .lang-switch", 1
+    assert_select "header #site-menu .lang-switch", 0
+    assert_select ".mobile-nav", 0
+  end
+
+  test "the homepage's hero says hi, states what Alexis builds, what Alexis is looking for, and leads to About or contact" do
+    get root_url(locale: :en)
+    assert_response :success
+    assert_select "h1", 1
+    assert_select ".home-hero-bubble", "Hi! I'm Alexis"
+    assert_select ".home-hero-title", I18n.t("home.hero.title", locale: :en)
+    assert_select ".home-hero h1.home-hero-statement", text: /\AI build the systems that generate and manage revenue pipeline/
+    assert_select ".home-hero-statement span", 3
+    assert_select ".home-hero-statement span", "governed AI agents"
+    assert_select ".home-hero-open", text: I18n.t("home.hero.open_to", locale: :en)
+    assert_select ".home-flow[aria-hidden=true] .home-flow-dot", 6
+    assert_select ".home-hero-actions a", 2
+    assert_select ".home-hero-actions a.cta-button.primary[href=?]", "/en/about", text: "View my profile"
+    assert_select ".home-hero-actions a[href=?]", "#contact", text: "Get in touch"
+    assert_select ".cover-btn, .play-button, .js-coin-summary, .js-summary-menu-overlay, .game-analytics-section", 0
+  end
+
+  test "the app manifest names the site Alexis Coelho, with the face icon" do
+    get pwa_manifest_url(format: :json)
+    assert_response :success
+    manifest = JSON.parse(response.body)
+    assert_equal "Alexis Coelho", manifest["name"]
+    assert_equal "Alexis Coelho", manifest["short_name"]
+    assert_equal I18n.t("meta.description", locale: :en), manifest["description"]
+    assert_equal [ "/icon.png" ], manifest["icons"].map { |icon| icon["src"] }.uniq
+  end
+
+  test "about's hero says what Alexis is looking for, under the photo and bio, once" do
+    get about_url(locale: :en)
+    looking_for = ActionController::Base.helpers.strip_tags(I18n.t("about.looking_for_html", locale: :en))
+    assert_select ".about-hero-container > .about-hero-open", text: looking_for
+    assert_select ".about-hero-open span span", "I want to join a revenue team for the long term and build the systems it runs on."
+    assert_select ".about-hero-open .home-hero-status", 1
+    assert_select ".about-hero-container > .about-hero-links button", 4
+    assert_select ".about-text-description", text: looking_for, count: 0
+    assert_select ".about-bio-title-text", text: I18n.t("home.hero.open_to", locale: :en), count: 0
+  end
+
+  test "the homepage never writes the email address whole, and its button carries the envelope" do
+    get root_url(locale: :en)
+    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    assert_not_includes response.body, address
+    assert_not_includes response.body, "mailto:"
+    assert_select "#contact a.home-contact-address[data-email-user=?][data-email-domain=?][data-email-show=true]",
+      PagesHelper::CONTACT_EMAIL[:user].reverse, PagesHelper::CONTACT_EMAIL[:domain].reverse
+    assert_select "#contact a.home-contact-address img.button-icon[alt='']", 1
+    assert_select "#contact", text: /Resume on request/, count: 0
+    assert_select "#contact a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
+  end
+
+  test "no page writes the email address whole, nor the old one" do
+    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    [ about_url(locale: :en), pages_provenance_pipeline_url(locale: :pt) ].each do |url|
+      get url
+      assert_not_includes response.body, address, url
+      assert_not_includes response.body, "mailto:", url
+      assert_not_includes response.body, "alexis@pzlabs.tech", url
+    end
+    get about_url(locale: :en)
+    assert_select "button[data-email-user=?][data-email-domain=?]", PagesHelper::CONTACT_EMAIL[:user].reverse,
+      PagesHelper::CONTACT_EMAIL[:domain].reverse, 2
+  end
+
+  test "no page writes the WhatsApp number whole" do
+    [ root_url(locale: :en), about_url(locale: :pt), pages_provenance_pipeline_url(locale: :en),
+      pages_provenance_pipeline_url(locale: :pt) ].each do |url|
+      get url
+      assert_response :success
+      assert_not_includes response.body, PagesHelper::CONTACT_WHATSAPP, url
+      assert_not_includes response.body, "wa.me", url
+    end
+    get about_url(locale: :en)
+    assert_select "button[data-whatsapp=?]", PagesHelper::CONTACT_WHATSAPP.reverse, 2
+  end
+
+  test "the homepage shows the capabilities, the focus cards with their tools and proof, how I work and selected work" do
+    get root_url(locale: :en)
+    assert_select "h2.visually-hidden#focus-title", "What I can do for you"
+    assert_select ".tag-marquee.js-tag-marquee[role=group][aria-label=?]", "Capabilities"
+    assert_select ".tag-marquee-static li.stack-tag", 9
+    assert_select ".tag-marquee-rows .tag-marquee-window", 2
+    assert_select ".tag-marquee-rows .tag-marquee-list:not([aria-hidden]) li.stack-tag", 9
+    assert_select ".tag-marquee-rows .tag-marquee-list[aria-hidden=true] li.stack-tag", 18
+    assert_select ".tag-marquee li", text: /CRM Architecture|Workflow Automation/, count: 0
+
+    assert_select ".home-focus-card", 3
+    assert_select ".home-focus-card .home-focus-heading svg.home-focus-icon", 3
+    assert_select ".home-focus-card:first-child .home-focus-title", "CRM, funnel design and dashboards"
+    assert_select ".home-focus-card:last-child .home-focus-title", "AI processes and agents"
+    assert_select ".home-focus-card .stack-tag", 12
+    assert_select ".home-focus-card:first-child .stack-tag", text: "Salesforce"
+    assert_select ".home-focus-card .tool-tag .tool-tag-icon[style*='icons/tools/']", 12
+    assert_select ".home-focus-card .tool-tag", text: "SQL" do
+      assert_select ".tool-tag-icon[style*='icons/tools/database']"
+    end
+    assert_select ".home-focus-card .stack-tag", text: "JavaScript", count: 0
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/projects/n8n_whatsapp"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/about#background"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/en/projects/provenance_pipeline#solution"
+    assert_select ".home-focus-card a.home-proof-link[href=?][target=_blank][rel=noopener]", "https://provenance.pzlabs.tech"
+
+    assert_select "h2", text: "Implementation that sticks", count: 0
+    assert_select "h2#process-title + p.home-text", I18n.t("home.process.intro", locale: :en)
+    assert_select ".process-loop .process-step", 4
+    assert_select ".process-loop .process-step svg.process-step-icon[aria-hidden=true]", 4
+    assert_select ".process-band svg.process-step-icon", 1
+    assert_select ".process-loop .process-step-title", text: "Review"
+    assert_select ".process-band .process-step-title", "Document"
+
+    assert_select ".home-section .project-container", 3
+    assert_select ".home-section .project-container:nth-child(1) .project-title-text", "Provenance Pipeline"
+    assert_select ".home-section .project-container:nth-child(2) a.project-card-link[href=?]", "/en/projects/n8n_whatsapp"
+    assert_select ".home-section .project-container:nth-child(3) a.project-card-link[href=?]", "/en/projects/jiko"
+    assert_select "a.home-all-link[href=?]", "/en/projects"
+  end
+
+  test "every tool in the list has its logo and its link, and the homepage's cards draw from the list" do
+    assert_empty PagesHelper::FOCUS_TOOLS.values.flatten - PagesHelper::TOOLS.values.flatten
+    PagesHelper::TOOLS.values.flatten.each do |tool|
+      icon = PagesHelper::TOOL_ICONS[tool]
+      assert icon, "#{tool} has no logo in PagesHelper::TOOL_ICONS"
+      assert Rails.root.join("app/assets/images/icons/tools/#{icon}.png").exist?, "#{tool}'s logo file is missing"
+      assert_match %r{\Ahttps://}, PagesHelper::TOOL_URLS[tool].to_s, "#{tool} has no link in PagesHelper::TOOL_URLS"
+    end
+  end
+
+  test "the homepage renders in Portuguese, its links pointing at /pt pages" do
+    get root_url(locale: :pt)
+    assert_response :success
+    assert_select ".home-hero-bubble", "Oi! Sou o Alexis"
+    assert_select ".home-hero-statement span", "arquitetura de CRM"
+    assert_select ".home-hero-open", text: I18n.t("home.hero.open_to", locale: :pt)
+    assert_select ".home-hero-actions a.cta-button.primary[href=?]", "/pt/about", text: "Ver meu perfil"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/pt/about#background"
+    assert_select ".home-focus-card a.home-proof-link[href=?]", "/pt/projects/provenance_pipeline#solution"
+    assert_select ".home-section .project-container a.project-card-link[href^='/pt/projects/']", 3
+    assert_select "a.home-all-link[href=?]", "/pt/projects"
+    assert_select ".home-section-title#work-title", "Meus projetos"
+  end
+
+  test "the homepage has the same keys in English and Portuguese" do
+    flatten = ->(hash, prefix = nil) do
+      hash.flat_map do |key, value|
+        path = [ prefix, key ].compact.join(".")
+        value.is_a?(Hash) ? flatten.call(value, path) : [ path ]
+      end
+    end
+    assert_equal flatten.call(I18n.t("home", locale: :en)).sort, flatten.call(I18n.t("home", locale: :pt)).sort
+  end
+
+  test "the footer says how the site was built on every page, and links to the coin game except on /play" do
+    get root_url(locale: :en)
+    assert_select "footer .footer-play", text: /#{Regexp.escape(I18n.t("footer.play_text", locale: :en))}/
+    assert_select "footer a.footer-play-link[href=?]", "/en/play"
+
+    get play_url(locale: :pt)
+    assert_select "footer .footer-play", text: /#{Regexp.escape(I18n.t("footer.play_text", locale: :pt))}/
+    assert_select "footer .footer-play-line", 0
+    assert_select "footer a.footer-play-link", 0
+  end
+
+  test "the footer links to this project's page and its source code, in each language" do
+    get root_url(locale: :pt)
+    assert_select "footer a[href=?]", "/pt/projects/acoelho", text: "Sobre este projeto"
+    assert_select "footer a[href=?][target=_blank]", "https://github.com/ZPAlexis/pzlabs-website-rails", text: "Código-fonte no GitHub"
+    assert_select "footer", text: /Desenvolvido por|Developed by/, count: 0
+  end
+
+  test "play holds the coin game, with its counter just below the header" do
+    get play_url(locale: :en)
+    assert_response :success
+    assert_select "title", "Coin game | Alexis Coelho"
+    assert_select "body.play-page"
+    assert_select "h1.play-title", I18n.t("play.title", locale: :en)
+    assert_select ".play-intro", I18n.t("play.intro", locale: :en)
+    assert_select ".site-subbar .js-coin-summary", 1
+    assert_select "header .js-coin-summary", 0
+    assert_select ".cover-btn", 1
+    assert_select ".fill-bar-section .play-button", 1
+    assert_select ".rock-paper-scissors-section .play-button", 3
+    assert_select ".game-analytics-section .api-total-coins", 1
+    assert_select ".js-summary-menu-overlay", 1
+    assert_select ".translation_missing", 0
+  end
+
+  test "play renders in Portuguese" do
+    get play_url(locale: :pt)
+    assert_response :success
+    assert_select "html[lang=?]", "pt-BR"
+    assert_select "h1.play-title", "Jogo da moeda"
+    assert_select ".translation_missing", 0
+  end
+
+  test "the coin counter appears only on /play" do
+    [ root_url(locale: :en), about_url(locale: :en), projects_url(locale: :en), pages_provenance_pipeline_url(locale: :en) ].each do |url|
+      get url
+      assert_select ".js-coin-summary", 0, "expected no coin counter on #{url}"
+    end
+  end
+
+  test "about's coin game link opens the game on /play" do
+    get about_url(locale: :en)
+    assert_select "a.about-play-link[href=?]", "/en/play", text: /Try the coin game/
+  end
+
+  test "about's Solutions and Technologies follow the homepage and the one list of tools" do
+    get about_url(locale: :en)
+    assert_response :success
+    assert_select ".about-bio-title-icon svg.about-line-icon", 2
+    assert_select "img[src*='_gold']", 0
+
+    assert_select "#services ~ .about-skills-container .about-skills-card.emphasis", 3
+    assert_select ".about-skills-card.emphasis .about-skills-card-title", text: "CRM, funnel design and dashboards"
+    assert_select ".about-skills-card.emphasis svg.about-line-icon", 3
+
+    assert_select ".about-capabilities .stack-tag", I18n.t("home.capabilities.tags", locale: :en).size
+    assert_select ".about-skills-card.small-card", PagesHelper::TOOLS.values.flatten.size
+    assert_select ".about-skills-card.small-card .about-tool-logo[style*='icons/tools/']", PagesHelper::TOOLS.values.flatten.size
+    assert_select ".about-skills-card.small-card.about-link-card[href^='https://'][target=_blank][rel=noopener]",
+      PagesHelper::TOOLS.values.flatten.size
+    assert_select "a.about-link-card[href=?]", "https://modelcontextprotocol.io", text: "MCP"
+    assert_select "a.about-quote.about-link-card[href=?][target=_blank][rel=noopener]", "https://www.youtube.com/watch?v=_L4qauTiCY4"
+    assert_select ".about-skills-tier-title", text: "Infrastructure"
+    assert_select ".about-skills-card-title.skills", text: "Hostinger"
+  end
+
+  test "acoelho.dev follows outline B: the GTM restructure, three decisions and the coin game" do
+    get pages_acoelho_url(locale: :en)
+    assert_response :success
+    ids = %w[architecture concepts evolution restructure stack coin-game deployment design timeline learnings]
+    assert_equal ids.map { |id| "##{id}" }, css_select(".post-contents-link").map { |a| a["href"] }
+    ids.each { |id| assert_select "h2.post-heading##{id}" }
+    assert_select "#restructure ~ ul.post-bullet-list li", minimum: 6
+    assert_select "#stack + p + ol li", 3
+    assert_select "#coin-game ~ ul.post-text > li", 5
+    assert_select "a.post-code-link[href=?]", "/en/play", minimum: 1
+    assert_select "a.post-code-link[href$='app/javascript/play.js']", 1
+    assert_select "a[href*='index.js'], a[href*='#L']", 0
+    assert_select "img[src*='Flow_'], img[src*='Navbar_']", 0
+    assert_select "ol.post-text-large-marker > li", 6
+    # The overview: P1, the box, then how the site came to be (with /play)
+    assert_select ".post-overview + p.post-text a.post-code-link[href=?]", "/en/play"
+    assert_select ".analytics-container + a.post-play-link[href=?]", "/en/play", text: /Try the coin game/
+    assert_select "ol.post-text-large-marker > li:last-child a[href=?]", "/en/about#ai", text: "How I use AI"
+    # The concepts' lead-in comes before their image; Evolution ends on its list, straight into the restructure
+    # (the one text link to it left is Concepts' closing line)
+    assert_select "#concepts + p.post-text + img.post-image"
+    assert_select "p.post-text a[href='#restructure']", 1
+
+    get pages_acoelho_url(locale: :pt)
+    assert_select "a.post-code-link[href=?]", "/pt/play", minimum: 1
+    assert_select "ol.post-text-large-marker > li:last-child a[href=?]", "/pt/about#ai", text: "Como uso IA"
+    assert_select "a.post-code-link[href=?]", "/en/play", 0
+  end
+
+  test "acoelho.dev and About have the same keys in English and Portuguese, and no text is missing" do
+    flatten = ->(hash, prefix = nil) do
+      hash.flat_map do |key, value|
+        path = [ prefix, key ].compact.join(".")
+        value.is_a?(Hash) ? flatten.call(value, path) : [ path ]
+      end
+    end
+    %w[portfolio.acoelho about].each do |scope|
+      assert_equal flatten.call(I18n.t(scope, locale: :en)).sort, flatten.call(I18n.t(scope, locale: :pt)).sort, scope
+    end
+    [ pages_acoelho_url(locale: :en), pages_acoelho_url(locale: :pt), about_url(locale: :en), about_url(locale: :pt),
+      projects_url(locale: :pt) ].each do |url|
+      get url
+      assert_not_includes response.body, "translation missing", url
+      assert_not_includes response.body, "translation_missing", url
+    end
+  end
+
+  test "about's background runs six paragraphs into the quote, and the AI section ends on Provenance Pipeline" do
+    get about_url(locale: :pt)
+    assert_response :success
+    assert_select "#background ~ p.about-text-description", 6
+    assert_select "#background ~ p.about-text-description + a.about-quote", 1
+    assert_select "#services", I18n.t("about.services_title", locale: :pt)
+    assert_select "#services + p", 0
+    assert_select ".about-text-title", text: I18n.t("about.intro_title", locale: :pt)
+    assert_select "a.about-contact-cta.cta-button.primary[href=?]", "/pt#contact", text: "Entre em contato"
+    assert_select "#skills", I18n.t("about.skills_title", locale: :pt)
+    assert_select "#ai", I18n.t("about.ai_title", locale: :pt)
+    assert_select "#ai ~ p.about-text-description:last-of-type a[href=?]", "/pt/projects/provenance_pipeline"
+    assert_select "#background ~ p a[href=?]", "/pt/projects/jiko", 2
+    assert_select "#background ~ p a[href=?]", "/pt/projects/trofy", 1
+    assert_select "#interests ~ p.about-text-description", 3
+    assert_includes response.body, "Fusion 360"
+  end
+
+  test "the Projects and acoelho.dev descriptions drop the gamified framing" do
+    get projects_url(locale: :en)
+    assert_select "meta[name=description][content=?]", "The projects I've built, from revenue systems and automation to products and games."
+    assert_select ".about-projects-description", "The projects I've built, from revenue systems and automation to products and games."
+    assert_select "a.project-card-link[href=?]", "/en/projects/acoelho"
+    assert_select ".project-description-text", text: /structured to showcase my GTM work/
+
+    get pages_acoelho_url(locale: :en)
+    assert_select "meta[name=description][content=?]", "A hand-built portfolio, run like a production product, and structured to showcase my GTM work."
+  end
+
+  test "projects come in three groups, the coin game last" do
+    get projects_url(locale: :en)
+    assert_response :success
+    assert_select ".projects-group-title", 3
+    assert_select "#projects-revenue", "Revenue systems and automation"
+    assert_select "section[aria-labelledby=projects-revenue] .project-container", 2
+    assert_select "section[aria-labelledby=projects-products] a.project-card-link[href=?]", "/en/projects/acoelho"
+    assert_select "section[aria-labelledby=projects-games] .project-container", 3
+    assert_select "section[aria-labelledby=projects-games] .project-container:last-child a.project-card-link[href=?]",
+      "/en/play", text: "Coin game"
+
+    get pages_trofy_url(locale: :en)
+    assert_select "a.project-card-link[href=?]", "/en/play", count: 0
+  end
+
+  test "pages set no game cookie: only playing does" do
+    [ root_url(locale: :en), play_url(locale: :en), pages_acoelho_url(locale: :en) ].each do |url|
+      get url
+      assert_nil cookies["pzlabs_client_id"], "expected no game cookie after #{url}"
+    end
   end
 end

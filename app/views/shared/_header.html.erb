@@ -1,61 +1,47 @@
-<header class="header">
-  <nav class="header-nav">
-    <div class="header-menu-container">
-      <div class="js-header-menu">
-        <button class="js-animated-button js-menu-toggle cta-button nav-button desktop-nav glass-button">
-          <%= image_tag "icons/icon_menu_dark.png", class: "button-icon" %>
-        </button>
+<% linkedin_url = "https://www.linkedin.com/in/coelhoalexis/" %>
+<% github_url = "https://github.com/ZPAlexis" %>
+<% on_projects = request.path.match?(%r{\A/(en|pt)/projects(/|\z)}) %>
+<header class="site-header js-site-header">
+  <nav class="site-nav" aria-label="<%= t('header.nav_label') %>">
+    <%= link_to t('meta.site_name'), root_path, class: "site-nav-name" %>
 
-        <div class="js-header-drawer header-menu-nav-drawer">
-          <button class="js-animated-button cta-button nav-button menu-fix-width text glass-button" data-action="navigate" data-target="<%= root_path %>">
-            <p class="small"><%= t('header.home') %></p>
-            <%= image_tag "icons/icon_right_dark.png", class: "button-icon small" %>
-          </button>  
-        
-          <button class="js-animated-button cta-button nav-button menu-fix-width text glass-button" data-action="navigate" data-target="<%= projects_path %>">
-            <p class="small"><%= t('header.projects') %></p>
-            <%= image_tag "icons/icon_right_dark.png", class: "button-icon small" %>
-          </button>
-          
-          <button class="js-animated-button cta-button nav-button menu-fix-width text glass-button" data-action="navigate" data-target="<%= about_path %>" data-tracking="aboutClick">
-            <p class="small"><%= t('header.about') %></p>
-            <%= image_tag "icons/icon_right_dark.png", class: "button-icon small" %>
-          </button>
-        </div>
+    <%# Desktop: the links and buttons sit inline. Phones: they open from the menu button, as a dropdown. %>
+    <div class="site-menu js-site-menu" id="site-menu">
+      <ul class="site-nav-links">
+        <li><%= link_to t('header.projects'), projects_path, class: "site-nav-link", aria: { current: ("page" if on_projects) } %></li>
+        <li><%= link_to t('header.about'), about_path, class: "site-nav-link", aria: { current: ("page" if current_page?(about_path)) }, data: { tracking: "aboutClick" } %></li>
+        <li><%= link_to t('header.contact'), "#{root_path}#contact", class: "site-nav-link" %></li>
+      </ul>
+
+      <%# Desktop: GitHub is an icon circle beside LinkedIn. In the phone menu it gets its label, side by side with LinkedIn. %>
+      <div class="site-nav-buttons">
+        <%= link_to github_url, class: "cta-button nav-button site-nav-button site-nav-github", target: "_blank", rel: "noopener",
+              aria: { label: t('header.github') }, data: { tracking: "githubClick" } do %>
+          <%= image_tag "icons/icon_github_dark.png", class: "button-icon small", alt: "" %>
+          <span class="site-nav-button-label" aria-hidden="true"><%= t('header.github') %></span>
+        <% end %>
+        <%= link_to t('header.linkedin'), linkedin_url, class: "cta-button primary site-nav-button", target: "_blank", rel: "noopener",
+              data: { tracking: "linkedInClick" } %>
       </div>
     </div>
-    <div class="header-menu-container column">
-      <div class="header-menu-container header-right-controls">
-        <div class="js-header-menu">
-          <button class="js-animated-button js-menu-toggle cta-button language-fix-width nav-button glass-button">
-            <%= image_tag "icons/icon_language_dark.png", class: "button-icon" %>
-            <%= image_tag "icons/icon_down_dark.png", class: "button-icon small" %>
-          </button>
 
-          <div class="js-header-drawer header-menu-nav-drawer">
-            <%= link_to 'EN', url_for(request.params.merge(locale: 'en')), class: "js-animated-button cta-button nav-button glass-button language-fix-width" %>
+    <div class="site-nav-actions">
+      <div class="lang-switch" role="group" aria-label="<%= t('header.language_label') %>">
+        <% I18n.available_locales.each_with_index do |locale, i| %>
+          <% if i > 0 %><span class="lang-switch-divider" aria-hidden="true">|</span><% end %>
+          <%= link_to locale.to_s.upcase, url_for(request.params.merge(locale: locale)),
+                class: "lang-switch-link", lang: t('meta.html_lang', locale: locale),
+                aria: { current: ("true" if locale == I18n.locale) } %>
+        <% end %>
+      </div>
 
-            <%= link_to 'PT', url_for(request.params.merge(locale: 'pt')), class: "js-animated-button cta-button nav-button glass-button language-fix-width" %>
-          </div>
-        </div>
-        <div class="coin-summary-wrapper no-transition">
-          <button class="js-animated-button js-coin-summary coin-summary cta-button fixed-width glass-button hidden">
-            <div class="gold-coin-container">
-              <%= image_tag "icons/coin-gold.svg", class: "summary-icon" %>
-            </div>
-            <div class="js-coin-amount coin-amount"></div>
-          </button>
-        </div>
-      </div>
-      <div class="js-notification-container notification-container closed">
-        <div class="js-notification-close-btn notification-close-btn-container">
-          <button class="notification-close-btn"><%= image_tag "icons/icon_x_dark_thin.png", class: "button-icon small" %></button>
-        </div>
-        <div class="js-notification-text-container" data-translations="<%= t('notifications').to_json %>">
-          <p class="js-notification-title notification-title"></p>
-          <p class="js-notification-description"></p>
-        </div>
-      </div>
+      <button type="button" class="site-nav-toggle js-site-menu-toggle" aria-controls="site-menu" aria-expanded="false"
+              aria-label="<%= t('header.menu_label') %>">
+        <svg class="site-nav-toggle-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path class="site-nav-toggle-open" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="site-nav-toggle-close" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </nav>
 </header>

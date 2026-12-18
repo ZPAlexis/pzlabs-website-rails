@@ -1,28 +1,12 @@
-.fade-up, .fade-right, .fade-left {
-  opacity: 0;
-  transition: opacity .6s ease, transform .6s ease;
+/* Content is visible by default. These classes only add a short, subtle fade as the page loads, and only
+   once the layout's head script has marked a visible page that allows motion (.motion-ok). Nothing waits
+   for a scroll to appear; without the script, or with reduced motion, there is no fade at all. */
+.motion-ok .fade-up, .motion-ok .fade-right, .motion-ok .fade-left, .motion-ok .fade-in {
+  animation: fadeIn var(--duration-fade) ease-out backwards;
 }
 
-.fade-up {
-  transform: translateY(100px);
-}
-
-.fade-right {
-  transform: translateX(-20px);
-}
-
-.fade-left {
-  transform: translateX(20px);
-}
-
-.fade-up.visible, .fade-right.visible, .fade-left.visible {
-  opacity: 1;
-  transform: translateY(0) translateX(0);
-}
-
-.fade-in {
-  opacity: 0;
-  animation: fadeIn 0.5s ease forwards;
+.motion-ok .fade-up {
+  animation-name: fadeUpSubtle;
 }
 
 @keyframes fadeIn {
@@ -31,6 +15,23 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes fadeUpSubtle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .fade-right, .fade-left, .fade-in {
+    animation: none !important;
   }
 }
 

@@ -1,6 +1,9 @@
+<%# The web app manifest: the name and icon a phone uses when someone saves the site to the home screen. The name
+    and description come from the meta.* keys (in English: this route has no locale); the colours match the site's
+    dark background, which /icon.png also uses. %>
 {
-  "name": "PZLabs",
-  "short_name": "PZLabs",
+  "name": <%= raw t('meta.site_name').to_json %>,
+  "short_name": <%= raw t('meta.site_name').to_json %>,
   "icons": [
     {
       "src": "/icon.png",
@@ -17,7 +20,7 @@
   "start_url": "/",
   "display": "standalone",
   "scope": "/",
-  "description": "PZLabs portfolio website.",
-  "theme_color": "#3670FA",
-  "background_color": "#1a202c"
+  "description": <%= raw t('meta.description').to_json %>,
+  "theme_color": "#0c0d0f",
+  "background_color": "#0c0d0f"
 }

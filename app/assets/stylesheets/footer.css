@@ -2,10 +2,10 @@ footer {
   max-width: 1200px;
   min-width: 320px;
   width: 100%;
-  height: 160px;
   display: flex;
   justify-content: center;
   margin-top: 80px;
+  border-top: 1px solid var(--color-line);
 }
 
 .footer-container {
@@ -14,20 +14,65 @@ footer {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 20px 20px 10px 20px;
-  gap: 10px;
+  /* 80px below: the floating section and back-to-top buttons (20px from the bottom, 40px tall) never cover the
+     last line */
+  padding: 32px 20px 80px 20px;
+  gap: 20px;
+}
+
+/* How the site was built, and the one quiet link to the coin game, on its own line */
+.footer-play {
+  font-size: var(--font-size-small);
+  text-align: center;
+  line-height: var(--leading-small);
+  color: var(--color-text-inactive);
+  letter-spacing: var(--tracking-text);
+}
+
+.footer-play-line {
+  display: block;
+  margin-top: 4px;
+}
+
+.footer-play-link {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .footer-play-link:hover {
+    text-decoration: underline;
+  }
 }
 
 .footer-small-font {
-  font-size: var(--font-size-xsmall);
+  font-size: var(--font-size-small);
   text-align: center;
-  line-height: 150%;
+  line-height: var(--leading-small);
   color: var(--color-text-inactive);
   margin: 0;
+  letter-spacing: var(--tracking-text);
 }
 
 .footer-small-font.bold {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
+}
+
+a.footer-small-font {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  a.footer-small-font:hover {
+    color: var(--color-heading);
+  }
+}
+
+.footer-separator {
+  margin: 0 6px;
 }
 
 .footer-line {
@@ -39,8 +84,3 @@ footer {
   opacity: 0.2;
 }
 
-@media (max-width: 720px) {
-  .footer-container {
-    padding-bottom: 80px;
-  }
-}

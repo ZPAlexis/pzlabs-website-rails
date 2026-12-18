@@ -1,57 +1,58 @@
+<%# skip: leaves one project out (a case study's own); only: shows just those projects (the homepage's selection, the
+    Projects page's groups). The order is the Projects page's group order. %>
+<% show = ->(key) { local_assigns[:skip] != key && (local_assigns[:only].nil? || local_assigns[:only].include?(key)) } %>
 <div class="projects-container">
 
   <%# Provenance Pipeline %>
-  <% unless local_assigns[:skip] == "provenance_pipeline" %>
+  <% if show.("provenance_pipeline") %>
     <%= render "shared/project_card",
         title: t('portfolio.provenance_pipeline.title'),
         image_path: "projects/provenance_pipeline/provenance_pipeline_icon.png",
         tags: ["Ruby on Rails", "Python", "Claude API", "MCP"],
         path: pages_provenance_pipeline_path,
         i18n_key: "projects.provenance_pipeline_project_description",
-        short_text: true,
-        secondary_path: "https://github.com/ZPAlexis/provenance-pipeline",
-        secondary_icon: "icons/icon_github_dark.png"
-    %>
-  <% end %>
-
-  <%# Jiko %>
-  <% unless local_assigns[:skip] == "jiko" %>
-    <%= render "shared/project_card",
-        title: "JIKO App",
-        image_path: "projects/jiko/jiko_icon.png",
-        tags: ["Ruby on Rails", "PG", "Railway", "GitHub"],
-        path: pages_jiko_path,
-        i18n_key: "projects.jiko_project_description",
-        secondary_path: "https://gojiko.app",
-        secondary_icon: "projects/jiko/jiko_play_icon.svg"
+        links: [ { url: "https://github.com/ZPAlexis/provenance-pipeline", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
     %>
   <% end %>
 
   <%# N8N WhatsApp %>
-  <% unless local_assigns[:skip] == "n8n_whatsapp" %>
+  <% if show.("n8n_whatsapp") %>
     <%= render "shared/project_card",
         title: t('portfolio.n8n_whatsapp.title'),
         image_path: "projects/n8n_whatsapp/n8n_whatsapp_icon.png",
         tags: ["N8N", "Evolution API", "WhatsApp", "Docker"],
         path: pages_n8n_whatsapp_path,
         i18n_key: "projects.n8n_whatsapp_project_description",
-        short_text: true
+        links: [ { url: "https://github.com/ZPAlexis/n8n-evolution-whatsapp", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
+    %>
+  <% end %>
+
+  <%# Jiko %>
+  <% if show.("jiko") %>
+    <%= render "shared/project_card",
+        title: "JIKO App",
+        image_path: "projects/jiko/jiko_icon.png",
+        tags: ["Ruby on Rails", "PG", "Railway", "GitHub"],
+        path: pages_jiko_path,
+        i18n_key: "projects.jiko_project_description",
+        links: [ { url: "https://gojiko.app", icon: "projects/jiko/jiko_play_icon.svg", icon_class: "play-icon", label: t('projects.secondary_jiko_label') } ]
     %>
   <% end %>
 
   <%# acoelho.dev %>
-  <% unless local_assigns[:skip] == "acoelho" %>
+  <% if show.("acoelho") %>
     <%= render "shared/project_card",
         title: "acoelho.dev",
         image_path: "projects/acoelho/acoelho_icon.png",
         tags: ["Ruby on Rails", "Docker", "PostgreSQL", "i18n"],
         path: pages_acoelho_path,
-        i18n_key: "projects.acoelho_project_description_html"
+        i18n_key: "projects.acoelho_project_description_html",
+        links: [ { url: "https://github.com/ZPAlexis/pzlabs-website-rails", icon: "icons/icon_github_dark.png", label: t('projects.secondary_github_label') } ]
     %>
   <% end %>
 
   <%# Trofy %>
-  <% unless local_assigns[:skip] == "trofy" %>
+  <% if show.("trofy") %>
     <%= render "shared/project_card", 
         title: "Trofy", 
         image_path: "projects/trofy/Trofy_AppIcon.png", 
@@ -62,11 +63,24 @@
   <% end %>
 
   <%# Unity Games %>
-  <%= render "shared/project_card", 
-      title: t('projects.game_projects_title'),
-      image_path: "projects/unity_games/unity_games_icon.png", 
-      tags: ["C#", "Unity"], 
-      path: games_path, 
-      i18n_key: "projects.game_projects_description" 
-  %>
+  <% if show.("games") %>
+    <%= render "shared/project_card", 
+        title: t('projects.game_projects_title'),
+        image_path: "projects/unity_games/unity_games_icon.png", 
+        tags: ["C#", "Unity"], 
+        path: games_path, 
+        i18n_key: "projects.game_projects_description" 
+    %>
+  <% end %>
+
+  <%# The coin game, on /play: only where it's asked for by name (the Projects page's games group) %>
+  <% if local_assigns[:only]&.include?("play") %>
+    <%= render "shared/project_card",
+        title: t('play.title'),
+        image_path: "icons/coin-gold.svg",
+        tags: ["JavaScript", "PostgreSQL"],
+        path: play_path,
+        i18n_key: "projects.play_project_description"
+    %>
+  <% end %>
 </div>

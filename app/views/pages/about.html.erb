@@ -1,43 +1,46 @@
 <main class="main-container">
+  <%# The hero, in the page's column: the photo and the bio side by side (stacked on phones), then what Alexis is
+      looking for (with the homepage's pulsing marker), then the ways to get in touch %>
   <section class="about-hero-section">
     <div class="about-hero-container">
-      <div class="about-hero-image-container not-selectable">
-        <%= image_tag "zero.png", class: "about-hero-image" %>
-      </div>
-      <div class="about-hero-bio-container">
-        <h1 class="about-bio-name">Alexis Coelho</h1>
-        <div class="about-bio-title-container">
-          <div class="about-bio-title-icon not-selectable"><%= image_tag "icons/icon_info_gold.png", class: "icon" %></div>
-          <div class="about-bio-title-text"><%= t('about.bio_role') %></div>
+      <div class="about-hero-main">
+        <div class="about-hero-image-container not-selectable">
+          <%= image_tag "zero.png", class: "about-hero-image" %>
         </div>
-        <div class="about-bio-title-container">
-          <div class="about-bio-title-icon not-selectable"><%= image_tag "icons/icon_home_gold.png", class: "icon" %></div>
-          <div class="about-bio-title-text"><%= t('about.bio_location') %></div>
-        </div>
-        <div class="about-bio-title-container">
-          <div class="about-bio-title-icon not-selectable"><%= image_tag "icons/icon_clock_gold.png", class: "icon" %></div>
-          <div class="about-bio-title-text"><%= t('about.bio_availability') %></div>
+        <div class="about-hero-bio-container">
+          <h1 class="about-bio-name">Alexis Coelho</h1>
+          <div class="about-bio-title-container">
+            <div class="about-bio-title-icon"><%= line_icon(:role, class: "about-line-icon") %></div>
+            <div class="about-bio-title-text"><%= t('about.bio_role') %></div>
+          </div>
+          <div class="about-bio-title-container">
+            <div class="about-bio-title-icon"><%= line_icon(:location, class: "about-line-icon") %></div>
+            <div class="about-bio-title-text"><%= t('about.bio_location') %></div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="about-hero-socials-container">
-      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://github.com/zpalexis" data-new-tab="true" data-tracking="gitHubClick">
-        <%= image_tag "icons/icon_github_dark.png", class: "button-icon" %>GitHub
-      </button>
-      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://www.linkedin.com/in/coelhoalexis/" data-new-tab="true" data-tracking="linkedInClick">
-        <%= image_tag "icons/icon_linkedin_dark.png", class: "button-icon" %>LinkedIn
-      </button>
-      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="mailto:alexis@pzlabs.tech" data-new-tab="true">
-        <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>Email
-      </button>
-      <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://wa.me/+5511995873453" data-new-tab="true">
-        <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>WhatsApp
-      </button>
+      <p class="about-hero-open"><span class="home-hero-status" aria-hidden="true"></span><span><%= t('about.looking_for_html') %></span></p>
+      <div class="about-hero-links">
+        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://github.com/zpalexis" data-new-tab="true" data-tracking="gitHubClick">
+          <%= image_tag "icons/icon_github_dark.png", class: "button-icon" %>GitHub
+        </button>
+        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://www.linkedin.com/in/coelhoalexis/" data-new-tab="true" data-tracking="linkedInClick">
+          <%= image_tag "icons/icon_linkedin_dark.png", class: "button-icon" %>LinkedIn
+        </button>
+        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="#" data-email-user="<%= email_data[:email_user] %>" data-email-domain="<%= email_data[:email_domain] %>" data-new-tab="true">
+          <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>Email
+        </button>
+        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
+          <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>WhatsApp
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="about-text-section fade-up">
+  <section class="about-text-section about-opening fade-up">
     <div class="about-text-container">
+      <%# The opening's greeting, a title like the sections below (it stays out of the floating section buttons) %>
+      <h2 class="about-text-title post-heading"><%= t('about.intro_title') %></h2>
       <p class="about-text-description"><%= t('about.intro_1') %></p>
       <p class="about-text-description"><%= t('about.intro_2') %></p>
       <p class="about-text-description"><%= t('about.intro_3_html') %></p>
@@ -47,34 +50,18 @@
   <section class="about-text-section post-section fade-up">
     <div class="about-text-container">
       <h1 class="about-text-title post-heading" id="services"><%= t('about.services_title') %></h1>
-      <p class="about-text-description"><%= t('about.intro_4') %></p>
       <div class="about-skills-container stacked">
         <div class="about-skills-cards-container stacked">
-          <%# Revenue Systems %>
-          <div class="about-skills-card emphasis extra-gap fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_systems.png", class: "icon" %></div>
-              <div class="about-skills-card-title"><%= t('about.intro_services_title_1') %></div>
+          <%# The homepage's three focus areas, from the same keys, with the same line icons' style %>
+          <% PagesHelper::FOCUS_AREAS.each do |area| %>
+            <div class="about-skills-card emphasis extra-gap fade-up">
+              <div class="about-skills-card-title-wrapper">
+                <div class="about-skills-card-icon is-line"><%= line_icon(area, class: "about-line-icon") %></div>
+                <div class="about-skills-card-title"><%= t("home.focus.#{area}.title") %></div>
+              </div>
+              <div class="about-skills-card-description"><%= t("home.focus.#{area}.text") %></div>
             </div>
-            <div class="about-skills-card-description"><%= t('about.intro_services_description_1') %></div>
-          </div>
-
-          <%# Automations & Integrations %>
-          <div class="about-skills-card emphasis extra-gap fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_automation.png", class: "icon" %></div>
-              <div class="about-skills-card-title"><%= t('about.intro_services_title_2') %></div>
-            </div>
-            <div class="about-skills-card-description"><%= t('about.intro_services_description_2') %></div>
-          </div>
-
-          <div class="about-skills-card emphasis extra-gap fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_website.png", class: "icon" %></div>
-              <div class="about-skills-card-title"><%= t('about.intro_services_title_3') %></div>
-            </div>
-            <div class="about-skills-card-description"><%= t('about.intro_services_description_3') %></div>
-          </div>
+          <% end %>
         </div>
       </div>
     </div>
@@ -84,17 +71,10 @@
     <div class="about-text-container">
       <h1 class="about-text-title post-heading" id="projects"><%= t('index.about_projects_title') %></h1>
       <p class="about-text-description"><%= t('index.about_projects_description') %></p>
+      <%= render "shared/projects_list" %>
+      <%# The coin game: a small link to /play, right under the projects %>
+      <%= link_to play_path, class: "home-proof-link about-play-link" do %><%= t('about.coin_game_btn') %><span class="home-proof-arrow" aria-hidden="true">→</span><% end %>
     </div>
-  </section>
-
-  <section class="projects-section">
-    <%= render "shared/projects_list" %>
-  </section>
-
-  <section class="about-text-section fade-up">
-    <button class="js-animated-button cta-button nav-button social" data-action="navigate" data-target="/?openSummary=true">
-      <%= image_tag "icons/coin_idle.gif", class: "button-icon" %><%= t('about.coin_game_btn') %>
-    </button>
   </section>
 
   <section class="about-text-section post-section fade-up">
@@ -102,241 +82,33 @@
       <h1 class="about-text-title post-heading" id="skills"><%= t('about.skills_title') %></h1>
       <p class="about-text-description"><%= t('about.intro_5') %></p>
       <div class="about-skills-container">
-        <div class="about-skills-tier-title fade-up"><%= t('about.skills_category_infrastructure') %></div>
-        <div class="about-skills-cards-container">
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_api_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">APIs</div>
-            </div>
-          </div>
+        <%# The capabilities: the homepage's list, still %>
+        <div class="about-skills-tier-title fade-up"><%= t('home.capabilities.label') %></div>
+        <ul class="about-capabilities fade-up">
+          <% t('home.capabilities.tags').each do |capability| %>
+            <li class="stack-tag"><%= capability %></li>
+          <% end %>
+        </ul>
 
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_claude_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Claude API</div>
-            </div>
+        <%# The tools: the site's one list (PagesHelper::TOOLS), group by group. Each card shows the tool's logo and
+            leads to its site or docs (PagesHelper::TOOL_URLS) in a new tab, with the project cards' hover and press. %>
+        <% PagesHelper::TOOLS.each do |group, tools| %>
+          <div class="about-skills-tier-title fade-up"><%= t("about.tools.#{group}") %></div>
+          <div class="about-skills-cards-container skills-grid">
+            <% tools.each do |tool| %>
+              <%= link_to PagesHelper::TOOL_URLS.fetch(tool), class: "about-skills-card small-card about-link-card fade-up",
+                    target: "_blank", rel: "noopener" do %>
+                <div class="about-skills-card-title-wrapper">
+                  <div class="about-skills-card-icon not-selectable"><%= tool_logo(tool, class: "about-tool-logo") %></div>
+                  <div class="about-skills-card-title skills"><%= tool %></div>
+                  <svg class="project-card-arrow about-link-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </div>
+              <% end %>
+            <% end %>
           </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_mcp_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">MCP</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_n8n_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">N8N</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_zapier_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Zapier</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_docker_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Docker</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_cicd_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">CI/CD</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_pg_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">PostgreSQL</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_hostinger_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Hostinger</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_railway_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Railway</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_cloudflare_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Cloudflare</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_tdd_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">TDD</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_language_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">i18n</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-skills-tier-title fade-up"><%= t('about.skills_category_operations') %></div>
-        <div class="about-skills-cards-container">
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_salesforce_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Salesforce</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_hubspot_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">HubSpot</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_outreach_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Outreach</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_clay_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Clay</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_crm_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_crm_architecture') %></div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_enrichment_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_data_enrichment') %></div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_funnel_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_pipeline_design') %></div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_forecasting_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_revenue_forecasting') %></div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_kpis_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_kpis') %></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-skills-tier-title fade-up"><%= t('about.skills_category_languages') %></div>
-        <div class="about-skills-cards-container">
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_rails_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Ruby on Rails</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_python_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Python</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_js_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">JavaScript</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_node_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Node.js</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_html_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">HTML5</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_css_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">CSS3</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_csharp_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">C#</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-skills-tier-title fade-up"><%= t('about.skills_category_design') %></div>
-        <div class="about-skills-cards-container">
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_figma_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Figma</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_unity_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills">Unity</div>
-            </div>
-          </div>
-
-          <div class="about-skills-card small-card fade-up">
-            <div class="about-skills-card-title-wrapper">
-              <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_prototype_dark.png", class: "icon" %></div>
-              <div class="about-skills-card-title skills"><%= t('about.intro_prototyping') %></div>
-            </div>
-          </div>
-        </div>
+        <% end %>
       </div>
     </div>
   </section>
@@ -344,22 +116,25 @@
   <section class="about-text-section post-section fade-up">
     <div class="about-text-container">
       <h1 class="about-text-title post-heading" id="background"><%= t('about.background_title') %></h1>
+      <%# Six paragraphs; the last leads straight into the quote's card %>
       <p class="about-text-description"><%= t('about.background_1') %></p>
-      <p class="about-text-description"><%= t('about.background_2') %></p>
+      <p class="about-text-description"><%= t('about.background_2_html') %></p>
       <p class="about-text-description"><%= t('about.background_3_html') %></p>
       <p class="about-text-description"><%= t('about.background_4') %></p>
       <p class="about-text-description"><%= t('about.background_5_html') %></p>
       <p class="about-text-description"><%= t('about.background_6_html') %></p>
-      <p class="about-text-description"><%= t('about.background_7_html') %></p>
-      <p class="about-text-description"><%= t('about.background_8') %></p>
-      <p class="about-text-description"><%= t('about.background_9') %></p>
-      <div class="about-skills-card about-quote fade-up">
+      <%# The quote: its card leads to the scene on YouTube (a new tab), like the technology cards lead to their sites %>
+      <%= link_to "https://www.youtube.com/watch?v=_L4qauTiCY4", class: "about-skills-card about-quote about-link-card fade-up",
+            target: "_blank", rel: "noopener" do %>
         <div class="about-skills-card-title-wrapper">
-          <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_quote_dark.png", class: "icon" %></div>
+          <div class="about-skills-card-icon not-selectable"><%= image_tag "icons/icon_quote_dark.png", class: "icon", alt: "" %></div>
           <div class="about-skills-card-title about-quote"><%= t('about.background_quote_title') %></div>
+          <svg class="project-card-arrow about-link-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
         </div>
         <div class="about-skills-card-description about-quote"><%= t('about.background_quote') %></div>
-      </div>
+      <% end %>
     </div>
   </section>
 
@@ -370,6 +145,7 @@
       <p class="about-text-description"><%= t('about.ai_2') %></p>
       <p class="about-text-description"><%= t('about.ai_3') %></p>
       <p class="about-text-description"><%= t('about.ai_4') %></p>
+      <p class="about-text-description"><%= t('about.ai_5_html') %></p>
     </div>
   </section>
 
@@ -378,6 +154,7 @@
       <h1 class="about-text-title post-heading" id="interests"><%= t('about.interests_title') %></h1>
       <p class="about-text-description"><%= t('about.interests_1') %></p>
       <p class="about-text-description"><%= t('about.interests_2') %></p>
+      <p class="about-text-description"><%= t('about.interests_3') %></p>
 
       <div class="about-skills-cards-container">
         <div class="about-skills-card interests fade-up">
@@ -418,6 +195,8 @@
   <section class="about-text-section fade-up">
     <div class="about-text-container">
       <p class="about-text-description"><%= t('about.closing') %></p>
+      <%# Back to the homepage's contact details (the homepage hero's "Get in touch") %>
+      <%= link_to t('home.hero.contact_btn'), "#{root_path}#contact", class: "cta-button primary about-contact-cta" %>
     </div> 
   </section>
 
@@ -429,10 +208,10 @@
       <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="https://www.linkedin.com/in/coelhoalexis/" data-new-tab="true" data-tracking="linkedInClick">
         <%= image_tag "icons/icon_linkedin_dark.png", class: "button-icon" %>
       </button>
-      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="mailto:alexis@pzlabs.tech" data-new-tab="true">
+      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="#" data-email-user="<%= email_data[:email_user] %>" data-email-domain="<%= email_data[:email_domain] %>" data-new-tab="true">
         <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>
       </button>
-      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="https://wa.me/+5511995873453" data-new-tab="true">
+      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
         <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>
       </button>
     </div>

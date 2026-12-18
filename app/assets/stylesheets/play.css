@@ -1,0 +1,175 @@
+/* /play: the coin game's own page. The game keeps its gold, its monospace and its 3D buttons
+   (tokens.css, .play-page); its sections become contained panels instead of full-width blue blocks. */
+.play-intro-section {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px 8px 20px;
+}
+
+.play-intro-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  text-align: center;
+}
+
+.play-title {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-title);
+  line-height: var(--leading-title);
+  color: var(--color-accent);
+  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  font-weight: var(--font-weight-bold);
+}
+
+.play-intro {
+  font-family: var(--font-family-sans);
+  line-height: var(--leading-text);
+  color: var(--color-text);
+  font-size: var(--font-size-text);
+  letter-spacing: var(--tracking-prose);
+}
+
+.play-box-section {
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 24px 20px;
+}
+
+.play-page .fill-bar-section {
+  max-width: var(--max-width-container);
+  margin: 40px auto;
+  padding: 64px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.play-page .rock-paper-scissors-section,
+.play-page .game-analytics-section {
+  padding: 0 20px;
+}
+
+@media (max-width: 860px) {
+  .play-page .fill-bar-section {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+/* Phones: the game's rows (three move buttons, the two players) need the width they had before the panels */
+@media (max-width: 480px) {
+  .play-page .rock-paper-scissors-section,
+  .play-page .game-analytics-section {
+    padding: 0 12px;
+  }
+
+  .play-page .fill-bar-section {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .play-page .game-container,
+  .play-page .fill-bar-section {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* The narrowest phones (320px): the game's fixed-width rows give way instead of widening the page */
+@media (max-width: 360px) {
+  .play-page .fill-bar-container-wrapper {
+    max-width: 100%;
+  }
+
+  .play-page .game-container {
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .play-page .game-title-container,
+  .play-page .rps-title-wrapper {
+    max-width: 100%;
+  }
+
+  .play-page .rps-names-container {
+    gap: 56px;
+  }
+}
+
+/* The coin counter and its notification sit just below the header on the right (the layout's .site-subbar) */
+.play-page .coin-summary {
+  pointer-events: auto;
+}
+
+/* The game's own buttons keep the original look: light pills on a 3D base, and the press that pushes them down.
+   (The site's buttons outside the game are flat pills.) */
+.play-page .coin-summary,
+.play-page .summary-reset-score-button {
+  height: 44px;
+  padding: 0 4px;
+  border: 4px solid var(--color-button-border);
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--color-mobile-nav) 75%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md) var(--color-button-base-shadow);
+  color: var(--color-text-dark);
+  font-weight: var(--font-weight-bold);
+  --btn-transition: border 0.1s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out,
+    background-color 0.1s ease-out, opacity 0.3s ease;
+}
+
+.play-page .summary-reset-score-button {
+  height: 48px;
+  padding: 0 16px;
+  background-color: var(--color-mobile-nav);
+}
+
+.play-page .summary-reset-score-button.locked {
+  background-color: var(--color-button-locked);
+  color: var(--color-shadow);
+}
+
+@media (hover: hover) {
+  .play-page .coin-summary:hover,
+  .play-page .summary-reset-score-button:not(:disabled):hover {
+    background-color: var(--color-button-active);
+    border-color: var(--color-button-border);
+  }
+}
+
+.play-page .coin-summary.pressed,
+.play-page .summary-reset-score-button.pressed,
+.play-page .summary-menu-close-btn.pressed,
+.play-page .fill-bar-reset-button-container.pressed {
+  border-color: var(--color-button-border-active);
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--color-button-border);
+  background-color: var(--color-button-active);
+}
+
+/* The fill bar's reset button sits on a 2px base */
+.play-page .fill-bar-reset-button-container.pressed {
+  transform: translateY(2px);
+}
+
+.play-page .notification-container {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 20px;
+  z-index: 101;
+  pointer-events: auto;
+  background-color: color-mix(in srgb, #e2e8f0 92%, transparent);
+}
+
+/* Closed, it fades out in place rather than sliding off the right edge, so the page never gets wider than the screen */
+.play-page .notification-container.closed {
+  transform: translateY(-8px);
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -1,11 +1,4 @@
 export const Elements = {
-    // --- Auto Text ---
-    coverTextHTML: document.querySelector('.js-cover-text'),
-    coverBarBlinkHTML: document.querySelector('.js-cover-bar-blink'),
-    listTextsHTML: document.querySelectorAll('.js-list-text-1, .js-list-text-2, .js-list-text-3'),
-    listBarBlinkHTML: document.querySelectorAll('.js-list-bar-blink'),
-
-
     // --- Cover Coin Section ---
     coverButton: document.querySelector('.cover-btn'),
     coverBoxImg: document.querySelector('.js-cover-box'),

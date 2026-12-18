@@ -34,4 +34,7 @@ class PagesController < ApplicationController
 
   def games
   end
+
+  def play
+  end
 end
