@@ -8,7 +8,7 @@ class HomepagesTest < ApplicationSystemTestCase
     assert_selector "footer"
   end
 
-  test "the contact email and WhatsApp are put together in the browser" do
+  test "the contact email and WhatsApp are put together in the browser, on the homepage and About" do
     visit root_url
     address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
     whatsapp = "https://wa.me/#{PagesHelper::CONTACT_WHATSAPP}"
@@ -19,6 +19,7 @@ class HomepagesTest < ApplicationSystemTestCase
 
     visit about_url(locale: I18n.default_locale)
     assert_selector "button[data-target='#{whatsapp}']", count: 2, visible: :all
+    assert_selector "button[data-target='mailto:#{address}']", count: 2, visible: :all
   end
 
   test "on desktop the capabilities stand still, all in view" do

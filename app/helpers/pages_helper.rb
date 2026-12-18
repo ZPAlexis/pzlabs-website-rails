@@ -1,28 +1,71 @@
 module PagesHelper
-  # Tools and platforms, in the resume's words, grouped by the homepage's three focus areas: each focus card shows
-  # its own four. The one list of tools the site keeps, so the homepage and About never carry two lists that drift
-  # apart; :more holds the ones that belong to no single area (About shows the whole list, from Phase 3).
+  # The site's one list of tools and platforms, in the resume's words, grouped as About's Technologies shows them
+  # (group names in i18n: about.tools.*). The homepage and About never carry two lists that drift apart: the focus
+  # cards' four each (FOCUS_TOOLS) come from this list.
   TOOLS = {
+    gtm: [ "Salesforce", "HubSpot", "Outreach", "Clay", "SQL" ],
+    automation: [ "Zapier", "n8n", "WhatsApp API", "APIs" ],
+    ai: [ "Claude API", "MCP" ],
+    engineering: [ "Ruby on Rails", "Python", "JavaScript", "Node.js", "HTML5", "CSS3", "PostgreSQL", "TDD", "i18n" ],
+    infrastructure: [ "Docker", "CI/CD", "Hostinger", "Railway", "Cloudflare" ],
+    games: [ "Unity", "C#", "Figma" ]
+  }.freeze
+
+  # The homepage's focus areas, in the order the hero's statement names them, and the four tools each card shows
+  FOCUS_AREAS = %i[crm automation ai].freeze
+  FOCUS_TOOLS = {
     crm: [ "Salesforce", "HubSpot", "Outreach", "SQL" ],
     automation: [ "Zapier", "n8n", "Clay", "WhatsApp API" ],
-    ai: [ "Claude API", "MCP", "Python", "Ruby on Rails" ],
-    more: [ "JavaScript", "PostgreSQL" ]
+    ai: [ "Claude API", "MCP", "Python", "Ruby on Rails" ]
   }.freeze
 
   # Each tool's small logo (app/assets/images/icons/tools/, made from About's icons). SQL is a language, with no logo
-  # of its own: it shows a database.
+  # of its own: it shows a database. i18n shows a globe.
   TOOL_ICONS = {
-    "Salesforce" => "salesforce", "HubSpot" => "hubspot", "Outreach" => "outreach", "SQL" => "database",
-    "Zapier" => "zapier", "n8n" => "n8n", "Clay" => "clay", "WhatsApp API" => "whatsapp",
-    "Claude API" => "claude", "MCP" => "mcp", "Python" => "python", "Ruby on Rails" => "rails",
-    "JavaScript" => "javascript", "PostgreSQL" => "postgresql"
+    "Salesforce" => "salesforce", "HubSpot" => "hubspot", "Outreach" => "outreach", "Clay" => "clay",
+    "SQL" => "database", "Zapier" => "zapier", "n8n" => "n8n", "WhatsApp API" => "whatsapp", "APIs" => "api",
+    "Claude API" => "claude", "MCP" => "mcp", "Ruby on Rails" => "rails", "Python" => "python",
+    "JavaScript" => "javascript", "Node.js" => "nodejs", "HTML5" => "html", "CSS3" => "css",
+    "PostgreSQL" => "postgresql", "TDD" => "tdd", "i18n" => "i18n", "Docker" => "docker", "CI/CD" => "cicd",
+    "Hostinger" => "hostinger", "Railway" => "railway", "Cloudflare" => "cloudflare", "Unity" => "unity",
+    "C#" => "csharp", "Figma" => "figma"
   }.freeze
 
-  # The homepage's focus areas, in the order the hero's statement names them
-  FOCUS_AREAS = %i[crm automation ai].freeze
+  # Where each tool's card on About leads (a new tab): its own site, or, for what has none (a language, a practice),
+  # its documentation or reference page. Checked 2026-12-17.
+  TOOL_URLS = {
+    "Salesforce" => "https://www.salesforce.com", "HubSpot" => "https://www.hubspot.com",
+    "Outreach" => "https://www.outreach.ai", "Clay" => "https://www.clay.com", "SQL" => "https://en.wikipedia.org/wiki/SQL",
+    "Zapier" => "https://zapier.com", "n8n" => "https://n8n.io",
+    "WhatsApp API" => "https://business.whatsapp.com/products/business-platform", "APIs" => "https://en.wikipedia.org/wiki/API",
+    "Claude API" => "https://claude.com/platform/api", "MCP" => "https://modelcontextprotocol.io",
+    "Ruby on Rails" => "https://rubyonrails.org", "Python" => "https://www.python.org",
+    "JavaScript" => "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "Node.js" => "https://nodejs.org",
+    "HTML5" => "https://developer.mozilla.org/en-US/docs/Web/HTML", "CSS3" => "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "PostgreSQL" => "https://www.postgresql.org", "TDD" => "https://en.wikipedia.org/wiki/Test-driven_development",
+    "i18n" => "https://guides.rubyonrails.org/i18n.html", "Docker" => "https://www.docker.com",
+    "CI/CD" => "https://en.wikipedia.org/wiki/CI/CD", "Hostinger" => "https://www.hostinger.com",
+    "Railway" => "https://railway.com", "Cloudflare" => "https://www.cloudflare.com", "Unity" => "https://unity.com",
+    "C#" => "https://learn.microsoft.com/en-us/dotnet/csharp/", "Figma" => "https://www.figma.com"
+  }.freeze
 
-  # Thin line icons, drawn on a 24px grid in the loop icon's style: the process steps' icons
+  # The Projects page's groups (decision 3), in order: each a list of the projects list's keys
+  PROJECT_GROUPS = {
+    revenue: %w[provenance_pipeline n8n_whatsapp],
+    products: %w[jiko acoelho],
+    games: %w[trofy games play]
+  }.freeze
+
+  # Thin line icons, drawn on a 24px grid in the loop icon's style: the process steps', About's Solutions cards (the
+  # focus areas: a funnel, a bolt, sparkles) and About's bio lines (a briefcase, a map pin)
   LINE_ICONS = {
+    crm: [ [ :path, { d: "M3 4.5h18l-7 8.5v5.5l-4 2V13z" } ] ],
+    automation: [ [ :path, { d: "M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z" } ] ],
+    ai: [ [ :path, { d: "M10.5 3.5 12.2 8l4.5 1.7-4.5 1.7-1.7 4.6-1.7-4.6-4.5-1.7L8.8 8z" } ],
+          [ :path, { d: "M18 13.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" } ] ],
+    role: [ [ :rect, { x: 3, y: 7, width: 18, height: 13, rx: 2 } ], [ :path, { d: "M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18" } ] ],
+    location: [ [ :path, { d: "M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" } ],
+                [ :circle, { cx: 12, cy: 9.8, r: 2.6 } ] ],
     review: [ [ :circle, { cx: 10.5, cy: 10.5, r: 6.5 } ], [ :path, { d: "M15.3 15.3 20.5 20.5" } ] ],
     propose: [ [ :path, { d: "M15.5 2.5l3 3L8 16l-4 1 1-4z" } ], [ :path, { d: "M13.5 4.5l3 3" } ],
                [ :rect, { x: 3, y: 18, width: 18, height: 3.5, rx: 1 } ], [ :path, { d: "M8 18v1.6M12 18v1.6M16 18v1.6" } ] ],
@@ -34,13 +77,15 @@ module PagesHelper
 
   # A tool's tag: its logo (a mask, drawn in the tag's text colour), then its name
   def tool_tag(tool)
+    tag.li(class: "stack-tag tool-tag") { safe_join([ tool_logo(tool, class: "tool-tag-icon"), tool ].compact) }
+  end
+
+  # A tool's logo, as a mask filled with the current text colour (nil for a tool without one)
+  def tool_logo(tool, **options)
     icon = TOOL_ICONS[tool]
-    tag.li(class: "stack-tag tool-tag") do
-      safe_join([
-        (tag.span(class: "tool-tag-icon", style: "--icon: url(#{asset_path("icons/tools/#{icon}.png")})") if icon),
-        tool
-      ].compact)
-    end
+    return unless icon
+
+    tag.span(**options, style: "--icon: url(#{asset_path("icons/tools/#{icon}.png")})", aria: { hidden: true })
   end
 
   # One of the LINE_ICONS, as an inline SVG (decorative)
@@ -58,14 +103,16 @@ module PagesHelper
   # carry it reversed (whatsapp_reversed), and logic/contactLinks.js puts the wa.me link together in the browser.
   CONTACT_WHATSAPP = "5511995873453".freeze
 
+  # The address as pages carry it: reversed, in two parts (data-email-user, data-email-domain, and the
+  # %{email_user} / %{email_domain} in i18n links)
+  def email_data
+    { email_user: CONTACT_EMAIL[:user].reverse, email_domain: CONTACT_EMAIL[:domain].reverse }
+  end
+
   # A link that becomes a mailto: link in the browser. With show_address, its text becomes the address too;
   # until then (and without JavaScript) it reads as the block's own content.
   def email_link(show_address: false, **options, &block)
-    data = (options.delete(:data) || {}).merge(
-      email_user: CONTACT_EMAIL[:user].reverse,
-      email_domain: CONTACT_EMAIL[:domain].reverse,
-      email_show: (show_address ? "true" : nil)
-    ).compact
+    data = (options.delete(:data) || {}).merge(email_data, email_show: (show_address ? "true" : nil)).compact
     link_to("#contact", options.merge(data: data), &block)
   end
 

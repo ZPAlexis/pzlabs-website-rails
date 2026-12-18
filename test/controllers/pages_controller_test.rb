@@ -102,7 +102,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a.post-code-link[href^='#{repo}/blob/main/']", 7
     assert_select "a.post-code-link[href^='http']:not([target='_blank'][rel='noopener'])", 0
-    assert_select "a.post-code-link[href^='mailto:']", 1
+    assert_select "a.post-code-link[data-email-user][data-email-domain]", 1
     assert_select "a.post-code-link[href^='https://www.linkedin.com/']", 1
     assert_select "a.post-code-link[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
     assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 8
@@ -229,9 +229,15 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "/icon.png" ], manifest["icons"].map { |icon| icon["src"] }.uniq
   end
 
-  test "about's opening ends with what Alexis is looking for" do
+  test "about's hero says what Alexis is looking for, under the photo and bio, once" do
     get about_url(locale: :en)
-    assert_select ".about-text-description.about-looking-for", I18n.t("about.looking_for", locale: :en)
+    looking_for = ActionController::Base.helpers.strip_tags(I18n.t("about.looking_for_html", locale: :en))
+    assert_select ".about-hero-container > .about-hero-open", text: looking_for
+    assert_select ".about-hero-open span span", "I want to join a revenue team for the long term and build the systems it runs on."
+    assert_select ".about-hero-open .home-hero-status", 1
+    assert_select ".about-hero-container > .about-hero-links button", 4
+    assert_select ".about-text-description", text: looking_for, count: 0
+    assert_select ".about-bio-title-text", text: I18n.t("home.hero.open_to", locale: :en), count: 0
   end
 
   test "the homepage never writes the email address whole, and its button carries the envelope" do
@@ -244,6 +250,19 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#contact a.home-contact-address img.button-icon[alt='']", 1
     assert_select "#contact", text: /Resume on request/, count: 0
     assert_select "#contact a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
+  end
+
+  test "no page writes the email address whole, nor the old one" do
+    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    [ about_url(locale: :en), pages_provenance_pipeline_url(locale: :pt) ].each do |url|
+      get url
+      assert_not_includes response.body, address, url
+      assert_not_includes response.body, "mailto:", url
+      assert_not_includes response.body, "alexis@pzlabs.tech", url
+    end
+    get about_url(locale: :en)
+    assert_select "button[data-email-user=?][data-email-domain=?]", PagesHelper::CONTACT_EMAIL[:user].reverse,
+      PagesHelper::CONTACT_EMAIL[:domain].reverse, 2
   end
 
   test "no page writes the WhatsApp number whole" do
@@ -269,6 +288,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".tag-marquee li", text: /CRM Architecture|Workflow Automation/, count: 0
 
     assert_select ".home-focus-card", 3
+    assert_select ".home-focus-card .home-focus-heading svg.home-focus-icon", 3
     assert_select ".home-focus-card:first-child .home-focus-title", "CRM, funnel design and dashboards"
     assert_select ".home-focus-card:last-child .home-focus-title", "AI processes and agents"
     assert_select ".home-focus-card .stack-tag", 12
@@ -298,11 +318,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.home-all-link[href=?]", "/en/projects"
   end
 
-  test "every tool in the list has its logo" do
+  test "every tool in the list has its logo and its link, and the homepage's cards draw from the list" do
+    assert_empty PagesHelper::FOCUS_TOOLS.values.flatten - PagesHelper::TOOLS.values.flatten
     PagesHelper::TOOLS.values.flatten.each do |tool|
       icon = PagesHelper::TOOL_ICONS[tool]
       assert icon, "#{tool} has no logo in PagesHelper::TOOL_ICONS"
       assert Rails.root.join("app/assets/images/icons/tools/#{icon}.png").exist?, "#{tool}'s logo file is missing"
+      assert_match %r{\Ahttps://}, PagesHelper::TOOL_URLS[tool].to_s, "#{tool} has no link in PagesHelper::TOOL_URLS"
     end
   end
 
@@ -380,9 +402,121 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "about's coin game button opens the game on /play" do
+  test "about's coin game link opens the game on /play" do
     get about_url(locale: :en)
-    assert_select "button[data-target=?]", "/en/play?openSummary=true"
+    assert_select "a.about-play-link[href=?]", "/en/play", text: /Try the coin game/
+  end
+
+  test "about's Solutions and Technologies follow the homepage and the one list of tools" do
+    get about_url(locale: :en)
+    assert_response :success
+    assert_select ".about-bio-title-icon svg.about-line-icon", 2
+    assert_select "img[src*='_gold']", 0
+
+    assert_select "#services ~ .about-skills-container .about-skills-card.emphasis", 3
+    assert_select ".about-skills-card.emphasis .about-skills-card-title", text: "CRM, funnel design and dashboards"
+    assert_select ".about-skills-card.emphasis svg.about-line-icon", 3
+
+    assert_select ".about-capabilities .stack-tag", I18n.t("home.capabilities.tags", locale: :en).size
+    assert_select ".about-skills-card.small-card", PagesHelper::TOOLS.values.flatten.size
+    assert_select ".about-skills-card.small-card .about-tool-logo[style*='icons/tools/']", PagesHelper::TOOLS.values.flatten.size
+    assert_select ".about-skills-card.small-card.about-link-card[href^='https://'][target=_blank][rel=noopener]",
+      PagesHelper::TOOLS.values.flatten.size
+    assert_select "a.about-link-card[href=?]", "https://modelcontextprotocol.io", text: "MCP"
+    assert_select "a.about-quote.about-link-card[href=?][target=_blank][rel=noopener]", "https://www.youtube.com/watch?v=_L4qauTiCY4"
+    assert_select ".about-skills-tier-title", text: "Infrastructure"
+    assert_select ".about-skills-card-title.skills", text: "Hostinger"
+  end
+
+  test "acoelho.dev follows outline B: the GTM restructure, three decisions and the coin game" do
+    get pages_acoelho_url(locale: :en)
+    assert_response :success
+    ids = %w[architecture concepts evolution restructure stack coin-game deployment design timeline learnings]
+    assert_equal ids.map { |id| "##{id}" }, css_select(".post-contents-link").map { |a| a["href"] }
+    ids.each { |id| assert_select "h2.post-heading##{id}" }
+    assert_select "#restructure ~ ul.post-bullet-list li", minimum: 6
+    assert_select "#stack + p + ol li", 3
+    assert_select "#coin-game ~ ul.post-text > li", 5
+    assert_select "a.post-code-link[href=?]", "/en/play", minimum: 1
+    assert_select "a.post-code-link[href$='app/javascript/play.js']", 1
+    assert_select "a[href*='index.js'], a[href*='#L']", 0
+    assert_select "img[src*='Flow_'], img[src*='Navbar_']", 0
+    assert_select "ol.post-text-large-marker > li", 6
+    # The overview: P1, the box, then how the site came to be (with /play)
+    assert_select ".post-overview + p.post-text a.post-code-link[href=?]", "/en/play"
+    assert_select ".analytics-container + a.post-play-link[href=?]", "/en/play", text: /Try the coin game/
+    assert_select "ol.post-text-large-marker > li:last-child a[href=?]", "/en/about#ai", text: "How I use AI"
+    # The concepts' lead-in comes before their image; Evolution ends on its list, straight into the restructure
+    # (the one text link to it left is Concepts' closing line)
+    assert_select "#concepts + p.post-text + img.post-image"
+    assert_select "p.post-text a[href='#restructure']", 1
+
+    get pages_acoelho_url(locale: :pt)
+    assert_select "a.post-code-link[href=?]", "/pt/play", minimum: 1
+    assert_select "ol.post-text-large-marker > li:last-child a[href=?]", "/pt/about#ai", text: "Como uso IA"
+    assert_select "a.post-code-link[href=?]", "/en/play", 0
+  end
+
+  test "acoelho.dev and About have the same keys in English and Portuguese, and no text is missing" do
+    flatten = ->(hash, prefix = nil) do
+      hash.flat_map do |key, value|
+        path = [ prefix, key ].compact.join(".")
+        value.is_a?(Hash) ? flatten.call(value, path) : [ path ]
+      end
+    end
+    %w[portfolio.acoelho about].each do |scope|
+      assert_equal flatten.call(I18n.t(scope, locale: :en)).sort, flatten.call(I18n.t(scope, locale: :pt)).sort, scope
+    end
+    [ pages_acoelho_url(locale: :en), pages_acoelho_url(locale: :pt), about_url(locale: :en), about_url(locale: :pt),
+      projects_url(locale: :pt) ].each do |url|
+      get url
+      assert_not_includes response.body, "translation missing", url
+      assert_not_includes response.body, "translation_missing", url
+    end
+  end
+
+  test "about's background runs six paragraphs into the quote, and the AI section ends on Provenance Pipeline" do
+    get about_url(locale: :pt)
+    assert_response :success
+    assert_select "#background ~ p.about-text-description", 6
+    assert_select "#background ~ p.about-text-description + a.about-quote", 1
+    assert_select "#services", I18n.t("about.services_title", locale: :pt)
+    assert_select "#services + p", 0
+    assert_select ".about-text-title", text: I18n.t("about.intro_title", locale: :pt)
+    assert_select "a.about-contact-cta.cta-button.primary[href=?]", "/pt#contact", text: "Entre em contato"
+    assert_select "#skills", I18n.t("about.skills_title", locale: :pt)
+    assert_select "#ai", I18n.t("about.ai_title", locale: :pt)
+    assert_select "#ai ~ p.about-text-description:last-of-type a[href=?]", "/pt/projects/provenance_pipeline"
+    assert_select "#background ~ p a[href=?]", "/pt/projects/jiko", 2
+    assert_select "#background ~ p a[href=?]", "/pt/projects/trofy", 1
+    assert_select "#interests ~ p.about-text-description", 3
+    assert_includes response.body, "Fusion 360"
+  end
+
+  test "the Projects and acoelho.dev descriptions drop the gamified framing" do
+    get projects_url(locale: :en)
+    assert_select "meta[name=description][content=?]", "The projects I've built, from revenue systems and automation to products and games."
+    assert_select ".about-projects-description", "The projects I've built, from revenue systems and automation to products and games."
+    assert_select "a.project-card-link[href=?]", "/en/projects/acoelho"
+    assert_select ".project-description-text", text: /structured to showcase my GTM work/
+
+    get pages_acoelho_url(locale: :en)
+    assert_select "meta[name=description][content=?]", "A hand-built portfolio, run like a production product, and structured to showcase my GTM work."
+  end
+
+  test "projects come in three groups, the coin game last" do
+    get projects_url(locale: :en)
+    assert_response :success
+    assert_select ".projects-group-title", 3
+    assert_select "#projects-revenue", "Revenue systems and automation"
+    assert_select "section[aria-labelledby=projects-revenue] .project-container", 2
+    assert_select "section[aria-labelledby=projects-products] a.project-card-link[href=?]", "/en/projects/acoelho"
+    assert_select "section[aria-labelledby=projects-games] .project-container", 3
+    assert_select "section[aria-labelledby=projects-games] .project-container:last-child a.project-card-link[href=?]",
+      "/en/play", text: "Coin game"
+
+    get pages_trofy_url(locale: :en)
+    assert_select "a.project-card-link[href=?]", "/en/play", count: 0
   end
 
   test "pages set no game cookie: only playing does" do

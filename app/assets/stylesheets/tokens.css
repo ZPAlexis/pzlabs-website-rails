@@ -215,3 +215,19 @@
   --font-family-base: var(--font-family-mono);
   --font-size-small: 0.875rem;
 }
+
+/* The profile photo on phones (the homepage's hero and About's): as large as the row allows beside About's name
+   (about 192px wide at its full size, 20px away, with about 8px to spare), between 84px and 144px. 100cqw is the
+   hero's content column (its container), so a scrollbar never throws it off. Under 350px wide the name and About's
+   monospace bio lines step down, and the photo makes room for them. */
+@media (max-width: 600px) {
+  :root {
+    --photo-size-phone: clamp(84px, 100cqw - 220px, 144px);
+  }
+}
+
+@media (max-width: 350px) {
+  :root {
+    --photo-size-phone: clamp(84px, 100cqw - 194px, 100px);
+  }
+}

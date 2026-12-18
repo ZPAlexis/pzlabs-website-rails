@@ -84,10 +84,13 @@
            } %>
         <% PagesHelper::FOCUS_AREAS.each do |area| %>
           <article class="home-focus-card">
-            <h3 class="home-focus-title"><%= t("home.focus.#{area}.title") %></h3>
+            <div class="home-focus-heading">
+              <%= line_icon(area, class: "home-focus-icon") %>
+              <h3 class="home-focus-title"><%= t("home.focus.#{area}.title") %></h3>
+            </div>
             <p class="home-focus-text"><%= t("home.focus.#{area}.text") %></p>
             <ul class="project-summary-tags">
-              <% PagesHelper::TOOLS[area].each do |tool| %>
+              <% PagesHelper::FOCUS_TOOLS[area].each do |tool| %>
                 <%= tool_tag(tool) %>
               <% end %>
             </ul>

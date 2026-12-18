@@ -149,6 +149,33 @@
   letter-spacing: var(--tracking-prose);
 }
 
+/* The Projects page's groups: a subtitle, then the group's cards, in the page's column */
+.projects-group-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: calc(var(--max-width-container) + 40px);
+  margin-top: 32px;
+  padding: 0 20px;
+}
+
+.projects-group + .projects-group .projects-group-inner {
+  margin-top: 56px;
+}
+
+.projects-group-title {
+  margin: 0;
+  font-size: var(--font-size-subtitle);
+  line-height: var(--leading-subtitle);
+}
+
+.projects-group-inner .projects-container {
+  max-width: none;
+  margin: 16px 0 0 0;
+  padding: 0;
+}
+
 /* Project cards: one per row; the whole card opens the project (its title link stretches over it) */
 .projects-section {
   display: flex;

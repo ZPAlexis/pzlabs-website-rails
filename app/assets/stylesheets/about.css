@@ -1,26 +1,32 @@
+/* The hero, in the page's column (the same 800px as the header and the content): the photo and the bio side by side,
+   then what Alexis is looking for, then the buttons. On phones the photo stacks above the bio. */
 .about-hero-section {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1;
-  padding-top: 60px;
+  justify-content: center;
+  padding: 72px 20px 0 20px;
 }
 
 .about-hero-container {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  flex: 1;
-  margin: 20px;
-  max-width: min(var(--max-width-container), calc(100% - 40px));
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  max-width: var(--max-width-container);
+  container-type: inline-size;
+}
+
+.about-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 40px;
 }
 
 .about-hero-image-container {
   display: flex;
+  flex: 0 0 200px;
   width: 200px;
   aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-  align-self: center;
   align-items: center;
   justify-content: center;
   background-color: var(--color-surface);
@@ -38,12 +44,30 @@
 .about-hero-bio-container {
   display: flex;
   flex-direction: column;
-  width: 354px;
-  min-height: 200px;
-  padding: 20px;
-  justify-content: baseline;
-  gap: 20px;
-  max-width: 100%;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* What Alexis is looking for: the body grey, with the homepage's pulsing marker on its first line */
+.about-hero-open {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
+  color: var(--color-text);
+}
+
+/* Its last sentence, the takeaway, in white */
+.about-hero-open > span:not(.home-hero-status) span {
+  color: var(--color-heading);
+}
+
+.about-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .about-bio-name {
@@ -58,26 +82,41 @@
   flex-direction: row;
   gap: 20px;
   justify-content: baseline;
-  align-items: center;
+  align-items: flex-start;
 }
 
+/* Each icon sits on its line's first row (a line may wrap: the availability one does) */
 .about-bio-title-icon {
   display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 24px;
   flex-shrink: 0;
+  height: calc(var(--font-size-small) * var(--leading-small));
 }
 
-/* The bio icons are drawn in gold: show them in neutral grey until Phase 3 */
-.about-bio-title-icon img {
-  filter: grayscale(1) brightness(1.6);
-  opacity: 0.8;
+.about-bio-title-icon .about-line-icon {
+  width: 20px;
+  height: 20px;
 }
 
+/* The thin blue line icons (PagesHelper::LINE_ICONS), as on the homepage's "How I work": the bio lines and the
+   Solutions cards */
+.about-line-icon {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The role and the location: the homepage's role line (blue monospace, small), beside their blue line icons */
 .about-bio-title-text {
-  font-size: var(--font-size-text);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--leading-text);
-  letter-spacing: var(--tracking-prose);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
+  color: var(--color-accent);
 }
 
 .about-hero-socials-container {
@@ -112,6 +151,11 @@
   margin: 40px 0;
 }
 
+/* The opening sits closer to the hero's buttons: 30px from them, half the gap between sections */
+.about-text-section.about-opening {
+  margin-top: 10px;
+}
+
 .about-text-container {
   display: flex;
   flex-direction: column;
@@ -130,11 +174,6 @@
   line-height: var(--leading-text);
   letter-spacing: var(--tracking-prose);
   width: 100%;
-}
-
-/* What Alexis is looking for, closing the opening: in white, so it reads as the answer */
-.about-text-description.about-looking-for {
-  color: var(--color-heading);
 }
 
 .about-text-description span {
@@ -228,6 +267,61 @@
   justify-content: center;
 }
 
+/* Trial (12-17): the technology cards as pills, their logo on a round badge, like the homepage's pill buttons.
+   Delete this block to go back to the rounded cards. */
+.about-skills-card.small-card {
+  padding: 8px 20px 8px 8px;
+  border-radius: var(--radius-button);
+}
+
+.about-skills-card.small-card .about-skills-card-icon {
+  border-radius: 50%;
+}
+
+/* Cards that lead elsewhere in a new tab (each tool's site or docs; the quote's video): the project cards' arrow,
+   hover and press */
+.about-link-card {
+  text-decoration: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.about-link-card .about-skills-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.about-link-arrow {
+  flex-shrink: 0;
+  margin: 0 0 0 auto;
+}
+
+@media (hover: hover) {
+  .about-link-card:hover {
+    background-color: var(--color-surface-hover);
+    box-shadow: var(--ring-card-hover);
+  }
+
+  .about-link-card:hover .project-card-arrow {
+    stroke: var(--color-accent);
+    transform: translate(2px, -2px);
+  }
+}
+
+.about-link-card:active {
+  transform: scale(0.98);
+  background-color: var(--color-surface-hover);
+}
+
+.about-link-card:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 7px;
+}
+
+/* The quote's card is a block of text: its press is gentler */
+.about-link-card.about-quote:active {
+  transform: scale(0.995);
+}
+
 .about-skills-card.interests {
   flex: 1 1;
   min-width: 260px;
@@ -235,6 +329,10 @@
 
 .about-skills-card.extra-gap {
   gap: 12px;
+}
+
+.about-skills-container > .about-skills-tier-title:first-child {
+  margin-top: 0;
 }
 
 .about-skills-tier-title {
@@ -294,9 +392,57 @@
   object-fit: contain;
 }
 
-/* The Solutions icons are drawn in gold: show them in dark grey until Phase 3 */
-.about-skills-card.emphasis .about-skills-card-icon img {
-  filter: grayscale(1) brightness(0.35);
+/* The Solutions cards' icons: line icons, without the light badge */
+.about-skills-card-icon.is-line {
+  padding: 0;
+  background-color: transparent;
+}
+
+.about-skills-card-icon.is-line .about-line-icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* A tool's logo on its light badge: the site's small logo file as a mask, filled dark */
+.about-tool-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-text-dark);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.about-skills-card-icon:has(.about-tool-logo) {
+  padding: 6px;
+}
+
+/* The capabilities above the tools: the homepage's list, as still tags */
+.about-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* About's projects: the list inside its section, so it takes the section's column and gaps, and nothing more */
+.about-text-container .projects-container {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* The closing's "Get in touch": as far from the text above as from the round buttons below (60px each way) */
+.about-contact-cta {
+  margin-top: 40px;
+}
+
+/* The small link to the coin game, under the projects */
+.about-play-link {
+  align-self: flex-start;
 }
 
 .about-skills-card-title {
@@ -349,10 +495,55 @@
   flex: 1;
 }
 
-@media (max-width: 720px) {
+/* Phones: the photo and the bio stay side by side, as on desktop (and like the homepage's photo and bubble), with a
+   smaller photo. The name, role and location keep their full sizes, filling the width beside the photo; only below
+   350px wide, where they would no longer fit, do they step down. */
+@media (max-width: 600px) {
+  .about-hero-section {
+    padding-top: 48px;
+  }
 
+  .about-hero-main {
+    gap: 20px;
+  }
+
+  .about-hero-image-container {
+    flex-basis: var(--photo-size-phone);
+    width: var(--photo-size-phone);
+  }
+
+  .about-hero-bio-container {
+    gap: 10px;
+  }
+
+  .about-bio-title-container {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .about-hero-main {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 350px) {
   .about-bio-name {
-    align-self: center;
-    font-size: var(--font-size-title);
+    font-size: var(--font-size-subtitle);
+    line-height: var(--leading-subtitle);
+  }
+
+  .about-bio-title-icon {
+    flex-basis: 20px;
+  }
+
+  .about-bio-title-icon .about-line-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* The monospace lines at the tag size, so "São Paulo, Brazil" keeps to one line beside the photo */
+  .about-bio-title-text {
+    font-size: var(--font-size-tag);
   }
 }

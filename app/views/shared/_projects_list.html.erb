@@ -1,4 +1,5 @@
-<%# skip: leaves one project out (a case study's own); only: shows just those projects (the homepage's selection) %>
+<%# skip: leaves one project out (a case study's own); only: shows just those projects (the homepage's selection, the
+    Projects page's groups). The order is the Projects page's group order. %>
 <% show = ->(key) { local_assigns[:skip] != key && (local_assigns[:only].nil? || local_assigns[:only].include?(key)) } %>
 <div class="projects-container">
 
@@ -69,6 +70,17 @@
         tags: ["C#", "Unity"], 
         path: games_path, 
         i18n_key: "projects.game_projects_description" 
+    %>
+  <% end %>
+
+  <%# The coin game, on /play: only where it's asked for by name (the Projects page's games group) %>
+  <% if local_assigns[:only]&.include?("play") %>
+    <%= render "shared/project_card",
+        title: t('play.title'),
+        image_path: "icons/coin-gold.svg",
+        tags: ["JavaScript", "PostgreSQL"],
+        path: play_path,
+        i18n_key: "projects.play_project_description"
     %>
   <% end %>
 </div>

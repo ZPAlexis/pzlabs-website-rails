@@ -545,19 +545,14 @@ code[class*="language-"] {
 
 }
 
-/* The coin game's live counter, shown inside a case study: a figure on the site's scale, not the game's */
-.post-section .analyics-number,
-.post-section .analyics-number.long-number,
-.post-section .analyics-number.huge-number {
-  font-size: var(--font-size-title);
-  line-height: var(--leading-title);
-}
-
-.post-section .analytics-text {
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-text);
-  line-height: var(--leading-text);
-  letter-spacing: var(--tracking-prose);
+/* The coin game's live counter, shown inside a case study: it keeps the game's look, as on /play
+   (its gold, its monospace, its light text; tokens.css, .play-page) */
+.post-section .analytics-container {
+  --color-text: #e2e8f0;
+  --color-accent: var(--color-gold);
+  --color-accent-shadow: var(--color-gold-shadow);
+  --font-family-base: var(--font-family-mono);
+  color: var(--color-text);
 }
 
 /* Provenance Pipeline: tables, results and diagram placeholders */
@@ -875,6 +870,16 @@ code[class*="language-"] {
   background: var(--color-surface);
   border-radius: var(--radius-card);
   box-shadow: var(--ring-card);
+}
+
+/* A paragraph right under the box sits as far from it as the one above (28px): acoelho.dev, JIKO */
+.post-overview + .post-text {
+  margin-top: 8px;
+}
+
+/* The link to /play under a case study's live coin counter */
+.post-play-link {
+  margin-top: 16px;
 }
 
 .post-overview-facts {
