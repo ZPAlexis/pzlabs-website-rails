@@ -2,11 +2,13 @@ import { ButtonManager } from 'logic/buttons';
 import { SiteMenu } from 'logic/siteMenu';
 import { ContactLinks } from 'logic/contactLinks';
 import { TagMarquee } from 'logic/tagMarquee';
+import { SideIndex } from 'logic/sideIndex';
 import { fetchAndDisplayMetrics } from 'logic/api';
 import { trackEvent } from 'logic/utils';
 
 const CommonInit = {
   init() {
+      SideIndex.init();
       ButtonManager.init();
       SiteMenu.init();
       ContactLinks.init();

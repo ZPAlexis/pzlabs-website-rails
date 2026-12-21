@@ -312,6 +312,8 @@ en:
       closing: "Thank you for checking out this project!"
     trofy:
       images:
+        banner: "projects/trofy/Trofy_mockup_banner.webp"
+        preview: "projects/trofy/Trofy_preview.jpg"
         intro_screen: "projects/trofy/Trofy_IntroScreen_GIF.gif"
         concepts: "projects/trofy/Trofy_3_CoreConcepts_PZLabs_Portfolio.png"
         completing: "projects/trofy/Trofy_Completing_GIF.gif"
@@ -328,6 +330,8 @@ en:
         wireframe: "projects/trofy/Trofy_8_Ideation_PZLabs_Portfolio.png"
         roadmap: "projects/trofy/Trofy_9_MVPRoadmap_PZLabs_Portfolio.png"
         two_completes: "projects/trofy/Trofy_TwoCompletes_GIF.gif"
+      alt:
+        banner: "Trofy on a phone, tilted: the app's Today screen, with the day's stars and a gym challenge to complete"
       category_html: "<span class='text-highlight'>Category:<br></span>Productivity Mobile App"
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiration:<br></span>Duolingo"
@@ -514,6 +518,7 @@ en:
     n8n_whatsapp:
       title: "WhatsApp Feed Automation"
       images:
+        banner: "projects/n8n_whatsapp/n8n_banner.png"
         architecture: "projects/n8n_whatsapp/Architecture_Diagram_EN.png"
         flow: "projects/n8n_whatsapp/Flow_Diagram_EN.png"
         wf_participant: "projects/n8n_whatsapp/Workflow_Participant_Manager.png"
@@ -522,6 +527,8 @@ en:
         wf_cleanup_receival: "projects/n8n_whatsapp/Workflow_Cleanup_receival.png"
         wf_cleanup_interactions: "projects/n8n_whatsapp/Workflow_Cleanup_interactions.png"
         closing: "projects/n8n_whatsapp/n8n_whatsapp_icon.png"
+      alt:
+        banner: "WhatsApp Feed Automation on a laptop, on a pedestal: one of its n8n workflows open on screen"
       category_html: "<span class='text-highlight'>Category:<br></span>Automation"
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       index: "Index:"
@@ -605,6 +612,7 @@ en:
       closing_2: "Thank you for checking out this project!"
     jiko:
       images:
+        banner: "projects/jiko/JIKO_poster.png"
         icon: "projects/jiko/jiko_clock_icon.png"
         icon-app: "projects/jiko/jiko_icon.png"
         task: "projects/jiko/JIKO_Task.png"
@@ -613,6 +621,8 @@ en:
         concepts: "projects/jiko/en/JIKO_Concepts_EN.png"
         stack: "projects/jiko/en/JIKO_Stack_EN.png"
         plan: "projects/jiko/en/JIKO_Plan_EN.png"
+      alt:
+        banner: "JIKO on a phone, held in one hand: the app's timer running on an exercise task"
       category_html: "<span class='text-highlight'>Category:<br></span>Productivity Web App"
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       index: "Index:"
@@ -777,7 +787,7 @@ en:
       verification_1: "The first agent checks, at each employer's own careers page, whether a role is still listed. Job aggregators copy listings but never check the employer's page, so they can't tell a live role from a filled one. Two proven error cases, one in each direction:"
       verification_case_a_html: "<span class='text-highlight'>Case A:</span> an aggregator showed a role as 5 months old, presumed stale. The employer's page had it live, accepting applications."
       verification_case_b_html: "<span class='text-highlight'>Case B:</span> an aggregator showed a role as listed and current. The employer's page said \"Job not found\"."
-      verification_2_html: "Reading the employer's page isn't a simple request either. Most applicant tracking systems render their listings in the browser, so a plain HTTP fetch gets an empty page, and a parsing failure gets reported as a confident negative. Of the 154 careers pages on record, 89 (58%) are on the company's own domain rather than a recognizable ATS URL, so the vendor often can't be told from the link. The agents <a class='post-code-link break' href='https://github.com/ZPAlexis/provenance-pipeline/blob/main/workers/verifier/README.md#how-a-page-is-read' target='_blank' rel='noopener'>read pages in a real browser</a>, through Playwright."
+      verification_2_html: "Reading the employer's page isn't a simple request either. Most applicant tracking systems render their listings in the browser, so a plain HTTP fetch gets an empty page, and a parsing failure gets reported as a confident negative. Of the 154 careers pages on record as of 2026-11-19, 89 (58%) are on the company's own domain rather than a recognizable ATS URL, so the vendor often can't be told from the link. The agents <a class='post-code-link break' href='https://github.com/ZPAlexis/provenance-pipeline/blob/main/workers/verifier/README.md#how-a-page-is-read' target='_blank' rel='noopener'>read pages in a real browser</a>, through Playwright."
       verification_li_1_html: "<span class='text-highlight'>Free first.</span> When a company's job board has a public API, the list is read through it, exact and free."
       verification_li_2_html: "<span class='text-highlight'>The AI rereads a page only when it changes.</span> Otherwise, a page's first read uses the AI. After that, its last read is reused, and the AI reads the page again only when its role links change or that read is more than 14 days old."
       verification_li_3_html: "<span class='text-highlight'>A role is only closed after the whole list is read.</span> In other words, only when <a class='post-code-link break' href='https://github.com/ZPAlexis/provenance-pipeline/blob/main/workers/verifier/README.md#how-postings-are-verified' target='_blank' rel='noopener'>every role the page lists was read</a>. If the read is incomplete, there's no verdict, and the role is surfaced for human review: a rule enforced by the worker and at the write path."
@@ -884,7 +894,7 @@ en:
         audit_log: "projects/provenance_pipeline/screenshots/audit-log.webp"
         agents: "projects/provenance_pipeline/screenshots/agents.webp"
       alt:
-        banner: "Provenance Pipeline: an AI agent over a funnel, beside a shield with a check mark"
+        banner: "Provenance Pipeline on screen, its pages laid out at an angle: the pipeline, the agents, the audit log and a role's page"
         icon: "Provenance Pipeline icon"
         concepts: "Core concepts: permission sets for AI agents; measured, not assumed; every decision stays human"
         architecture: "Architecture: three ways in, one guarded write path"

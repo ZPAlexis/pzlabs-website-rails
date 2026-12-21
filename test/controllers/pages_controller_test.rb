@@ -72,6 +72,33 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", "JIKO | Alexis Coelho"
     assert_select "meta[name='description'][content=?]", I18n.t("meta.pages.jiko.description", locale: :en)
+    # Its poster heads the page and is its link preview
+    assert_select "img.post-banner-image[src*='JIKO_poster'][alt=?]", I18n.t("portfolio.jiko.alt.banner", locale: :en)
+    assert_select ".post-cover-play-button", 0
+    assert_select "meta[property='og:image']" do |tags|
+      assert_match %r{/assets/projects/jiko/JIKO_poster-\w+\.png\z}, tags.first["content"]
+    end
+  end
+
+  test "Trofy's header is its phone mockup, sized by the page, with its alt text in each language" do
+    %i[en pt].each do |locale|
+      get pages_trofy_url(locale: locale)
+      assert_select ".post-banner-cover.trofy img.post-cover-mockup[src*='Trofy_mockup_banner'][alt=?]", I18n.t("portfolio.trofy.alt.banner", locale: locale)
+      assert_select "meta[property='og:image']" do |tags|
+        assert_match %r{/assets/projects/trofy/Trofy_preview-\w+\.jpg\z}, tags.first["content"]
+      end
+    end
+    assert_select "img[src*='Cover_Trofy']", 0
+  end
+
+  test "the WhatsApp Feed Automation page opens on its laptop banner, also its link preview" do
+    %i[en pt].each do |locale|
+      get pages_n8n_whatsapp_url(locale: locale)
+      assert_select "img.post-banner-image[src*='n8n_banner'][alt=?]", I18n.t("portfolio.n8n_whatsapp.alt.banner", locale: locale)
+      assert_select "meta[property='og:image']" do |tags|
+        assert_match %r{/assets/projects/n8n_whatsapp/n8n_banner-\w+\.png\z}, tags.first["content"]
+      end
+    end
   end
 
   test "a page with no title of its own falls back to the default" do

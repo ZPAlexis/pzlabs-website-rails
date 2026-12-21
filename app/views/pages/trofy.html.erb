@@ -1,10 +1,13 @@
+<% content_for :share_image, t("portfolio.trofy.images.preview") %>
 <% content_for :page_specific_js do %>
   <%= render "shared/prism_loader", languages: ["csharp"] %>
 <% end %>
 
 <main class="main-container">
   <section class="post-section">
-    <%= image_tag "projects/trofy/Cover_Trofy.jpg", class: "post-banner-image cover" %>
+    <div class="post-banner-cover trofy">
+      <%= image_tag t("portfolio.trofy.images.banner"), alt: t("portfolio.trofy.alt.banner"), class: "post-cover-mockup", width: 896, height: 1120 %>
+    </div>
     <div class="post-container">
       <h1 class="post-heading title center">Trofy</h1>
       <div class="post-overview not-selectable">

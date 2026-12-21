@@ -28,8 +28,24 @@
   align-items: center;
 }
 
-.post-banner-cover.jiko {
-  background: radial-gradient(circle at 50% 35%, #1a1c24 0%, #0c0d11 100%);
+/* acoelho.dev's coin, on the design system's primary blue */
+.post-banner-cover.acoelho {
+  background: var(--color-primary);
+}
+
+/* Trofy's phone, on the app's own navy. It grows with the screen, from 280px to 560px tall */
+.post-banner-cover.trofy {
+  padding: 32px 20px;
+  background: radial-gradient(circle at 50% 45%, #1d4f8c 0%, #0f2c57 55%, #0a1d3a 100%);
+}
+
+.post-cover-mockup {
+  display: block;
+  width: auto;
+  height: clamp(280px, 36vw + 140px, 560px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
 }
 
 .post-cover-coin-container {
@@ -55,55 +71,6 @@
   .post-cover-coin {
     height: 300px;
   }
-
-  .post-cover-play-button {
-    width: 180px;
-    height: 180px;
-  }
-
-  .post-cover-play-icon {
-    height: 72px;
-    width: 72px;
-  }
-}
-
-/* JIKO's banner button: the app's gold, on a 3D base it presses down into */
-.post-cover-play-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 140px;
-  height: 140px;
-  border-radius: 9999px;
-  border: 4px solid var(--color-button-border);
-  background-color: var(--color-button-gold);
-  box-shadow: var(--shadow-button) var(--color-button-gold-shadow);
-  cursor: pointer;
-
-  --btn-transition: border 0.1s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.1s ease-out;
-  transition: var(--btn-transition);
-  will-change: transform, box-shadow;
-}
-
-.post-cover-play-button.pressed {
-  border-color: var(--color-button-border-active);
-  transform: translateY(8px);
-  box-shadow: 0 0 0 var(--color-button-border);
-  background-color: var(--color-button-active);
-}
-
-@media (hover: hover) {
-  .post-cover-play-button:hover {
-    background-color: var(--color-button-gold-active);
-  }
-}
-
-.post-cover-play-icon {
-  height: 56px;
-  width: 56px;
-  margin-left: 6px;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .post-banner-image {
@@ -979,6 +946,91 @@ code[class*="language-"] {
 }
 
 /* The project's main actions, at the foot of the facts column */
+/* Case studies on wide screens: the side index (logic/sideIndex.js). The overview card's actions and contents again,
+   in a box in the margin beside the 800px column, that stays in view as the reader scrolls and marks the current
+   section. It shows once the overview card has scrolled away. From 1440px wide the margin fits the box and the
+   widest action ("Technical documentation"); narrower screens keep the floating section buttons instead. */
+.post-side-index {
+  display: none;
+}
+
+@media (min-width: 1440px) {
+  .post-container:has(> .post-side-index) {
+    position: relative;
+  }
+
+  .post-side-index {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 32px);
+    width: min(272px, calc((100vw - var(--max-width-container)) / 2 - 64px));
+  }
+
+  .post-side-index-box {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: calc(100vh - var(--header-height) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--ring-card);
+  }
+
+  .post-side-index-box.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+
+  .motion-ok .post-side-index-box {
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .post-side-index-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Compact, whatever the button (the documentation button's own padding included) */
+  .post-side-index .post-side-index-actions > .cta-button {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: var(--button-height);
+    padding: 4px 8px;
+    gap: 8px;
+    font-size: var(--font-size-tag);
+    white-space: normal;
+  }
+
+  .post-side-index .post-overview-label {
+    margin: 0;
+  }
+
+  .post-side-index .post-contents-link {
+    color: var(--color-text);
+  }
+
+  .post-side-index .post-contents-link.is-current,
+  .post-side-index .post-contents-item:not(.sub) > .post-contents-link.is-current::before {
+    color: var(--color-accent);
+  }
+
+  /* The floating section buttons give way to the side index (the return-to-top button stays) */
+  body:has(.post-side-index) .section-nav-button {
+    display: none !important;
+  }
+}
+
 .post-overview-actions {
   display: flex;
   flex-wrap: wrap;

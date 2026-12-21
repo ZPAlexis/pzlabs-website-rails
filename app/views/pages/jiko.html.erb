@@ -1,10 +1,7 @@
+<% content_for :share_image, t('portfolio.jiko.images.banner') %>
 <main class="main-container">
   <section class="post-section">
-    <div class="post-banner-cover jiko">
-      <button class="js-animated-button post-cover-play-button" data-action="navigate" data-target="https://gojiko.app" data-new-tab="true">
-        <%= image_tag "projects/jiko/jiko_play_icon.svg", class: "post-cover-play-icon", draggable: "false" %>
-      </button>
-    </div>
+    <%= image_tag t('portfolio.jiko.images.banner'), alt: t('portfolio.jiko.alt.banner'), class: "post-banner-image cover no-aspect-ratio" %>
     <div class="post-container">
       <h1 class="post-heading title center large">JIKO</h1>
       <p class="post-text center"><%= t('portfolio.jiko.tagline') %></p>

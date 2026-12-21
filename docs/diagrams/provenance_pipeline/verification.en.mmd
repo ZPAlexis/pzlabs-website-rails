@@ -14,6 +14,11 @@ flowchart TB
     reuse["`Reuse the
     last read, free`"]
   end
+  freecheck{{"`A free check,
+  or no API key?`"}}
+  assistant["`Left for the user's own
+  AI assistant, which reads it
+  over MCP, on their plan`"]
   readai["`Read the page
   in a real browser,
   with the AI: paid,
@@ -37,10 +42,13 @@ flowchart TB
   api -- "`yes`" --> readapi
   api -- "`no`" --> changed
   changed -- "`no`" --> reuse
-  changed -- "`yes`" --> readai
+  changed -- "`yes`" --> freecheck
+  freecheck -- "`no`" --> readai
+  freecheck -- "`yes`" --> assistant
   readapi --> list
   reuse --> list
   readai --> list
+  assistant --> list
   list --> whole
   whole -- "`no`" --> noanswer
   whole -- "`yes`" --> inlist
