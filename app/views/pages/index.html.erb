@@ -20,11 +20,12 @@
     <%# The photo says hello; the role sits right above the statement (the page's h1); then what Alexis is looking for,
         and two ways on: the profile, or contact. The name is in the bubble, the header and the page title. %>
     <div class="home-hero-inner">
-      <div class="home-hero-greeting">
+      <%# The greeting types in; a click on the photo or the bubble types the next line (logic/heroBubble.js) %>
+      <div class="home-hero-greeting js-hero-greeting" data-lines="<%= t('home.hero.bubble_lines').to_json %>">
         <%= image_tag "zero.png", class: "home-hero-photo not-selectable", alt: "" %>
         <div class="home-hero-bubble-container">
           <%= image_tag "icons/chat-bubble-prism-light.svg", class: "home-hero-bubble-prism not-selectable", alt: "" %>
-          <p class="home-hero-bubble"><%= t('home.hero.bubble') %></p>
+          <p class="home-hero-bubble js-hero-bubble"><%= t('home.hero.bubble') %></p>
         </div>
       </div>
       <div class="home-hero-heading">

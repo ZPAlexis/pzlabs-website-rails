@@ -103,6 +103,12 @@ en:
   home:
     hero:
       bubble: "Hi! I'm Alexis"
+      bubble_lines:
+        - "Hope you like what you see!"
+        - "I automate and fix bottlenecks"
+        - "I love a good workflow diagram"
+        - "There's a coin game on /play"
+        - "Check out my projects!"
       title: "GTM Engineer · Revenue Operations"
       value_html: "I build the systems that generate and manage revenue pipeline: <span>CRM architecture</span>, <span>workflow automation</span> and <span>governed AI agents</span>."
       open_to: "Open to GTM Engineer, RevOps and Sales Ops roles · Remote"

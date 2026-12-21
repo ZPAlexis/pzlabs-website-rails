@@ -294,6 +294,16 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-action=navigate][data-target='#']", 0
   end
 
+  test "the hero bubble carries its extra lines, five in each language, none over 30 characters" do
+    %i[en pt].each do |locale|
+      lines = I18n.t("home.hero.bubble_lines", locale: locale)
+      assert_equal 5, lines.size, locale
+      lines.each { |line| assert_operator line.length, :<=, 30, "#{locale}: #{line}" }
+      get root_url(locale: locale)
+      assert_select ".js-hero-greeting[data-lines=?] .js-hero-bubble", lines.to_json, text: I18n.t("home.hero.bubble", locale: locale)
+    end
+  end
+
   test "tests use stand-ins for the contact details, never the credentials" do
     assert_equal({ email_user: "someone", email_domain: "example.com", whatsapp: "15555550100" }, PagesHelper.contact)
   end

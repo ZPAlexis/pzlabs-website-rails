@@ -51,11 +51,15 @@
   max-width: var(--max-width-container);
 }
 
-/* The photo and its "Hi!" bubble */
+/* The photo and its "Hi!" bubble. The row is as wide as its content, so only the photo and the bubble take a click
+   (logic/heroBubble.js), and as tall as the photo: a bubble of two lines (68px) is still shorter, so a longer line
+   grows the bubble around its middle and nothing below moves. */
 .home-hero-greeting {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .home-hero-photo {
@@ -71,6 +75,7 @@
 .home-hero-bubble-container {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .home-hero-bubble-prism {
@@ -82,6 +87,8 @@
 .home-hero-bubble {
   position: relative;
   z-index: 2;
+  min-width: 44px;
+  min-height: calc(var(--font-size-small) * var(--leading-small) + 20px);
   padding: 10px 16px;
   border-radius: 18px;
   background-color: var(--color-button);
@@ -90,7 +97,60 @@
   letter-spacing: var(--tracking-text);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-dark);
-  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* When the page opens, the bubble pops in small from its tail, and grows as the greeting types in. Until the script
+   starts it waits hidden (and shows anyway after a moment, should the script not run). */
+.motion-ok .home-hero-bubble-container:not(.is-ready) {
+  opacity: 0;
+  animation: home-hero-bubble-fallback 0s 1.5s forwards;
+}
+
+.motion-ok .home-hero-bubble-container.is-ready {
+  transform-origin: left center;
+  animation: home-hero-bubble-pop 0.15s ease-out;
+}
+
+@keyframes home-hero-bubble-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes home-hero-bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* A line wrapping to a second line (or back) eases the bubble's height open (or closed) */
+.motion-ok .home-hero-bubble.is-easing {
+  transition: height 0.15s ease-out;
+}
+
+/* The photo and the bubble take a click: a pointer, a slight lift on hover, and while pressed they shrink a little,
+   like the project cards (95% rather than their 99%: on a 96px photo, 99% wouldn't show) */
+.home-hero-greeting.is-interactive {
+  cursor: pointer;
+}
+
+.motion-ok .home-hero-greeting.is-interactive .home-hero-photo,
+.motion-ok .home-hero-greeting.is-interactive .home-hero-bubble-container {
+  transition: transform 0.12s ease-out;
+}
+
+@media (hover: hover) {
+  .motion-ok .home-hero-greeting.is-interactive:not(.is-pressed):hover .home-hero-photo,
+  .motion-ok .home-hero-greeting.is-interactive:not(.is-pressed):hover .home-hero-bubble-container {
+    transform: translateY(-2px);
+  }
+}
+
+.home-hero-greeting.is-pressed .home-hero-photo,
+.home-hero-greeting.is-pressed .home-hero-bubble-container {
+  transform: scale(0.95);
 }
 
 /* The role, in blue monospace, right above the statement (on phones it may wrap to two lines) */
