@@ -131,7 +131,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.post-code-link[href^='http']:not([target='_blank'][rel='noopener'])", 0
     assert_select "a.post-code-link[data-email-user][data-email-domain]", 1
     assert_select "a.post-code-link[href^='https://www.linkedin.com/']", 1
-    assert_select "a.post-code-link[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
+    assert_select "a.post-code-link[data-whatsapp=?][target=_blank]", PagesHelper.contact[:whatsapp].reverse, text: "WhatsApp"
     assert_select "button.doc-button[data-target^='#{repo}'][data-new-tab='true']", 8
     assert_select "button.doc-button .doc-button-path", text: "docs/install.md:"
     assert_select "button.doc-button .doc-button-path", text: "docs/build-stages.md:"
@@ -269,29 +269,33 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
   test "the homepage never writes the email address whole, and its button carries the envelope" do
     get root_url(locale: :en)
-    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    address = PagesHelper.contact.values_at(:email_user, :email_domain).join("@")
     assert_not_includes response.body, address
     assert_not_includes response.body, "mailto:"
     assert_select "#contact a.home-contact-address[data-email-user=?][data-email-domain=?][data-email-reveal=true]",
-      PagesHelper::CONTACT_EMAIL[:user].reverse, PagesHelper::CONTACT_EMAIL[:domain].reverse
+      PagesHelper.contact[:email_user].reverse, PagesHelper.contact[:email_domain].reverse
     assert_select "#contact a.home-contact-address img.button-icon[alt='']", 1
     assert_select "#contact", text: /Resume on request/, count: 0
-    assert_select "#contact a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, text: "WhatsApp"
+    assert_select "#contact a[data-whatsapp=?][target=_blank]", PagesHelper.contact[:whatsapp].reverse, text: "WhatsApp"
   end
 
   test "no page writes the email address whole, nor the old one" do
-    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
+    address = PagesHelper.contact.values_at(:email_user, :email_domain).join("@")
     [ about_url(locale: :en), pages_provenance_pipeline_url(locale: :pt) ].each do |url|
       get url
       assert_not_includes response.body, address, url
       assert_not_includes response.body, "mailto:", url
-      assert_not_includes response.body, "alexis@pzlabs.tech", url
+      assert_no_match(/[\w.+-]+@pzlabs\.tech/, response.body, url)
     end
     get about_url(locale: :en)
-    assert_select "a[data-email-user=?][data-email-domain=?]", PagesHelper::CONTACT_EMAIL[:user].reverse,
-      PagesHelper::CONTACT_EMAIL[:domain].reverse, 2
+    assert_select "a[data-email-user=?][data-email-domain=?]", PagesHelper.contact[:email_user].reverse,
+      PagesHelper.contact[:email_domain].reverse, 2
     assert_select "a[data-email-user][aria-label=?]", "Email", 1
     assert_select "[data-action=navigate][data-target='#']", 0
+  end
+
+  test "tests use stand-ins for the contact details, never the credentials" do
+    assert_equal({ email_user: "someone", email_domain: "example.com", whatsapp: "15555550100" }, PagesHelper.contact)
   end
 
   test "no page writes the WhatsApp number whole" do
@@ -299,11 +303,11 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       pages_provenance_pipeline_url(locale: :pt) ].each do |url|
       get url
       assert_response :success
-      assert_not_includes response.body, PagesHelper::CONTACT_WHATSAPP, url
+      assert_not_includes response.body, PagesHelper.contact[:whatsapp], url
       assert_not_includes response.body, "wa.me", url
     end
     get about_url(locale: :en)
-    assert_select "a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, 2
+    assert_select "a[data-whatsapp=?][target=_blank]", PagesHelper.contact[:whatsapp].reverse, 2
     assert_select "a[data-whatsapp][aria-label=?]", "WhatsApp", 1
   end
 

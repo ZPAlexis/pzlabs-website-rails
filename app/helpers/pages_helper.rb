@@ -95,18 +95,30 @@ module PagesHelper
             **options)
   end
 
-  # The contact address, kept in one place. Pages never carry it whole: email_link writes it reversed, in two
-  # parts, and logic/contactLinks.js puts it together in the browser, out of reach of simple scrapers.
-  CONTACT_EMAIL = { user: "avfcoelho", domain: "gmail.com" }.freeze
+  # The contact address and WhatsApp number, kept out of the repo: in the encrypted credentials (contact: email,
+  # whatsapp; bin/rails credentials:edit). They're read when a page first needs them, never at boot, since the Docker
+  # build compiles assets without the key. Tests, and a clone without the key, use these stand-ins instead (a
+  # made-up address and number); production without the real ones fails loudly rather than showing broken links.
+  CONTACT_STAND_IN = { email: "someone@example.com", whatsapp: "15555550100" }.freeze
 
-  # The WhatsApp number, kept in one place: international format, digits only (WhatsApp's wa.me format). Pages
-  # carry it reversed (whatsapp_reversed), and logic/contactLinks.js puts the wa.me link together in the browser.
-  CONTACT_WHATSAPP = "5511995873453".freeze
+  # { email_user:, email_domain:, whatsapp: }, the number in international format, digits only (wa.me's format)
+  def self.contact
+    @contact ||= begin
+      values = Rails.application.credentials.contact unless Rails.env.test?
+      if values.blank?
+        raise "The contact details are missing from the credentials (contact: email, whatsapp)" if Rails.env.production?
+        values = CONTACT_STAND_IN
+      end
+      user, domain = values.fetch(:email).split("@", 2)
+      { email_user: user, email_domain: domain, whatsapp: values.fetch(:whatsapp).to_s }.freeze
+    end
+  end
 
   # The address as pages carry it: reversed, in two parts (data-email-user, data-email-domain, and the
-  # %{email_user} / %{email_domain} in i18n links)
+  # %{email_user} / %{email_domain} in i18n links). Pages never carry it whole; logic/contactLinks.js puts it
+  # together in the browser, on click.
   def email_data
-    { email_user: CONTACT_EMAIL[:user].reverse, email_domain: CONTACT_EMAIL[:domain].reverse }
+    { email_user: PagesHelper.contact[:email_user].reverse, email_domain: PagesHelper.contact[:email_domain].reverse }
   end
 
   # A link that becomes a mailto: link in the browser, only once someone clicks it (logic/contactLinks.js). With
@@ -125,7 +137,7 @@ module PagesHelper
 
   # The number as pages carry it: for data-whatsapp attributes, and the %{whatsapp} in i18n links
   def whatsapp_reversed
-    CONTACT_WHATSAPP.reverse
+    PagesHelper.contact[:whatsapp].reverse
   end
 
   # Renders a post image, or a labelled placeholder box until the image file exists.

@@ -14,8 +14,8 @@ class HomepagesTest < ApplicationSystemTestCase
     ".forEach((a) => a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))".freeze
 
   test "the contact email and WhatsApp are put together only once someone clicks them, never from the keyboard" do
-    address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
-    whatsapp = "https://wa.me/#{PagesHelper::CONTACT_WHATSAPP}"
+    address = PagesHelper.contact.values_at(:email_user, :email_domain).join("@")
+    whatsapp = "https://wa.me/#{PagesHelper.contact[:whatsapp]}"
     unassembled = "a[href^='mailto:'], a[href^='https://wa.me']"
 
     visit root_url
