@@ -172,6 +172,7 @@ en:
     game_projects_title: "Game Prototypes"
     game_projects_description: "Games built to explore the foundations of game design and experiment with systems and gameplay mechanics."
     game_projects_flavor: "Opportunities I took to turn a long-standing interest in game design into hands-on practice, enriching the foundation of the gamified products and experiences I build today."
+    other_game_prototype: "Check out the other game prototype:"
     groups:
       revenue: "Revenue systems and automation"
       products: "Products"

@@ -283,6 +283,18 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-action=navigate][data-target='#']", 0
   end
 
+  test "each game page leads to the other game first, and its project list skips the Game Prototypes card" do
+    { pages_born_survivor_url(locale: :en) => "/en/projects/flappy_astronaut",
+      pages_flappy_astronaut_url(locale: :pt) => "/pt/projects/born_survivor" }.each do |url, other|
+      get url
+      locale = url.include?("/pt/") ? :pt : :en
+      assert_select "p.text-highlight", text: I18n.t("projects.other_game_prototype", locale: locale)
+      assert_select "a.project-card-link[href=?]", other, 1
+      assert_select "a.project-card-link[href=?]", "/#{locale}/projects/games", 0
+      assert_select "a.project-card-link[href=?]", "/#{locale}/projects/provenance_pipeline", 1
+    end
+  end
+
   test "the hero bubble carries its extra lines, five in each language, none over 30 characters" do
     %i[en pt].each do |locale|
       lines = I18n.t("home.hero.bubble_lines", locale: locale)

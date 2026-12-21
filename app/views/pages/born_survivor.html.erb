@@ -147,8 +147,12 @@ public void GeneratePowerUpOptions() {
 
   <section class="post-references-section">
     <div class="post-references-container">
+      <%# The other game first; then the other projects, without the Game Prototypes card (it lists just these two) %>
+      <p class="post-text center half text-highlight"><%= t('projects.other_game_prototype') %></p>
+      <%= render "shared/projects_list_games", skip: "born_survivor" %>
+      <div class="post-spacing"></div>
       <p class="post-text center half text-highlight"><%= t('about.cta_projects') %></p>
-      <%= render "shared/projects_list", skip: "born_survivor" %>
+      <%= render "shared/projects_list", skip: "games" %>
     </div>
   </section>
 </main>

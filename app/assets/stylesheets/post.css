@@ -30,7 +30,7 @@
 
 /* acoelho.dev's coin, on the design system's primary blue */
 .post-banner-cover.acoelho {
-  background: var(--color-primary);
+  background: var(--color-primary-shade);
 }
 
 /* Trofy's phone, on the app's own navy. It grows with the screen, from 280px to 560px tall */
@@ -319,9 +319,16 @@
   height: 0;
   overflow: hidden;
   box-shadow: var(--shadow-spread) var(--color-shadow);
+}
 
-  user-select: none;
-  -webkit-user-select: none;
+/* A vertical video (a YouTube Short, like Trofy's demo): a 9:16 player, centred and no wider than a phone, so the
+   clip fills it instead of sitting as a thin strip inside a 16:9 frame */
+.post-video.vertical {
+  align-self: center;
+  width: min(100%, 360px);
+  height: auto;
+  padding-bottom: 0;
+  aspect-ratio: 9 / 16;
 }
 
 .post-video iframe {
@@ -424,6 +431,18 @@
   text-shadow: none;
   transition: background-color 0.3s ease, color 0.3s ease;
   line-height: var(--leading-small);
+}
+
+/* On phones, inline code may wrap (at its spaces, and mid-word only when one word is wider than the line), so a long
+   snippet never pushes the page wider than the screen; the pill repeats on each line */
+@media (max-width: 600px) {
+  .post-code,
+  .post-code-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 }
 
 .post-code-link.bg {

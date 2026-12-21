@@ -80,6 +80,21 @@ class HomepagesTest < ApplicationSystemTestCase
     page.driver.browser.manage.window.resize_to(1400, 1400)
   end
 
+  test "on a phone, About's cards (focus areas, tools, interests) stay 20px apart, so their rings never touch" do
+    page.driver.browser.manage.window.resize_to(375, 800)
+    visit about_url(locale: I18n.default_locale)
+    gaps = evaluate_script(<<~JS)
+      [...document.querySelectorAll('.about-skills-cards-container')].flatMap((container) => {
+        const cards = [...container.children].map((card) => card.getBoundingClientRect());
+        return cards.slice(1).map((card, i) => Math.round(card.top - cards[i].bottom));
+      })
+    JS
+    assert_operator gaps.size, :>, 20
+    assert_equal [ 20 ], gaps.uniq
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
+
   test "on a phone, the header's menu opens the links and closes with Escape" do
     page.driver.browser.manage.window.resize_to(390, 844)
     visit root_url

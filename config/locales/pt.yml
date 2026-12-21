@@ -172,6 +172,7 @@ pt:
     game_projects_title: "Protótipos de Jogos"
     game_projects_description: "Jogos criados para explorar os fundamentos de game design e experimentar sistemas e mecânicas de jogabilidade."
     game_projects_flavor: "Oportunidades que aproveitei para transformar um interesse de longa data em design de jogos em prática concreta, enriquecendo a base dos produtos e experiências gamificadas que desenvolvo hoje."
+    other_game_prototype: "Confira o outro protótipo de jogo:"
     groups:
       revenue: "Sistemas de receita e automação"
       products: "Produtos"
