@@ -109,14 +109,15 @@ module PagesHelper
     { email_user: CONTACT_EMAIL[:user].reverse, email_domain: CONTACT_EMAIL[:domain].reverse }
   end
 
-  # A link that becomes a mailto: link in the browser. With show_address, its text becomes the address too;
-  # until then (and without JavaScript) it reads as the block's own content.
-  def email_link(show_address: false, **options, &block)
-    data = (options.delete(:data) || {}).merge(email_data, email_show: (show_address ? "true" : nil)).compact
+  # A link that becomes a mailto: link in the browser, only once someone clicks it (logic/contactLinks.js). With
+  # reveal, the click that opens the mail app also shows the address in place of its label (a .js-email-text inside
+  # it, or the whole link), for anyone without a mail app. Without JavaScript it reads as the block's own content.
+  def email_link(reveal: false, **options, &block)
+    data = (options.delete(:data) || {}).merge(email_data, email_reveal: (reveal ? "true" : nil)).compact
     link_to("#contact", options.merge(data: data), &block)
   end
 
-  # A link that becomes the wa.me link in the browser (a new tab)
+  # A link that becomes the wa.me link in the browser, only once someone clicks it (a new tab)
   def whatsapp_link(**options, &block)
     data = (options.delete(:data) || {}).merge(whatsapp: whatsapp_reversed)
     link_to("#contact", options.merge(data: data, target: "_blank", rel: "noopener"), &block)

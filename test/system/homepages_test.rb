@@ -8,18 +8,42 @@ class HomepagesTest < ApplicationSystemTestCase
     assert_selector "footer"
   end
 
-  test "the contact email and WhatsApp are put together in the browser, on the homepage and About" do
-    visit root_url
+  # A press (pointerdown) puts a link together, as a click would; clicking WhatsApp or a mailto: link for real
+  # would open the app
+  PRESS_CONTACT_LINKS = "document.querySelectorAll('a[data-email-user], a[data-whatsapp]')" \
+    ".forEach((a) => a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))".freeze
+
+  test "the contact email and WhatsApp are put together only once someone clicks them, never from the keyboard" do
     address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
     whatsapp = "https://wa.me/#{PagesHelper::CONTACT_WHATSAPP}"
-    within("#contact") do
-      assert_selector "a.home-contact-address[href='mailto:#{address}']", text: address
-      assert_selector "a[href='#{whatsapp}']", text: "WhatsApp"
-    end
+    unassembled = "a[href^='mailto:'], a[href^='https://wa.me']"
 
-    visit about_url(locale: I18n.default_locale)
-    assert_selector "button[data-target='#{whatsapp}']", count: 2, visible: :all
-    assert_selector "button[data-target='mailto:#{address}']", count: 2, visible: :all
+    visit root_url
+    assert_no_selector unassembled, visible: :all
+    within("#contact") do
+      assert_no_text address
+      find("a.home-contact-address").send_keys(:enter)
+      assert_no_text address
+      assert_no_selector unassembled, visible: :all
+
+      # One click opens the mail app and shows the address. The test notes whether anything held the link back,
+      # then holds it back itself, so the browser doesn't hand the mailto: link to the system
+      page.execute_script("document.addEventListener('click', (e) => { window.__held = e.defaultPrevented; e.preventDefault(); })")
+      find("a.home-contact-address").click
+      assert_selector "a.home-contact-address[href='mailto:#{address}']", text: address
+      assert_equal false, evaluate_script("window.__held")
+    end
+    page.execute_script(PRESS_CONTACT_LINKS)
+    assert_selector "#contact a[href='#{whatsapp}'][target=_blank]", text: "WhatsApp"
+
+    [ about_url(locale: I18n.default_locale), pages_provenance_pipeline_url(locale: :pt) ].each do |url|
+      visit url
+      assert_no_selector unassembled, visible: :all
+      page.execute_script(PRESS_CONTACT_LINKS)
+      count = url.include?("about") ? 2 : 1
+      assert_selector "a[href='mailto:#{address}']", count: count, visible: :all
+      assert_selector "a[href='#{whatsapp}'][target=_blank]", count: count, visible: :all
+    end
   end
 
   test "on desktop the capabilities stand still, all in view" do

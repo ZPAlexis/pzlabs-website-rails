@@ -27,12 +27,13 @@
         <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="https://www.linkedin.com/in/coelhoalexis/" data-new-tab="true" data-tracking="linkedInClick">
           <%= image_tag "icons/icon_linkedin_dark.png", class: "button-icon" %>LinkedIn
         </button>
-        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="#" data-email-user="<%= email_data[:email_user] %>" data-email-domain="<%= email_data[:email_domain] %>" data-new-tab="true">
-          <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>Email
-        </button>
-        <button class="js-animated-button cta-button nav-button social fade-up" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
-          <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>WhatsApp
-        </button>
+        <%# Email and WhatsApp: links put together only once someone uses them (PagesHelper#email_link, #whatsapp_link) %>
+        <%= email_link(class: "js-animated-button cta-button nav-button social fade-up") do %>
+          <%= image_tag "icons/icon_email_dark.png", class: "button-icon", alt: "" %><%= t('home.contact.email_label') %>
+        <% end %>
+        <%= whatsapp_link(class: "js-animated-button cta-button nav-button social fade-up") do %>
+          <%= image_tag "icons/icon_wa_dark.png", class: "button-icon", alt: "" %><%= t('home.contact.whatsapp') %>
+        <% end %>
       </div>
     </div>
   </section>
@@ -208,12 +209,12 @@
       <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="https://www.linkedin.com/in/coelhoalexis/" data-new-tab="true" data-tracking="linkedInClick">
         <%= image_tag "icons/icon_linkedin_dark.png", class: "button-icon" %>
       </button>
-      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="#" data-email-user="<%= email_data[:email_user] %>" data-email-domain="<%= email_data[:email_domain] %>" data-new-tab="true">
-        <%= image_tag "icons/icon_email_dark.png", class: "button-icon" %>
-      </button>
-      <button class="js-animated-button cta-button nav-button" data-action="navigate" data-target="#" data-whatsapp="<%= whatsapp_reversed %>" data-new-tab="true">
-        <%= image_tag "icons/icon_wa_dark.png", class: "button-icon" %>
-      </button>
+      <%= email_link(class: "js-animated-button cta-button nav-button", aria: { label: t('home.contact.email_label') }) do %>
+        <%= image_tag "icons/icon_email_dark.png", class: "button-icon", alt: "" %>
+      <% end %>
+      <%= whatsapp_link(class: "js-animated-button cta-button nav-button", aria: { label: t('home.contact.whatsapp') }) do %>
+        <%= image_tag "icons/icon_wa_dark.png", class: "button-icon", alt: "" %>
+      <% end %>
     </div>
   </section>
 </main>

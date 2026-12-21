@@ -262,7 +262,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".about-hero-container > .about-hero-open", text: looking_for
     assert_select ".about-hero-open span span", "I want to join a revenue team for the long term and build the systems it runs on."
     assert_select ".about-hero-open .home-hero-status", 1
-    assert_select ".about-hero-container > .about-hero-links button", 4
+    assert_select ".about-hero-container > .about-hero-links > .cta-button", 4
     assert_select ".about-text-description", text: looking_for, count: 0
     assert_select ".about-bio-title-text", text: I18n.t("home.hero.open_to", locale: :en), count: 0
   end
@@ -272,7 +272,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     address = PagesHelper::CONTACT_EMAIL.values_at(:user, :domain).join("@")
     assert_not_includes response.body, address
     assert_not_includes response.body, "mailto:"
-    assert_select "#contact a.home-contact-address[data-email-user=?][data-email-domain=?][data-email-show=true]",
+    assert_select "#contact a.home-contact-address[data-email-user=?][data-email-domain=?][data-email-reveal=true]",
       PagesHelper::CONTACT_EMAIL[:user].reverse, PagesHelper::CONTACT_EMAIL[:domain].reverse
     assert_select "#contact a.home-contact-address img.button-icon[alt='']", 1
     assert_select "#contact", text: /Resume on request/, count: 0
@@ -288,8 +288,10 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_not_includes response.body, "alexis@pzlabs.tech", url
     end
     get about_url(locale: :en)
-    assert_select "button[data-email-user=?][data-email-domain=?]", PagesHelper::CONTACT_EMAIL[:user].reverse,
+    assert_select "a[data-email-user=?][data-email-domain=?]", PagesHelper::CONTACT_EMAIL[:user].reverse,
       PagesHelper::CONTACT_EMAIL[:domain].reverse, 2
+    assert_select "a[data-email-user][aria-label=?]", "Email", 1
+    assert_select "[data-action=navigate][data-target='#']", 0
   end
 
   test "no page writes the WhatsApp number whole" do
@@ -301,7 +303,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_not_includes response.body, "wa.me", url
     end
     get about_url(locale: :en)
-    assert_select "button[data-whatsapp=?]", PagesHelper::CONTACT_WHATSAPP.reverse, 2
+    assert_select "a[data-whatsapp=?][target=_blank]", PagesHelper::CONTACT_WHATSAPP.reverse, 2
+    assert_select "a[data-whatsapp][aria-label=?]", "WhatsApp", 1
   end
 
   test "the homepage shows the capabilities, the focus cards with their tools and proof, how I work and selected work" do

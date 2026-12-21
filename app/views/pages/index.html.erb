@@ -148,15 +148,15 @@
     </div>
   </section>
 
-  <%# 7. Contact: open on the page, centred. The email and WhatsApp links are put together in the browser
-      (PagesHelper#email_link, #whatsapp_link). %>
+  <%# 7. Contact: open on the page, centred. The email and WhatsApp links are put together in the browser, only once
+      someone clicks them; the Email button's click also shows the address (PagesHelper#email_link, #whatsapp_link). %>
   <section class="home-section home-contact" id="contact" aria-labelledby="contact-title">
     <div class="home-section-inner">
       <h2 class="home-section-title" id="contact-title"><%= t('home.contact.title') %></h2>
       <div class="home-contact-email">
-        <%= email_link(show_address: true, class: "cta-button primary large home-contact-address", data: { tracking: "emailClick" }) do %>
+        <%= email_link(reveal: true, class: "cta-button primary large home-contact-address", data: { tracking: "emailClick" }) do %>
           <%= image_tag "icons/icon_email_dark.png", class: "button-icon small", alt: "" %>
-          <span class="js-email-text"><%= t('home.contact.email_label') %></span>
+          <span class="js-email-text" aria-live="polite"><%= t('home.contact.email_label') %></span>
         <% end %>
       </div>
       <div class="home-contact-links">
