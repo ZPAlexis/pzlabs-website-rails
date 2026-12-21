@@ -161,8 +161,6 @@ en:
   projects:
     secondary_github_label: "View the code on GitHub"
     secondary_jiko_label: "Open the JIKO app"
-    status:
-      coming_soon: "Coming Soon"
     back: "Explore Other Projects"
     provenance_pipeline_project_description: "A CRM with governed AI agents for job searching. Every change traceable, every decision human."
     jiko_project_description: "Productivity web app to monitor your focus sessions in real time and track your long-term performance trends."
@@ -182,7 +180,6 @@ en:
   about:
     bio_role: "GTM Engineer"
     bio_location: "São Paulo, Brazil"
-    services: "What I focus on"
     intro_title: "Hi,"
     intro_1: "I'm a Go-to-Market Engineer who builds the systems that generate and manage revenue pipeline. My work goes well beyond configuring tools: I design the process behind them, and when a tool stops short, I build the integration or the application that closes the gap."
     intro_2: "My background spans revenue operations consulting across four countries, technical liaison work between Product and Sales teams, and hands-on full-stack application development."
@@ -219,9 +216,7 @@ en:
     ai_4: "In practice, this means that I start every project by documenting the idea and building out my own structure, logic and design decisions. Only then does AI come into the process, helping me implement, refactor and polish much faster than I could alone, under my direction and review. I still wrestle with the tension between ownership, speed, and control, but I keep landing in the same place: used carefully and methodically, AI raises the quality of what I ship; it doesn't replace the thinking behind it."
     ai_5_html: "<a class='link' href='/en/projects/provenance_pipeline'>Provenance Pipeline</a> is the live example: AI agents doing real work under permissions a person sets."
     closing: "Thanks for the interest in my profile. If my background, projects, or anything else here caught your attention, send me an email, a WhatsApp or a LinkedIn message, and let's talk."
-    projects_btn: "Explore my projects"
     coin_game_btn: "Try the coin game"
-    cta: "Get in touch:"
     cta_projects: "Explore other projects:"
     tools:
       gtm: "CRM and GTM"
@@ -240,7 +235,6 @@ en:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiration:<br></span>Flappy Bird"
       index: "Index:"
-      objective: "Objective"
       objective_1: "The goal of this project was to develop the fundamentals needed to create an interactive game, with the main objective to explore the depth of complexities involved in creating a gamified experience."
       objective_2: "Developing a fully fledged game is a complex and time-consuming process. In order to create an experience that is truly memorable there really is a huge amount of effort required to develop the inovative game mechanics, design intuitive user interfaces, produce quality art assets, create a feedback loop from qualified users, and many other steps that require time and a clear vision of what the project should become."
       objective_3_html: "Flappy Astronaut was inspired by <a class='link' href='https://flappybird.io/' target='_blank'>Flappy Bird</a>, a simple game where you must keep a bird in the air while not touching any of the obstacles. The scope was limited on purpose so I could focus on the process and not the end result."
@@ -284,7 +278,6 @@ en:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiration:<br></span>Vampire Survivors"
       index: "Index:"
-      objective: "Objective"
       objective_1: "Born Survivor is a simple demo game with the objective of developing more complex game mechanics. This project was focused on a “Pick 1 of 3” feature, a rogue-like style mechanic to uncover the complexities derived from it and potential for future usage in other projects. The end goal was not to release a fully developed game, but just an experience that accomplished this objective."
       objective_2: "A “Pick 1 of 3” rogue-like mechanic is a recent trend popularized by the game Vampire Survivors. It presents the user with the opportunity to choose one in three choices that get randomly selected from a long list of power-ups. The randomized nature creates an almost infinite level of variety to each gameplay session and gives additional longevity to the whole experience."
       concepts: "Concepts"
@@ -342,7 +335,6 @@ en:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiration:<br></span>Duolingo"
       index: "Index:"
-      objective: "Objective"
       objective_1: "Trofy is a mobile app with the objective to help you achieve your goals by gamifying personal objectives and reinforcing the development of good habits. The name refers to the act of receiving a trophy given to yourself by yourself."
       objective_2: "After years of struggling with procrastination as a kid, it slowly became clear that the best way to create motivation to maintain new habits was to document and review the progress over time. Seeing historical trends of even slightly improvements motivated me to keep going. Trofy's objective was to transform that methodology into a game that would inspire others to focus on personal improvement with a gamified approach."
       objective_3: "The app's idea was inspired by Duolingo's gamified education methodology, where users have clear progression goals, get points to spend on extra lives, and can easily opt-in to compete with other users in in-app ladders with multiple levels of difficulty ranks."
@@ -416,7 +408,6 @@ en:
         timeline: "projects/acoelho/en/Timeline_EN.png"
         coin_gif: "icons/coin_spin.gif"
         ci_screenshot: "projects/acoelho/CI_Screenshot.png"
-        closing: "icons/coin_idle.gif"
       category_html: "<span class='text-highlight'>Category:<br></span>Full-Stack Web Application"
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       index: "Index:"

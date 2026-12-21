@@ -161,8 +161,6 @@ pt:
   projects:
     secondary_github_label: "Ver o código no GitHub"
     secondary_jiko_label: "Abrir o app JIKO"
-    status:
-      coming_soon: "Em Breve"
     back: "Ver Outros Projetos"
     provenance_pipeline_project_description: "Um CRM com governança de IA para buscas de emprego. Cada alteração rastreável, cada decisão humana."
     jiko_project_description: "App web de produtividade para monitorar sessões de foco e ajudar na análise de performance pessoal."
@@ -182,7 +180,6 @@ pt:
   about:
     bio_role: "GTM Engineer"
     bio_location: "São Paulo, Brasil"
-    services: "Meu foco"
     intro_title: "Oi,"
     intro_1: "Sou um Engenheiro Go-to-Market: construo os sistemas que geram e gerenciam pipeline de receita. Meu trabalho vai muito além de configurar ferramentas: desenho o processo por trás delas e, quando uma ferramenta não é suficiente, construo a integração ou a aplicação que preenche essa lacuna."
     intro_2: "Minha trajetória inclui consultoria em revenue operations em quatro países, atuação como elo técnico entre times de Produto e Vendas, e desenvolvimento de aplicações full-stack."
@@ -219,9 +216,7 @@ pt:
     ai_4: "Na prática, isso significa que eu começo todo projeto documentando a ideia e construindo minha própria estrutura, lógica e decisões de design. Só então a IA entra no processo, me ajudando a implementar, refatorar e refinar muito mais rápido do que eu conseguiria sozinho, sob a minha direção e revisão. Ainda lido com a tensão entre autoria, velocidade e controle, mas sempre chego à mesma conclusão: usada com cuidado e método, a IA eleva a qualidade do que eu entrego, sem substituir o raciocínio por trás dele."
     ai_5_html: "O <a class='link' href='/pt/projects/provenance_pipeline'>Provenance Pipeline</a> é o exemplo prático: agentes de IA fazendo trabalho real sob permissões definidas por uma pessoa."
     closing: "Obrigado pelo interesse no meu perfil. Se meu histórico, meus projetos ou qualquer outra coisa aqui chamou sua atenção, me envie um e-mail, uma mensagem no WhatsApp ou no LinkedIn, e vamos conversar."
-    projects_btn: "Conheça meus projetos"
     coin_game_btn: "Experimente o jogo da moeda"
-    cta: "Entre em contato:"
     cta_projects: "Confira outros projetos:"
     tools:
       gtm: "CRM e GTM"
@@ -240,7 +235,6 @@ pt:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiração:<br></span>Flappy Bird"
       index: "Índice:"
-      objective: "Objetivos"
       objective_1: "O objetivo desse projeto foi desenvolver os fundamentos necessários para criação de jogos, com o foco principal de explorar as complexidades envolvidas em criar uma experiência gamificada."
       objective_2: "Desenvolver jogos completos é um processo complexo e demorado. Para criar uma experiência realmente memorável é preciso criar mecânicas inovadoras, desenvolver interfaces intuitivas, produzir artes chamativas, elaborar um loop de feedback de testes com usuários qualificados, e muitas outras etapas que requerem tempo e uma visão clara de onde o projeto deve chegar."
       objective_3_html: "O Flappy Astronaut foi inspirado por <a class='link' href='https://flappybird.io/' target='_blank'>Flappy Bird</a>, um jogo simples onde você deve manter um passaro no ar enquanto evita bater nos obstaculos. O escopo desse projeto foi limitado de propósito para focar na qualidade do processo de criação e não na substância do resultado final."
@@ -284,7 +278,6 @@ pt:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiração:<br></span>Vampire Survivors"
       index: "Índice:"
-      objective: "Objetivo"
       objective_1: "Born Survivor é uma simples demo com o objetivo de desenvolver mecânicas de jogo mais complexas. Esse projeto teve como foco uma mecânica de jogo no estilo rogue-like “Escolha 1 entre 3”, para explorar as complexidades envolvidas e o potencial de uso em projetos futuros. O objetivo final não era lançar um jogo completo, mas criar uma experiência que cumprisse essa proposta."
       objective_2: "A mecânica rogue-like “Escolha 1 entre 3” é uma tendência recente popularizada pelo jogo Vampire Survivors. Ela oferece ao jogador a oportunidade de escolher uma entre três opções selecionadas aleatoriamente de uma longa lista de melhorias (poderes). Essa natureza aleatória cria um nível quase infinito de variedade em cada sessão de jogo e aumenta a longevidade da experiência."
       concepts: "Conceitos"
@@ -342,7 +335,6 @@ pt:
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       inspiration_html: "<span class='text-highlight'>Inspiração:<br></span>Duolingo"
       index: "Índice:"
-      objective: "Objetivo"
       objective_1: "Trofy é um aplicativo para dispositivos móveis com o objetivo de ajudar a atingir metas — gamificando objetivos pessoais para reforçar o desenvolvimento de bons hábitos. O nome faz referência ao ato de receber um troféu, dado por você a você mesmo."
       objective_2: "Depois de anos lutando contra a procrastinação na juventude, aos poucos ficou claro que a melhor forma de criar motivação para manter novos hábitos era documentar e revisar o progresso ao longo do tempo. Ver tendências históricas de pequenas melhorias me motivavam a continuar. O objetivo com o Trofy foi transformar essa metodologia em um jogo que inspirasse outras pessoas a focarem em melhoria pessoal de uma forma gamificada."
       objective_3: "A ideia do app foi inspirada na metodologia gamificada de educação do Duolingo, onde os usuários têm metas de progresso claras, ganham pontos para gastar em vidas extras e podem facilmente optar por competir com outros usuários em rankings dentro do app, com múltiplos níveis de dificuldade."
@@ -416,7 +408,6 @@ pt:
         timeline: "projects/acoelho/pt/Timeline_PT.png"
         coin_gif: "icons/coin_spin.gif"
         ci_screenshot: "projects/acoelho/CI_Screenshot.png"
-        closing: "icons/coin_idle.gif"
       category_html: "<span class='text-highlight'>Categoria:<br></span>Aplicação Web Full-Stack"
       stack_html: "<span class='text-highlight'>Tech Stack:</span>"
       index: "Índice:"

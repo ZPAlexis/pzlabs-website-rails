@@ -38,7 +38,7 @@
   animation: fadeUpInOut 2s linear;
 }
 
-.cover-box, .cover-coin {
+.cover-box {
   position: absolute;
   top: 0;
   left: 0;

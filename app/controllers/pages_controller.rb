@@ -8,9 +8,6 @@ class PagesController < ApplicationController
   def born_survivor
   end
 
-  def dev
-  end
-
   def flappy_astronaut
   end
 

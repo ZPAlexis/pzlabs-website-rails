@@ -22,11 +22,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get dev" do
-    get dev_url
-    assert_response :success
-  end
-
   test "should get flappy_astronaut" do
     get pages_flappy_astronaut_url
     assert_response :success
@@ -99,12 +94,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
         assert_match %r{/assets/projects/n8n_whatsapp/n8n_banner-\w+\.png\z}, tags.first["content"]
       end
     end
-  end
-
-  test "a page with no title of its own falls back to the default" do
-    get dev_url(locale: :en)
-    assert_response :success
-    assert_select "title", "Alexis Coelho"
   end
 
   test "provenance pipeline renders in English with its banner as the link preview image" do

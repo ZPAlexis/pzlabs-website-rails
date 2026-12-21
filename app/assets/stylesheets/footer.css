@@ -74,13 +74,3 @@ a.footer-small-font {
 .footer-separator {
   margin: 0 6px;
 }
-
-.footer-line {
-  width: 100%;
-  max-width: var(--max-width-container);
-  border: none;
-  border-top: 1px solid var(--color-text);
-  margin-bottom: 40px;
-  opacity: 0.2;
-}
-

@@ -2,7 +2,6 @@
   /* Neutrals: the site stays dark, with neutral greys */
   --color-background: #0c0d0f;
   --color-surface: #1c1e21;
-  --color-surface-raised: #24272b;
   --color-line: #ffffff1f;
   --color-line-strong: #ffffff33;
 
@@ -14,11 +13,8 @@
   --color-text-inactive: #80858d;
   --color-text-dark: #0c0d0f;
   --color-text-shadow: #e2e8f020;
-  --color-text-accent: #e2e8f0;
   --color-link: var(--color-text);
   --color-shadow: #00000066;
-  --color-overlay: rgba(2, 2, 2, 0.637);
-  --color-overlay-hover: rgba(0, 0, 0, 0.801);
 
   /* Blue: the single accent */
   --color-accent: #7aa2ff;
@@ -26,19 +22,15 @@
   --color-accent-shadow: transparent;
   --color-accent-fill: #7aa2ff1f;
   --color-primary: #2f66e8;
-  --color-primary-hover: #3d74f5;
   --color-focus: #9bb9ff;
 
   /* Panels: case-study quote boxes, tables, result cards and diagrams share one dark surface */
-  --color-diagram: #1c1e21;
   --color-panel-border: #e2e8f040;
   --color-panel-line: #e2e8f01f;
 
   /* Buttons: flat */
   --color-button: #e9ebee;
   --color-button-active: #ffffff;
-  --color-button-pressed: #cfd3d9;
-  --color-button-text: #131518;
   --color-button-locked: #C1C6CC;
   --color-button-hover: #fcfcfc20;
   --color-button-border: #ffffff26;
@@ -58,7 +50,6 @@
   --color-button-gold-shadow: #CA9B2A;
   --color-button-gold-active: #f5d282;
   --color-primary-highlight: #5386fd;
-  --color-primary-highlight-fade: #5386fd50;
   --color-primary-shadow: #2955bb;
   --color-primary-shade: #114ec0;
   --color-primary-dark: #07307d;
@@ -67,15 +58,6 @@
   --color-primary-darker: #021540;
   --color-primary-darker99: #021540e3;
   --color-primary-tabs: #002D94;
-
-  /* Gradients */
-  --gradient-gold-button: linear-gradient(
-    to bottom,
-    #fff3cc,
-    #fac036 30%,
-    #ca9b2a 70%,
-    #a97f22
-  );
 
   /* Typography: sans-serif prose; monospace only for tags, labels and code */
   --font-family-display: "IBM Plex Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
@@ -115,20 +97,13 @@
   --font-size-h3: 1.25rem;
   --font-size-body: 1.125rem;
   --font-size-medium: 1rem;
-  --font-size-xsmall: 0.75rem;
 
   /* Layout */
   --max-width-container: 800px;
-  --max-width-wide: 1040px;
-  --max-width-mobile-container: 320px;
   --min-width-container: 320px;
   --header-height: 64px;
 
-  /* Spacing scale */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 20px;
-  --space-lg: 40px;
+  /* Spacing: between sections */
   --space-section: 96px;
 
   /* Borders & radius */
@@ -152,7 +127,6 @@
   --color-button-outline-hover: rgba(255, 255, 255, 0.45);
   --color-button-fill-hover: rgba(255, 255, 255, 0.06);
   --color-button-fill-pressed: rgba(255, 255, 255, 0.12);
-  --color-primary-pressed: #2756c7;
 
   /* The primary button: a soft blue gradient, a light outline, a highlight on top and shade below inside, a glow under it */
   --gradient-primary: linear-gradient(180deg, #3870ef 0%, #2f63e0 100%);
@@ -169,32 +143,17 @@
   --shadow-tag: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -1px 3px rgba(0, 0, 0, 0.35);
 
   /* Shadows */
-  --shadow-0: 0 0 0 0;
-  --shadow-xsm: 0 1px 0 0;
   --shadow-sm: 0 2px 0 0;
   --shadow-md: 0 4px 0 0;
-  --shadow-lg: 0 6px 0 0;
   --shadow-button: 0 8px 0 0;
   --shadow-spread: 0 0 10px 0;
-  --shadow-mobile-nav: 0 -4px 10px 0;
   --shadow-tab: 0 4px 4px 0;
 
   /* Text Shadows */
   --text-shadow-sm: 0 2px 0;
-  --text-shadow-md: 0 4px 0;
-  --text-shadow-lg: 0 6px 0;
-  --text-shadow-button: 0 8px 0;
-  --text-shadow-spread: 0 2px 4px;
 
   /* Motion */
   --duration-fade: 0.4s;
-
-  /* Breakpoints */
-  --bp-mobile: 720px;
-
-  /* Icons */
-  --icon-light-white: 1;
-  --icon-light-black: 0;
 }
 
 /* /play: the coin game keeps its gold, its monospace and its 3D buttons */

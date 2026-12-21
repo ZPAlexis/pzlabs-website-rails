@@ -94,15 +94,6 @@ html {
   color: var(--color-link);
 }
 
-.button-link {
-  font-weight: var(--font-weight-regular);
-  color: var(--color-link);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-button);
-  padding: 0 20px;
-  cursor: pointer;
-}
-
 .icon {
   width: 100%;
 }
@@ -114,11 +105,6 @@ html {
 
 .fade-2s {
   transition: opacity 0.8s ease;
-  opacity: 1;
-}
-
-.fade-3s {
-  transition: opacity 1.2s ease;
   opacity: 1;
 }
 

@@ -1,17 +1,2 @@
-/*
- *= require tokens
- *= require animations
- *= require global
- *= require header
- *= require footer
- *= require buttons
-
- *= require index
- *= require coinSummary
- *= require notifications
- *= require fillbar
- *= require rock-paper-scissors
- *= require tutorials
-
- *= require_self
- */
+/* The layout's stylesheet_link_tag :app loads every stylesheet in this folder (Propshaft): there's no require list
+   to keep, and the load order between files is alphabetical. tokens.css holds the design system's variables. */
