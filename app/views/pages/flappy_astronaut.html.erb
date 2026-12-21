@@ -7,8 +7,8 @@
     <%= image_tag "projects/flappy_astronaut/Portfolio_Flying_FlappyAstronaut.jpg", class: "post-banner-image cover" %>
     <div class="post-container">
       <h1 class="post-heading title center">Flappy Astronaut</h1>
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
           <p class="post-text"><%= t('portfolio.fa.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.fa.stack_html') %></p>
@@ -18,17 +18,22 @@
             </div>
           </div>
           <p class="post-text"><%= t('portfolio.fa.inspiration_html') %></p>
+          <div class="post-overview-actions">
+            <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="https://github.com/ZPAlexis/FlappyAstronaut/releases/tag/v1.0.0" data-new-tab="true"><%= t('portfolio.fa.demo_btn') %></button>
+            <button class="js-animated-button cta-button post-cta-button secondary" data-action="navigate" data-target="https://github.com/ZPAlexis/FlappyAstronaut" data-new-tab="true"><%= t('portfolio.fa.dir_btn') %></button>
+          </div>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.fa.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#concepts"><%= t('portfolio.fa.concepts') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#stack" href="#concepts"><%= t('portfolio.fa.tech') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#logic"><%= t('portfolio.fa.logic') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#design"><%= t('portfolio.fa.design') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#demo"><%= t('portfolio.fa.demo') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#learnings"><%= t('portfolio.fa.learnings') %></a></p>
-        </div>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.fa.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#concepts"><%= t('portfolio.fa.concepts') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#stack"><%= t('portfolio.fa.tech') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#logic"><%= t('portfolio.fa.logic') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#design"><%= t('portfolio.fa.design') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#demo"><%= t('portfolio.fa.demo') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#learnings"><%= t('portfolio.fa.learnings') %></a></li>
+          </ol>
+        </nav>
       </div>
 
       <div class="post-spacing-large"></div>
@@ -105,7 +110,7 @@ void Update() {
       <p class="post-text half center"><%= t('portfolio.fa.demo_1') %></p>
       <%= image_tag "projects/flappy_astronaut/Flappy_Astronaut_exe_art.png", class: "post-image half center" %>
       <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="https://github.com/ZPAlexis/FlappyAstronaut/releases/tag/v1.0.0" data-new-tab="true"><%= t('portfolio.fa.demo_btn') %></button>
-      <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="https://github.com/ZPAlexis/FlappyAstronaut" data-new-tab="true"><%= t('portfolio.fa.dir_btn') %></button>
+      <button class="js-animated-button cta-button post-cta-button secondary" data-action="navigate" data-target="https://github.com/ZPAlexis/FlappyAstronaut" data-new-tab="true"><%= t('portfolio.fa.dir_btn') %></button>
 
       <div class="post-spacing-large"></div>
 
@@ -130,8 +135,12 @@ void Update() {
 
   <section class="post-references-section">
     <div class="post-references-container">
+      <%# The other game first; then the other projects, without the Game Prototypes card (it lists just these two) %>
+      <p class="post-text center half text-highlight"><%= t('projects.other_game_prototype') %></p>
+      <%= render "shared/projects_list_games", skip: "flappy_astronaut" %>
+      <div class="post-spacing"></div>
       <p class="post-text center half text-highlight"><%= t('about.cta_projects') %></p>
-      <%= render "shared/projects_list", skip: "flappy_astronaut" %>
+      <%= render "shared/projects_list", skip: "games" %>
     </div>
   </section>
 </main>

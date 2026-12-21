@@ -6,7 +6,13 @@
     </div>      
   </section>
 
-  <section class="projects-section">
-    <%= render "shared/projects_list" %>
-  </section>
+  <%# Grouped (decision 3): revenue systems and automation, products, games and experiments (with the coin game) %>
+  <% PagesHelper::PROJECT_GROUPS.each do |group, keys| %>
+    <section class="projects-section projects-group" aria-labelledby="projects-<%= group %>">
+      <div class="projects-group-inner">
+        <h2 class="projects-group-title" id="projects-<%= group %>"><%= t("projects.groups.#{group}") %></h2>
+        <%= render "shared/projects_list", only: keys %>
+      </div>
+    </section>
+  <% end %>
 </main>

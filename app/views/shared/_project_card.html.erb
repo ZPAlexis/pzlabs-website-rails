@@ -1,45 +1,46 @@
-<% 
-  btn_text = local_assigns.fetch(:button_text, t('index.learn_more_btn'))
+<%
   is_disabled = local_assigns[:disabled] == true
-  is_short_text = local_assigns[:short_text] == true
-  secondary_path = local_assigns[:secondary_path]
-  secondary_icon = local_assigns[:secondary_icon]
+  links = local_assigns.fetch(:links, [])
 %>
 
-<div class="project-container fade-right">
-  <div class="project-container-top">
-    <div class="project-image-container not-selectable">
-      <%= image_tag image_path, class: "project-image" %>
+<%# The whole card opens the project: its title link stretches over the card. Its round links (the code on GitHub,
+    the live app) sit above that area, each a circular button with a label for screen readers. %>
+<article class="<%= class_names('project-container', 'is-disabled': is_disabled) %>">
+  <div class="project-image-container not-selectable">
+    <%= image_tag image_path, class: "project-image", alt: "" %>
+  </div>
+  <div class="project-body">
+    <div class="project-heading">
+      <h3 class="project-title-text">
+        <% if is_disabled %>
+          <%= title %>
+        <% else %>
+          <%= link_to title, path, class: "project-card-link" %>
+        <% end %>
+      </h3>
+      <% unless is_disabled %>
+        <svg class="project-card-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      <% end %>
     </div>
-    <div class="project-summary">
-      <div class="project-summary-container">
-        <h1 class="<%= class_names('project-title-text', 'project-title-text--small': is_short_text) %>"><%= title %></h1>
-        <div class="project-summary-tags not-selectable">
-          <% tags.each do |tag| %>
-            <div class="stack-tag"><%= tag %></div>
+    <p class="project-description-text"><%= t(i18n_key) %></p>
+    <div class="project-footer">
+      <ul class="project-summary-tags not-selectable">
+        <% tags.each do |tag| %>
+          <li class="stack-tag"><%= tag %></li>
+        <% end %>
+      </ul>
+      <% if links.any? %>
+        <div class="project-links">
+          <% links.each do |link| %>
+            <%= link_to link[:url], class: "cta-button nav-button project-secondary-link", target: "_blank", rel: "noopener",
+                  aria: { label: link[:label] } do %>
+              <%= image_tag link[:icon], class: class_names("button-icon small", link[:icon_class]), alt: "" %>
+            <% end %>
           <% end %>
         </div>
-        <% if secondary_path.present? %>
-          <div class="project-cta-row">
-            <button class="js-animated-button cta-button project-cta" data-action="navigate"
-              data-target="<%= path %>"
-              <%= 'disabled="disabled"' if is_disabled %>>
-            <%= btn_text %>
-          </button>
-            <button class="js-animated-button cta-button project-cta round" data-action="navigate"
-              data-target="<%= secondary_path %>" data-new-tab="true">
-            <%= image_tag secondary_icon, class: "button-icon small" %>
-          </button>
-          </div>
-        <% else %>
-          <button class="js-animated-button cta-button project-cta" data-action="navigate"
-            data-target="<%= path %>"
-            <%= 'disabled="disabled"' if is_disabled %>>
-          <%= btn_text %>
-        </button>
-        <% end %>
-      </div>
+      <% end %>
     </div>
   </div>
-  <p class="project-description-text"><%= t(i18n_key) %></p> 
-</div>
+</article>

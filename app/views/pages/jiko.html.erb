@@ -1,16 +1,14 @@
+<% content_for :share_image, t('portfolio.jiko.images.banner') %>
 <main class="main-container">
   <section class="post-section">
-    <div class="post-banner-cover jiko">
-      <button class="js-animated-button post-cover-play-button" data-action="navigate" data-target="https://gojiko.app" data-new-tab="true">
-        <%= image_tag "projects/jiko/jiko_play_icon.svg", class: "post-cover-play-icon", draggable: "false" %>
-      </button>
-    </div>
+    <%= image_tag t('portfolio.jiko.images.banner'), alt: t('portfolio.jiko.alt.banner'), class: "post-banner-image cover no-aspect-ratio" %>
     <div class="post-container">
       <h1 class="post-heading title center large">JIKO</h1>
       <p class="post-text center"><%= t('portfolio.jiko.tagline') %></p>
 
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
+          <p class="post-text"><%= t('portfolio.jiko.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.jiko.stack_html') %></p>
             <div class="project-summary-tags portfolio not-selectable">
@@ -20,26 +18,26 @@
               <div class="stack-tag portfolio">GitHub Actions</div>
             </div>
           </div>
+          <div class="post-overview-actions">
+            <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="https://gojiko.app" data-new-tab="true"><%= t('portfolio.jiko.try_it_btn') %></button>
+          </div>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.jiko.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#about"><%= t('portfolio.jiko.about') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#concepts"><%= t('portfolio.jiko.concepts') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#stack"><%= t('portfolio.jiko.stack') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#plan"><%= t('portfolio.jiko.plan') %></a></p>
-        </div>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.jiko.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#about"><%= t('portfolio.jiko.about') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#concepts"><%= t('portfolio.jiko.concepts') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#stack"><%= t('portfolio.jiko.stack') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#plan"><%= t('portfolio.jiko.plan') %></a></li>
+          </ol>
+        </nav>
       </div>
+
+      <p class="post-text"><%= t('portfolio.jiko.status_html') %></p>
 
       <div class="post-spacing"></div>
 
-      <%= image_tag t('portfolio.jiko.images.icon-app'), class: "post-image shadow app xsmaller center" %>
-
-      <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="https://gojiko.app" data-new-tab="true"><%= t('portfolio.jiko.try_it_btn') %></button>
-
-      <div class="post-spacing-large"></div>
-
-      <p class="post-text"><%= t('portfolio.jiko.status_html') %></p>
+      <%= image_tag t('portfolio.jiko.images.icon-app'), class: "post-image shadow app xsmaller center" %>  
 
       <div class="post-spacing-large"></div>
 

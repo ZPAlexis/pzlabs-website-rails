@@ -7,7 +7,7 @@ Rails.application.routes.draw do
   scope "(:locale)", locale: /en|pt/ do
     get "about", to: "pages#about", as: :about
     get "projects", to: "pages#projects", as: :projects
-    get "dev", to: "pages#dev", as: :dev
+    get "play", to: "pages#play", as: :play
 
     get "projects/games", to: "pages#games", as: :games
     get "projects/born_survivor", to: "pages#born_survivor", as: :pages_born_survivor

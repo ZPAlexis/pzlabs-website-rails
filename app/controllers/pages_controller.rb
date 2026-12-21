@@ -8,9 +8,6 @@ class PagesController < ApplicationController
   def born_survivor
   end
 
-  def dev
-  end
-
   def flappy_astronaut
   end
 
@@ -33,5 +30,8 @@ class PagesController < ApplicationController
   end
 
   def games
+  end
+
+  def play
   end
 end

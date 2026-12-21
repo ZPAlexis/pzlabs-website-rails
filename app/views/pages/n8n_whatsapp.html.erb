@@ -1,11 +1,13 @@
+<% content_for :share_image, t('portfolio.n8n_whatsapp.images.banner') %>
 <main class="main-container">
   <section class="post-section">
-    <%= image_tag t('portfolio.n8n_whatsapp.images.wf_participant'), class: "post-banner-image cover no-aspect-ratio" %>
+    <%= image_tag t('portfolio.n8n_whatsapp.images.banner'), alt: t('portfolio.n8n_whatsapp.alt.banner'), class: "post-banner-image cover no-aspect-ratio" %>
     <div class="post-container">
       <h1 class="post-heading title center"><%= t('portfolio.n8n_whatsapp.title') %></h1>
+      <p class="post-text center"><%= t('portfolio.n8n_whatsapp.overview_1') %></p>
 
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
           <p class="post-text"><%= t('portfolio.n8n_whatsapp.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.n8n_whatsapp.stack_html') %></p>
@@ -20,22 +22,23 @@
               <div class="stack-tag portfolio">Webshare</div>
             </div>
           </div>
+          <div class="post-overview-actions">
+            <button class="js-animated-button cta-button nav-button social" data-action="navigate" data-target="https://github.com/ZPAlexis/n8n-evolution-whatsapp" data-new-tab="true"><%= image_tag "icons/icon_github_dark.png", class: "button-icon small", alt: "" %><%= t('projects.secondary_github_label') %></button>
+          </div>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.n8n_whatsapp.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#problem"><%= t('portfolio.n8n_whatsapp.problem') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#solution"><%= t('portfolio.n8n_whatsapp.solution') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#architecture"><%= t('portfolio.n8n_whatsapp.architecture_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#api"><%= t('portfolio.n8n_whatsapp.evolution_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#workflows"><%= t('portfolio.n8n_whatsapp.workflows_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#deploy"><%= t('portfolio.n8n_whatsapp.deployment_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#highlights"><%= t('portfolio.n8n_whatsapp.highlights') %></a></p>
-        </div>
-      </div>
-
-      <div class="post-spacing"></div>
-      <p class="post-text"><%= t('portfolio.n8n_whatsapp.overview_1') %></p>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.n8n_whatsapp.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#problem"><%= t('portfolio.n8n_whatsapp.problem') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#solution"><%= t('portfolio.n8n_whatsapp.solution') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#architecture"><%= t('portfolio.n8n_whatsapp.architecture_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#api"><%= t('portfolio.n8n_whatsapp.evolution_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#workflows"><%= t('portfolio.n8n_whatsapp.workflows_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#deploy"><%= t('portfolio.n8n_whatsapp.deployment_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#highlights"><%= t('portfolio.n8n_whatsapp.highlights') %></a></li>
+          </ol>
+        </nav>
+      </div>      
 
       <div class="post-spacing-large"></div>
       <h2 class="post-heading" id="problem"><%= t('portfolio.n8n_whatsapp.problem') %></h2>

@@ -1,0 +1,254 @@
+import { GameState } from 'logic/gameState';
+import { Elements } from 'logic/uiElements';
+import { TabManager } from 'logic/tabManager';
+import { TutorialManager } from 'logic/tutorialManager';
+import { Animations } from 'logic/animations';
+import { RPSGame } from 'logic/rock-paper-scissors';
+import { FillBarGame } from 'logic/fillBar';
+import { fetchAndDisplayMetrics } from 'logic/api';
+import { NotificationManager } from 'logic/notifications';
+
+const App = {
+  coinIsSpinning: false,
+  
+  init() {
+    GameState.load();
+    TabManager.init();
+    TutorialManager.init();
+    RPSGame.init();
+    FillBarGame.init();
+    
+    this.setupEventListeners();
+    this.setupScrollObservers();
+    this.refreshApp();
+    requestAnimationFrame(() => {
+      document.querySelector('.coin-summary-wrapper')?.classList.remove('no-transition');
+    });
+    this.openSummaryFromUrl();
+
+    fetchAndDisplayMetrics();
+  },
+
+  openSummaryFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('openSummary') !== 'true') return;
+
+    this.toggleSummary(false);
+
+    params.delete('openSummary');
+    const newSearch = params.toString();
+    const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+    window.history.replaceState({}, '', newUrl);
+  },
+
+  refreshApp() {
+    calculateCoinAmount();
+    refreshCoverCoin();
+    FillBarGame.refreshUI(GameState.flags.fillBar);
+    RPSGame.updateRPSFillBar();
+    RPSGame.updateScoreText();
+  },
+
+  setupEventListeners() {
+    Elements.coverButton?.addEventListener('click', () => this.coverCoinClick());
+
+    Elements.summaryCoinContainer?.addEventListener('click', () => {
+        this.toggleSummary(false);
+    });
+
+    Elements.summaryCloseButton?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleSummary(true);
+    });
+
+    Elements.notificationCloseBtn?.addEventListener('click', (e) => {
+        NotificationManager.closeNotificationBox();
+    });
+
+    Elements.analyticsCoinContainer?.addEventListener('click', () => {
+        this.toggleSummary();
+        TutorialManager.completeHint('hint-press-button');
+    });
+
+    Elements.summaryMenuResetScoreButton?.addEventListener('click', () => {
+        this.toggleSummary();
+        this.resetCoins();
+        TutorialManager.resetFlags();
+    });
+  },
+
+  setupScrollObservers() {
+    if (Elements.coinSummaryTriggers.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+
+          Elements.summaryCoinContainer?.classList.remove('hidden');
+
+          const handleTransitionEnd = (e) => {
+            if (e.target === el && (e.propertyName === 'transform' || e.propertyName === 'opacity')) {
+              el.classList.remove('js-trigger-coin-summary');
+              el.removeEventListener('transitionend', handleTransitionEnd);
+            }
+          };
+
+          el.addEventListener('transitionend', handleTransitionEnd);
+
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    Elements.coinSummaryTriggers.forEach(el => observer.observe(el));
+  },
+
+  coverCoinClick() {
+    const newlyCollected = GameState.collectCoverCoin();
+    
+    if (newlyCollected) {
+        Elements.coverBoxImg?.classList.add('open');
+        this.refreshApp();
+        this.playCoverSpin();
+        Animations.highlightSummaryCoinContainer();
+    } else {
+        this.playCoverSpin();
+        Animations.restart(Elements.coverCoinScrollText, 'collected');
+        Animations.highlightSummaryCoinContainer();
+    }
+  },
+
+  playCoverSpin() {
+    if (this.coinIsSpinning) return;
+    this.coinIsSpinning = true;
+    Animations.playIdleCoinSpin(
+      Elements.coverCoinIdleGif, 
+      Elements.coverCoinSpinGif, 
+      () => { this.coinIsSpinning = false; }
+    );
+  },
+
+  toggleSummary(shouldHide) {
+    const isHidden = Elements.summaryOverlay.classList.toggle('hidden', shouldHide);
+    
+    Elements.toggle(document.body, 'no-scroll', !isHidden);
+  },
+
+  resetCoins() {
+    GameState.reset();
+    FillBarGame.resetTimers();
+    RPSGame.resetRPSScore();
+    this.refreshApp();
+  },
+};
+
+export function calculateCoinAmount() {
+  const totalCoins = GameState.getTotalCount();
+  const coinsCollected = GameState.getCollectedCount();
+  const statusText = `${coinsCollected} / ${totalCoins}`;
+
+  Elements.coinAmount.innerHTML = statusText;
+  Elements.analyticsCoinAmount.innerHTML = statusText;
+  
+  Elements.toggle(Elements.summaryCoinContainer, 'hidden', coinsCollected === 0);
+
+  if (coinsCollected !== 0) {
+    Animations.fadeUpdate(Elements.coinAmount, statusText);
+    TutorialManager.hideElement('hint-press-button');
+  }
+
+  updateAnalyticsText(coinsCollected, totalCoins);
+  updateSummaryMenu(coinsCollected, totalCoins);
+}
+
+export function refreshCoverCoin() {
+  const isCoverCollected = GameState.flags.cover;
+  
+  Elements.toggle(Elements.coverBoxImg, 'idle', !isCoverCollected);
+  Elements.toggle(Elements.coverBoxImg, 'hidden', isCoverCollected);
+  
+  Elements.toggle(Elements.coverCoinContainer, 'idle', isCoverCollected);
+  Elements.toggle(Elements.coverCoinContainer, 'hidden', !isCoverCollected);
+  
+  Elements.toggle(Elements.coverCoinScrollText, 'collected', isCoverCollected);
+
+  if (!isCoverCollected) {
+    Elements.coverBoxImg?.classList.remove('open');
+  }
+}
+
+export function collectFillBarCoin() {
+  const isNew = GameState.collectFillBarCoin();
+  if (isNew) {
+    calculateCoinAmount();
+    Animations.highlightSummaryCoinContainer();
+  } else {
+    Animations.highlightSummaryCoinContainer();
+  }
+  FillBarGame.refreshUI(GameState.flags.fillBar);
+}
+
+export function collectRPSCoin() {
+    const isNew = GameState.collectRPSCoin();
+    if (isNew) {
+      calculateCoinAmount();
+      Animations.highlightSummaryCoinContainer();
+    }
+}
+
+function updateSummaryMenu(coinsCollected, totalCoins) {
+  const flagMapping = {
+    cover: [
+      Elements.summaryMenuCoinCollectedCover,
+      Elements.summaryMenuCoverText,
+    ],
+    fillBar: [
+      Elements.summaryMenuCoinCollectedFillbar,
+      Elements.summaryMenuFillbarTimerContainer,
+      Elements.summaryMenuFillbarText,
+    ],
+    rps: [
+      Elements.summaryMenuCoinCollectedRPS,
+      Elements.summaryMenuRPSText,
+      Elements.summaryMenuRPSStats,
+    ],
+  };
+
+  Object.entries(flagMapping).forEach(([flag, elements]) => {
+    const isCollected = GameState.flags[flag];
+    elements.forEach(el => Elements.toggle(el, 'hidden', !isCollected));
+  });
+
+  Elements.setText(Elements.summaryMenuBestTimer, FillBarGame.bestTimer !== null ? `${FillBarGame.bestTimer}s` : '---');
+
+  const allCoinsCollected = coinsCollected === totalCoins;
+  
+  if (Elements.summaryMenuResetScoreButton) {
+    Elements.summaryMenuResetScoreButton.disabled = !allCoinsCollected;
+    Elements.toggle(Elements.summaryMenuResetScoreButton, 'locked', !allCoinsCollected);
+  }
+
+  Elements.summaryMenuLockIcons.forEach(el => Elements.toggle(el, 'hidden', allCoinsCollected));
+  Elements.toggle(Elements.summaryMenuUnlockText, 'hidden', allCoinsCollected);
+}
+
+function updateAnalyticsText(collected, total) {
+  const allCollected = collected === total;
+
+  const ctaContent = allCollected 
+  ? Elements.analyticsCTACoins.dataset.ctaAll
+  : Elements.analyticsCTACoins.dataset.ctaDefault;
+  
+  const summaryContent = Elements.analyticsSummaryCoins.dataset[`summary-${collected}`];
+
+  const percentageContent = allCollected 
+  ? Elements.analyticsSummaryPercentage.dataset.percentAll 
+  : Elements.analyticsSummaryPercentage.dataset.percentNone;
+
+  Elements.analyticsCTACoins.innerHTML = ctaContent;
+  Elements.analyticsSummaryCoins.innerHTML = summaryContent;
+  Elements.analyticsSummaryPercentage.innerHTML = percentageContent;
+}
+
+App.init();

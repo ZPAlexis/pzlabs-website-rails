@@ -1,6 +1,6 @@
 module Api
   class EventsController < ApplicationController
-    before_action :set_client_cookie
+    before_action :set_client_cookie, only: :create
 
     # POST /api/record-event
     def create

@@ -8,8 +8,8 @@
       <h1 class="post-heading title center"><%= t('portfolio.provenance_pipeline.title') %></h1>
       <p class="post-text center"><%= t('portfolio.provenance_pipeline.subtitle') %></p>
 
-      <div class="post-intro-wrapper not-selectable">
-        <div class="post-list-container center gap">
+      <div class="post-overview not-selectable">
+        <div class="post-overview-facts">
           <p class="post-text"><%= t('portfolio.provenance_pipeline.category_html') %></p>
           <div>
             <p class="post-text"><%= t('portfolio.provenance_pipeline.stack_html') %></p>
@@ -23,29 +23,30 @@
               <div class="stack-tag portfolio">GitHub Actions</div>
             </div>
           </div>
+          <div class="post-overview-actions">
+            <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="<%= demo_url %>" data-new-tab="true"><%= t('portfolio.provenance_pipeline.demo_btn') %></button>
+            <%= github_doc_button "#{repo_url}?tab=readme-ov-file", label: t('portfolio.provenance_pipeline.docs_card_btn') %>
+          </div>
         </div>
-        <div class="post-spacing"></div>
-        <div class="post-list-container">
-          <h3 class="post-text text-highlight"><%= t('portfolio.provenance_pipeline.index') %></h3>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#see-it"><%= t('portfolio.provenance_pipeline.see_it_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#problem"><%= t('portfolio.provenance_pipeline.problem_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#solution"><%= t('portfolio.provenance_pipeline.solution_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#architecture"><%= t('portfolio.provenance_pipeline.architecture_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#governance"><%= t('portfolio.provenance_pipeline.governance_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#verification"><%= t('portfolio.provenance_pipeline.verification_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#human-loop"><%= t('portfolio.provenance_pipeline.human_heading') %></a></p>
-          <p class="post-list-item post-text gold">-><a class="post-list-item post-text" href="#assistant"><%= t('portfolio.provenance_pipeline.assistant_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#results"><%= t('portfolio.provenance_pipeline.results_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#plan"><%= t('portfolio.provenance_pipeline.plan_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#highlights"><%= t('portfolio.provenance_pipeline.highlights_heading') %></a></p>
-          <p class="post-list-item post-text gold">><a class="post-list-item post-text" href="#status"><%= t('portfolio.provenance_pipeline.status_heading') %></a></p>
-        </div>
+        <nav class="post-overview-contents" aria-labelledby="contents-label">
+          <h3 class="post-overview-label" id="contents-label"><%= t('portfolio.provenance_pipeline.index') %></h3>
+          <ol class="post-contents">
+            <li class="post-contents-item"><a class="post-contents-link" href="#see-it"><%= t('portfolio.provenance_pipeline.see_it_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#problem"><%= t('portfolio.provenance_pipeline.problem_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#solution"><%= t('portfolio.provenance_pipeline.solution_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#architecture"><%= t('portfolio.provenance_pipeline.architecture_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#governance"><%= t('portfolio.provenance_pipeline.governance_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#verification"><%= t('portfolio.provenance_pipeline.verification_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#human-loop"><%= t('portfolio.provenance_pipeline.human_heading') %></a></li>
+            <li class="post-contents-item sub"><a class="post-contents-link" href="#assistant"><%= t('portfolio.provenance_pipeline.assistant_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#results"><%= t('portfolio.provenance_pipeline.results_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#plan"><%= t('portfolio.provenance_pipeline.plan_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#highlights"><%= t('portfolio.provenance_pipeline.highlights_heading') %></a></li>
+            <li class="post-contents-item"><a class="post-contents-link" href="#status"><%= t('portfolio.provenance_pipeline.status_heading') %></a></li>
+          </ol>
+        </nav>
       </div>
 
-      <div class="post-spacing"></div>
-      <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="<%= demo_url %>" data-new-tab="true"><%= t('portfolio.provenance_pipeline.demo_btn') %></button>
-      <div class="post-spacing"></div>
-      <%= github_doc_button "#{repo_url}?tab=readme-ov-file", path: "README.md", label: t('portfolio.provenance_pipeline.docs_btn') %>
 
       <%# 2. Why I built it %>
       <div class="post-spacing"></div>
@@ -53,6 +54,7 @@
         <p class="post-text"><%= t('portfolio.provenance_pipeline.why_quote') %></p>
         <p class="post-text"><%= t('portfolio.provenance_pipeline.why_2') %></p>
       </div>
+      <div class="post-spacing"></div>
 
       <%# 1. Overview %>
       <p class="post-text"><%= t('portfolio.provenance_pipeline.overview_1') %></p>
@@ -63,6 +65,7 @@
         <% end %>
       </ul>
       <p class="post-text"><%= t('portfolio.provenance_pipeline.overview_3_html') %></p>
+      <div class="post-spacing"></div>
       <%= post_image_or_placeholder t('portfolio.provenance_pipeline.images.concepts'), alt: t('portfolio.provenance_pipeline.alt.concepts') %>
 
       <%# 2a. See it: the video, then the four screenshots, all from the demo's made-up search %>
@@ -261,15 +264,13 @@
       <p class="post-text"><%= t('portfolio.provenance_pipeline.status_1') %></p>
       <p class="post-text"><%= t('portfolio.provenance_pipeline.status_2') %></p>
       <div class="post-spacing"></div>
+      <%= image_tag t('portfolio.provenance_pipeline.images.icon'), alt: t('portfolio.provenance_pipeline.alt.icon'), class: "post-image app xsmaller center" %>
       <button class="js-animated-button cta-button post-cta-button" data-action="navigate" data-target="<%= demo_url %>" data-new-tab="true"><%= t('portfolio.provenance_pipeline.demo_btn') %></button>
-      <div class="post-spacing"></div>
       <%= github_doc_button "#{repo_url}/blob/main/docs/install.md", path: "docs/install.md", label: t('portfolio.provenance_pipeline.install_btn') %>
 
-      <%# 10. Closing %>
+      <%# 10. Closing %>   
       <div class="post-spacing-large"></div>
-      <%= image_tag t('portfolio.provenance_pipeline.images.icon'), alt: t('portfolio.provenance_pipeline.alt.icon'), class: "post-image app xsmaller center" %>
-      <div class="post-spacing-large"></div>
-      <p class="post-text"><%= t('portfolio.provenance_pipeline.closing_2_html') %></p>
+      <p class="post-text"><%= t('portfolio.provenance_pipeline.closing_2_html', whatsapp: whatsapp_reversed, **email_data) %></p>
 
       <div class="post-quote-box titled">
         <p class="post-text-title highlight"><%= t('portfolio.provenance_pipeline.title') %></p>

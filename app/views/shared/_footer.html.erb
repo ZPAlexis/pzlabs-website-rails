@@ -1,9 +1,20 @@
+<% repo_url = "https://github.com/ZPAlexis/pzlabs-website-rails" %>
 <footer>
   <div class="footer-container">
+    <%# How the site was built, on every page; the line to the game everywhere but on /play itself %>
+    <p class="footer-play">
+      <%= t('footer.play_text') %>
+      <% unless current_page?(play_path) %>
+        <span class="footer-play-line"><%= t('footer.play_invite') %> <%= link_to t('footer.play_link'), play_path, class: "footer-play-link" %></span>
+      <% end %>
+    </p>
     <div>
-      <p class="footer-small-font">v1.15</p>
-      <p class="footer-small-font"><%= t('footer.credits') %><a class="footer-small-font bold" target="_blank" href="https://github.com/ZPAlexis">ZPAlexis</a></p>
-      <p class="footer-small-font"><%= t('footer.credits_2_html') %></p>
+      <p class="footer-small-font">v2.0</p>
+      <p class="footer-small-font">
+        <%= link_to t('footer.about_project'), pages_acoelho_path, class: "footer-small-font bold" %>
+        <span class="footer-separator" aria-hidden="true">·</span>
+        <%= link_to t('footer.source_code'), repo_url, class: "footer-small-font bold", target: "_blank", rel: "noopener" %>
+      </p>
     </div>
   </div>
 </footer>

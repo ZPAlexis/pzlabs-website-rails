@@ -16,6 +16,11 @@ flowchart TB
     última leitura,
     sem custo`"]
   end
+  freecheck{{"`Uma verificação gratuita,
+  ou sem chave de API?`"}}
+  assistant["`Fica para o próprio
+  assistente de IA do usuário,
+  que a lê por MCP, no seu plano`"]
   readai["`Lê a página
   em um navegador real,
   com a IA: pago,
@@ -39,10 +44,13 @@ flowchart TB
   api -- "`sim`" --> readapi
   api -- "`não`" --> changed
   changed -- "`não`" --> reuse
-  changed -- "`sim`" --> readai
+  changed -- "`sim`" --> freecheck
+  freecheck -- "`não`" --> readai
+  freecheck -- "`sim`" --> assistant
   readapi --> list
   reuse --> list
   readai --> list
+  assistant --> list
   list --> whole
   whole -- "`não`" --> noanswer
   whole -- "`sim`" --> inlist

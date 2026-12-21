@@ -110,11 +110,6 @@
   height: 90px;
 }
 
-.summary-coin-total-text.textHighlight {
-  color: var(--color-text);
-  text-shadow: var(--text-shadow-sm) var(--color-shadow);
-}
-
 .summary-title {
   display: flex;
   flex: 1;
@@ -422,10 +417,4 @@
   gap: 10px;
   background-color: var(--color-primary-darker);
   box-shadow: inset 0 0 8px var(--color-shadow);
-}
-
-@media (max-width: 720px) {
-  .summary-coin-total-summary {
-    flex-direction: column;
-  }
 }

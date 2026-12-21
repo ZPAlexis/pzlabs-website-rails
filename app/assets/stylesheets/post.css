@@ -13,41 +13,39 @@
   max-width: var(--max-width-container);
 }
 
-.post-intro-wrapper {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
 
-.post-list-container {
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-  width: 294px;
-}
 
-.post-list-container.center {
-  text-align: right;
-}
 
-.post-list-container.gap {
-  gap: 20px;
-}
 
 .post-banner-cover {
   width: 100%;
   min-height: 340px;
   max-height: 640px;
-  background: linear-gradient(to bottom, var(--color-primary-darker) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(to bottom, var(--color-background) 0%, var(--color-surface) 100%);
+  border-bottom: 1px solid var(--color-line);
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.post-banner-cover.jiko {
-  background: radial-gradient(circle at 50% 35%, #1a1c24 0%, #0c0d11 100%);
+/* acoelho.dev's coin, on the design system's primary blue */
+.post-banner-cover.acoelho {
+  background: var(--color-primary-shade);
+}
+
+/* Trofy's phone, on the app's own navy. It grows with the screen, from 280px to 560px tall */
+.post-banner-cover.trofy {
+  padding: 32px 20px;
+  background: radial-gradient(circle at 50% 45%, #1d4f8c 0%, #0f2c57 55%, #0a1d3a 100%);
+}
+
+.post-cover-mockup {
+  display: block;
+  width: auto;
+  height: clamp(280px, 36vw + 140px, 560px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
 }
 
 .post-cover-coin-container {
@@ -73,45 +71,6 @@
   .post-cover-coin {
     height: 300px;
   }
-
-  .post-cover-play-button {
-    width: 180px;
-    height: 180px;
-  }
-
-  .post-cover-play-icon {
-    height: 72px;
-    width: 72px;
-  }
-}
-
-.post-cover-play-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 140px;
-  height: 140px;
-  border-radius: 9999px;
-  border: 4px solid var(--color-button-border);
-  background-color: var(--color-button-gold);
-  box-shadow: var(--shadow-button) var(--color-button-gold-shadow);
-  cursor: pointer;
-
-  --btn-transition: border 0.1s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.1s ease-out;
-  transition: var(--btn-transition);
-  will-change: transform, box-shadow;
-}
-
-.post-cover-play-button.pressed {
-  box-shadow: 0 0 0 var(--color-button-border);
-}
-
-.post-cover-play-icon {
-  height: 56px;
-  width: 56px;
-  margin-left: 6px;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .post-banner-image {
@@ -141,30 +100,24 @@
   width: 100%;
   margin: 0;
   padding-top: 20px;
-  font-size: var(--font-size-h2);
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  color: var(--color-heading);
 }
 
 .post-heading.title {
   padding-top: 30px;
-  font-size: 44px;
   margin-bottom: 10px;
   flex-direction: column;
   align-items: center;
 }
 
-h2.post-heading {
-  font-size: 44px;
-}
 
 .post-heading-subtitle {
   display: block;
-  font-size: var(--font-size-h2);
-}
-
-h2.post-heading[id] {
-  text-transform: uppercase;
+  font-size: var(--font-size-subtitle);
+  line-height: var(--leading-subtitle);
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
 }
 
 .post-heading.center {
@@ -172,16 +125,13 @@ h2.post-heading[id] {
   text-align: center;
 }
 
-.post-heading.large {
-  font-size: 80px;
-}
 
 .post-text {
   width: 100%;
   font-family: var(--font-family-accent);
-  font-size: var(--font-size-h3);
-  line-height: 150%;
-  letter-spacing: 1px;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
 
   padding: 0;
   list-style-position: inside;
@@ -197,8 +147,8 @@ h2.post-heading[id] {
 }
 
 .post-text li::marker {
-  font-weight: bold;
-  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-text);
   font-family: var(--font-family-accent);
   color: var(--color-accent);
   text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
@@ -214,7 +164,7 @@ h2.post-heading[id] {
 
 .post-emphasis {
   color: var(--color-accent);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .post-bullet-list {
@@ -223,9 +173,9 @@ h2.post-heading[id] {
   list-style-position: outside;
   padding-left: 20px;
   font-family: var(--font-family-accent);
-  font-size: var(--font-size-h3);
-  line-height: 150%;
-  letter-spacing: 1px;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
 }
 
 .post-bullet-list li {
@@ -237,20 +187,12 @@ h2.post-heading[id] {
 }
 
 .post-bullet-list li::marker {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   color: var(--color-accent);
   text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
 }
 
-.post-list-item {
-  padding-left: 10px;
-  color: var(--color-link);
-  font-size: var(--font-size-body);
-}
 
-.post-list-item.gold {
-  color: var(--color-accent);
-}
 
 .post-image {
   display: block;
@@ -263,7 +205,7 @@ h2.post-heading[id] {
 }
 
 .post-image.shadow {
-  box-shadow: var(--shadow-md) var(--color-button-gold-shadow);
+  box-shadow: 0 0 0 1px var(--color-panel-border);
 }
 
 .post-image.drop-shadow {
@@ -271,7 +213,7 @@ h2.post-heading[id] {
 }
 
 .post-image.border {
-  border: 1px solid var(--color-button-gold);
+  border: 1px solid var(--color-panel-border);
 }
 
 .post-image.half {
@@ -334,21 +276,23 @@ h2.post-heading[id] {
 
 .post-text-large-marker li {
   counter-increment: post-large-marker;
-  font-size: var(--font-size-h2);
+  font-size: var(--font-size-text);
 }
 
 .post-text-large-marker li .text-highlight {
-  display: inline-block;
+  display: block;
   width: auto;
-  font-size: var(--font-size-h2);
-  line-height: 120%;
+  font-size: var(--font-size-subtitle);
+  line-height: var(--leading-subtitle);
   margin-bottom: 20px;
-  word-spacing: -1px;
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--font-weight-title);
+  font-family: var(--font-family-display);
 }
 
 .post-text-large-marker li .text-highlight::before {
   content: counter(post-large-marker) ". ";
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   color: var(--color-accent);
   text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
 }
@@ -375,9 +319,16 @@ h2.post-heading[id] {
   height: 0;
   overflow: hidden;
   box-shadow: var(--shadow-spread) var(--color-shadow);
+}
 
-  user-select: none;
-  -webkit-user-select: none;
+/* A vertical video (a YouTube Short, like Trofy's demo): a 9:16 player, centred and no wider than a phone, so the
+   clip fills it instead of sitting as a thin strip inside a 16:9 frame */
+.post-video.vertical {
+  align-self: center;
+  width: min(100%, 360px);
+  height: auto;
+  padding-bottom: 0;
+  aspect-ratio: 9 / 16;
 }
 
 .post-video iframe {
@@ -390,40 +341,41 @@ h2.post-heading[id] {
 }
 
 .post-cta-button {
-  width: 180px;
-  height: 44px;
+  height: var(--button-height-large);
   align-self: center;
+  padding: 0 24px;
+  min-width: 200px;
 }
 
 .text-highlight {
-  font-size: var(--font-size-h3);
-  font-family: var(--font-family-base);
-  font-weight: bold;
+  font-size: inherit;
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-bold);
   width: 100%;
   margin: 0;
-  line-height: 150%;
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  line-height: inherit;
+  color: var(--color-text-strong);
 }
 
 .post-phase-label {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-medium);
-  font-weight: 600;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text);
-  background-color: var(--color-primary-highlight-fade);
-  border-radius: 14px;
+  background-color: var(--color-accent-fill);
+  border-radius: var(--radius-sm);
   padding: 4px 16px;
   align-self: flex-start;
-  letter-spacing: -0.5px;
+  letter-spacing: var(--tracking-text);
+  line-height: var(--leading-small);
 }
 
 .post-quote-box {
-  background: linear-gradient(160deg, var(--color-primary-darker99) 0%, var(--color-primary-dark) 100%);
-  border-radius: 14px;
-  padding: 16px 20px;
-  font-weight: 400;
-  box-shadow: var(--shadow-spread) var(--color-button-text-shadow);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: var(--padding-card);
+  font-weight: var(--font-weight-regular);
+  box-shadow: var(--ring-card);
 }
 
 .post-self-start {
@@ -435,12 +387,12 @@ h2.post-heading[id] {
 }
 
 .post-text-title {
-  font-family: var(--font-family-accent);
-  font-size: var(--font-size-h3);
-  font-weight: bold;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-title);
   color: var(--color-text);
-  line-height: 150%;
-  letter-spacing: 1px;
+  line-height: var(--leading-subtitle);
+  letter-spacing: var(--tracking-title);
   width: 100%;
   padding: 0;
   margin: 0 !important;
@@ -452,31 +404,45 @@ h2.post-heading[id] {
 }
 
 .post-code {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-medium);
-  font-weight: 600;
-  letter-spacing: 0px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-text);
   color: var(--color-accent);
-  background-color: var(--color-primary-shadow);
-  border-radius: 6px;
+  background-color: var(--color-accent-fill);
+  border-radius: var(--radius-sm);
   padding: 2px 6px;
   white-space: nowrap;
   text-shadow: none;
+  line-height: var(--leading-small);
 }
 
 .post-code-link {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-medium);
-  font-weight: 600;
-  letter-spacing: 0px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-text);
   color: var(--color-accent);
-  background-color: var(--color-primary-shadow);
-  border-radius: 6px;
+  background-color: var(--color-accent-fill);
+  border-radius: var(--radius-sm);
   padding: 2px 6px;
   text-decoration: underline;
   white-space: nowrap;
   text-shadow: none;
   transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: var(--leading-small);
+}
+
+/* On phones, inline code may wrap (at its spaces, and mid-word only when one word is wider than the line), so a long
+   snippet never pushes the page wider than the screen; the pill repeats on each line */
+@media (max-width: 600px) {
+  .post-code,
+  .post-code-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 }
 
 .post-code-link.bg {
@@ -529,9 +495,9 @@ h2.post-heading[id] {
 .post-references-container {
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 24px;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
 
 
   max-width: var(--max-width-container);
@@ -561,18 +527,18 @@ code[class*="language-"] {
 }
 
 @media (max-width: 720px) {
-  .post-intro-wrapper {
-    flex-direction: column;
-    align-items: center;
-  }
 
-  .post-list-container {
-    width: fit-content;
-  }
 
-  .post-list-container.center {
-    text-align: center;
-  }
+}
+
+/* The coin game's live counter, shown inside a case study: it keeps the game's look, as on /play
+   (its gold, its monospace, its light text; tokens.css, .play-page) */
+.post-section .analytics-container {
+  --color-text: #e2e8f0;
+  --color-accent: var(--color-gold);
+  --color-accent-shadow: var(--color-gold-shadow);
+  --font-family-base: var(--font-family-mono);
+  color: var(--color-text);
 }
 
 /* Provenance Pipeline: tables, results and diagram placeholders */
@@ -581,30 +547,29 @@ code[class*="language-"] {
   border-collapse: separate;
   border-spacing: 0;
   font-family: var(--font-family-accent);
-  font-size: var(--font-size-body);
-  line-height: 150%;
-  letter-spacing: 1px;
-  background: linear-gradient(160deg, var(--color-primary-darker99) 0%, var(--color-primary-dark) 100%);
-  border-radius: var(--radius-md);
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: var(--shadow-spread) var(--color-button-text-shadow);
+  box-shadow: var(--ring-card);
 }
 
 .post-table th {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-body);
-  font-weight: 700;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-text);
+  font-weight: var(--font-weight-bold);
   text-align: left;
-  color: var(--color-accent);
-  text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  color: var(--color-heading);
   padding: 14px 16px;
-  border-bottom: 1px solid var(--color-primary-highlight-fade);
+  border-bottom: 1px solid var(--color-panel-line);
 }
 
 .post-table td {
   vertical-align: top;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--color-primary-highlight-fade);
+  border-bottom: 1px solid var(--color-panel-line);
 }
 
 .post-table tbody tr:last-child td {
@@ -612,15 +577,17 @@ code[class*="language-"] {
 }
 
 .post-table .post-table-key {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   width: 30%;
 }
 
 .post-table-note {
   display: block;
-  font-weight: 400;
-  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-small);
   color: var(--color-text-inactive);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
 }
 
 .post-quote-box.titled {
@@ -633,34 +600,39 @@ code[class*="language-"] {
   margin: 0;
 }
 
+/* The cards share one figure column (subgrid): at least 220px, and as wide as the widest figure block, so a long
+   label ("user-only decisions") never runs into the text and every card's text starts at the same line. */
 .post-results {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(220px, max-content) minmax(0, 1fr);
+  gap: 16px 20px;
   width: 100%;
 }
 
 .post-result-card {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: subgrid;
   gap: 20px;
   align-items: center;
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(160deg, var(--color-primary-darker99) 0%, var(--color-primary-dark) 100%);
-  box-shadow: var(--shadow-spread) var(--color-button-text-shadow);
+  padding: var(--padding-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--ring-card);
 }
 
 .post-result-figure {
   margin: 0;
-  font-family: var(--font-family-base);
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 120%;
+  font-family: var(--font-family-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: var(--leading-title);
   white-space: nowrap;
   text-align: center;
   color: var(--color-accent);
   text-shadow: var(--text-shadow-sm) var(--color-accent-shadow);
+  letter-spacing: var(--tracking-title);
 }
 
 .post-result-body {
@@ -671,26 +643,30 @@ code[class*="language-"] {
 
 .post-result-label {
   margin: 0;
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-small);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   color: var(--color-accent);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-label);
 }
 
 .post-result-text {
   margin: 0;
   font-family: var(--font-family-accent);
-  font-size: var(--font-size-medium);
-  line-height: 150%;
-  letter-spacing: 0.5px;
+  font-size: var(--font-size-text);
+  line-height: var(--leading-text);
+  letter-spacing: var(--tracking-prose);
 }
 
 .post-result-date {
   margin: 0;
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-xsmall);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
   color: var(--color-text-inactive);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
 }
 
 .post-image-placeholder {
@@ -702,29 +678,33 @@ code[class*="language-"] {
   box-sizing: border-box;
   padding: 20px;
   margin-bottom: 10px;
-  border: 2px dashed var(--color-primary-highlight-fade);
-  border-radius: 12px;
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-medium);
+  border: 2px dashed var(--color-panel-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
   text-align: center;
   color: var(--color-text-inactive);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
 }
 
 .nav-button.social.doc-button {
   height: auto;
-  min-height: 44px;
-  padding: 8px 18px;
+  min-height: var(--button-height);
+  padding: 10px 22px;
+  border-radius: 24px;
+  white-space: normal;
 }
 
 .doc-button-text {
-  line-height: 130%;
+  line-height: var(--leading-small);
   text-align: left;
 }
 
 .doc-button-path {
-  font-family: var(--font-family-base);
-  font-weight: 600;
-  letter-spacing: -0.5px;
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-text);
 }
 
 /* One grid for all of a card's figure/label pairs: the figure column fits the widest figure ("1,065"), at least
@@ -744,14 +724,17 @@ code[class*="language-"] {
 
 .post-result-part .post-result-figure {
   display: block;
-  font-size: 1.75rem;
+  font-size: var(--font-size-subtitle);
   text-align: right;
+  line-height: var(--leading-subtitle);
 }
 
 .post-result-part-label {
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-xsmall);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
   color: var(--color-text);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-text);
 }
 
 @media (max-width: 720px) {
@@ -774,7 +757,7 @@ code[class*="language-"] {
 
   .post-table tr {
     padding: 12px 0;
-    border-bottom: 1px solid var(--color-primary-highlight-fade);
+    border-bottom: 1px solid var(--color-panel-line);
   }
 
   .post-table tbody tr:last-child {
@@ -791,32 +774,37 @@ code[class*="language-"] {
   .post-table td::before {
     content: attr(data-label);
     display: block;
-    font-family: var(--font-family-base);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-small);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     color: var(--color-accent);
+    line-height: var(--leading-small);
+    letter-spacing: var(--tracking-label);
   }
 
   .doc-button-path {
     display: block;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-text);
+  }
+
+  .post-results {
+    display: flex;
+    flex-direction: column;
   }
 
   .post-result-card {
     grid-template-columns: 1fr;
     gap: 10px;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--ring-card);
+    padding: var(--padding-card);
   }
 }
 
-/* Provenance Pipeline page: quote boxes, tables and diagrams as dark panels with a light border,
-   matching the page's diagrams. Scoped to the page; other project pages keep the blue gradient. */
-.pp-page .post-quote-box,
-.pp-page .post-table,
-.pp-page .post-result-card {
-  background: var(--color-diagram);
-  border: 1px solid var(--color-panel-border);
-}
-
+/* Provenance Pipeline page: its diagrams keep a light border, like the cards' ring */
 .pp-page .post-table th,
 .pp-page .post-table td {
   border-bottom-color: var(--color-panel-line);
@@ -829,5 +817,271 @@ code[class*="language-"] {
 @media (max-width: 720px) {
   .pp-page .post-table tr {
     border-bottom-color: var(--color-panel-line);
+  }
+}
+
+/* "Other projects" at the end of a case study: the heading as a subtitle on the left, the cards in the page's column */
+.post-references-container > .post-text {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-subtitle);
+  line-height: var(--leading-subtitle);
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--font-weight-title);
+  color: var(--color-heading);
+}
+
+.post-references-container .projects-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 720px) {
+  .post-quote-box,
+  .post-result-card {
+    padding: 20px;
+  }
+}
+
+/* Case studies: the overview card under the title. The project's facts on the left (category, stack and the like,
+   each under a small label); its contents on the right, numbered, with subsections indented under a guide line. */
+.post-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 8px;
+  padding: var(--padding-card);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--ring-card);
+}
+
+/* A paragraph right under the box sits as far from it as the one above (28px): acoelho.dev, JIKO */
+.post-overview + .post-text {
+  margin-top: 8px;
+}
+
+/* The link to /play under a case study's live coin counter */
+.post-play-link {
+  margin-top: 16px;
+}
+
+.post-overview-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 28px;
+  border-right: 1px solid var(--color-line);
+}
+
+.post-overview-facts .post-text {
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.post-overview .text-highlight,
+.post-overview-label {
+  display: block;
+  margin: 0 0 6px 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-tag);
+  line-height: var(--leading-small);
+  letter-spacing: var(--tracking-label);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  color: var(--color-text-inactive);
+}
+
+.post-overview .text-highlight br {
+  display: none;
+}
+
+.post-overview .project-summary-tags.portfolio {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.post-overview-contents {
+  padding-left: 28px;
+}
+
+.post-overview-label {
+  margin-bottom: 8px;
+}
+
+.post-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: contents;
+}
+
+.post-contents-item {
+  counter-increment: contents;
+}
+
+.post-contents-item.sub {
+  counter-increment: none;
+}
+
+.post-contents-link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: var(--font-size-small);
+  line-height: var(--leading-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.post-contents-item:not(.sub) > .post-contents-link::before {
+  content: counter(contents, decimal-leading-zero);
+  flex: 0 0 22px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-tag);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-inactive);
+}
+
+.post-contents-item.sub > .post-contents-link {
+  padding-left: 34px;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.post-contents-item.sub > .post-contents-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  border-left: 1px solid var(--color-line-strong);
+}
+
+/* The project's main actions, at the foot of the facts column */
+/* Case studies on wide screens: the side index (logic/sideIndex.js). The overview card's actions and contents again,
+   in a box in the margin beside the 800px column, that stays in view as the reader scrolls and marks the current
+   section. It shows once the overview card has scrolled away. From 1440px wide the margin fits the box and the
+   widest action ("Technical documentation"); narrower screens keep the floating section buttons instead. */
+.post-side-index {
+  display: none;
+}
+
+@media (min-width: 1440px) {
+  .post-container:has(> .post-side-index) {
+    position: relative;
+  }
+
+  .post-side-index {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 32px);
+    width: min(272px, calc((100vw - var(--max-width-container)) / 2 - 64px));
+  }
+
+  .post-side-index-box {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: calc(100vh - var(--header-height) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--ring-card);
+  }
+
+  .post-side-index-box.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+
+  .motion-ok .post-side-index-box {
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .post-side-index-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Compact, whatever the button (the documentation button's own padding included) */
+  .post-side-index .post-side-index-actions > .cta-button {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: var(--button-height);
+    padding: 4px 8px;
+    gap: 8px;
+    font-size: var(--font-size-tag);
+    white-space: normal;
+  }
+
+  .post-side-index .post-overview-label {
+    margin: 0;
+  }
+
+  .post-side-index .post-contents-link {
+    color: var(--color-text);
+  }
+
+  .post-side-index .post-contents-link.is-current,
+  .post-side-index .post-contents-item:not(.sub) > .post-contents-link.is-current::before {
+    color: var(--color-accent);
+  }
+
+  /* The floating section buttons give way to the side index (the return-to-top button stays) */
+  body:has(.post-side-index) .section-nav-button {
+    display: none !important;
+  }
+}
+
+.post-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.post-overview-actions .doc-button {
+  max-width: 100%;
+}
+
+@media (hover: hover) {
+  .post-contents-link:hover {
+    color: var(--color-accent);
+  }
+}
+
+@media (max-width: 720px) {
+  .post-overview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  .post-overview-facts {
+    padding: 0 0 20px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .post-overview-contents {
+    padding: 20px 0 0 0;
   }
 }
