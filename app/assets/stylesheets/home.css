@@ -433,6 +433,18 @@
   transition: transform 0.15s ease;
 }
 
+/* An outside link's arrow: the project cards' SVG (index.css, .project-card-arrow), in the link's colour. Not the ↗
+   character, which iPhones draw as an emoji. */
+.home-proof-arrow-out {
+  flex-shrink: 0;
+  align-self: center;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (hover: hover) {
   .home-proof-link:hover,
   .home-all-link:hover {
@@ -442,6 +454,10 @@
   .home-proof-link:hover .home-proof-arrow,
   .home-all-link:hover .home-proof-arrow {
     transform: translateX(2px);
+  }
+
+  .home-proof-link:hover .home-proof-arrow-out {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -614,8 +630,9 @@
 
 /* Phones: the loop becomes one column, top to bottom, and its last arrow says "again" */
 @media (max-width: 600px) {
+  /* Close under the header, so the hero's buttons stay in the first screen */
   .home-hero {
-    padding: 56px 20px 56px 20px;
+    padding: 16px 20px 56px 20px;
   }
 
   /* The same size as About's photo on phones (the --photo-size-phone token) */

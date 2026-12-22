@@ -242,7 +242,16 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Alexis Coelho", manifest["name"]
     assert_equal "Alexis Coelho", manifest["short_name"]
     assert_equal I18n.t("meta.description", locale: :en), manifest["description"]
-    assert_equal [ "/icon.png" ], manifest["icons"].map { |icon| icon["src"] }.uniq
+    assert_equal [ "/icon.png?v=2" ], manifest["icons"].map { |icon| icon["src"] }.uniq
+  end
+
+  test "the favicons and the app icon carry one version, in the layout and the manifest, so browsers fetch them again when they change" do
+    get root_url(locale: :en)
+    links = css_select("link[rel=icon], link[rel=apple-touch-icon]").map { |link| link["href"] }
+    assert_equal %w[/favicon.ico?v=2 /favicon.png?v=2 /icon.png?v=2], links
+    get pwa_manifest_url(format: :json)
+    versions = JSON.parse(response.body)["icons"].map { |icon| icon["src"][/v=(\d+)/, 1] }
+    assert_equal links.map { |href| href[/v=(\d+)/, 1] }.uniq, versions.uniq
   end
 
   test "about's hero says what Alexis is looking for, under the photo and bio, once" do
@@ -281,6 +290,12 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       PagesHelper.contact[:email_domain].reverse, 2
     assert_select "a[data-email-user][aria-label=?]", "Email", 1
     assert_select "[data-action=navigate][data-target='#']", 0
+  end
+
+  test "the homepage's outside link (the live demo) uses the cards' SVG arrow, not the arrow character phones draw as an emoji" do
+    get root_url(locale: :en)
+    assert_not_includes response.body, "\u2197"
+    assert_select ".home-proof-link[href=?][target=_blank] svg.home-proof-arrow-out path", "https://provenance.pzlabs.tech"
   end
 
   test "each game page leads to the other game first, and its project list skips the Game Prototypes card" do

@@ -37,6 +37,43 @@ class PhoneLayoutTest < ApplicationSystemTestCase
     page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
   end
 
+  test "on a 390x664 phone (a 6.1-inch iPhone with Safari's bars showing), the homepage's hero buttons fit the first screen" do
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 390, height: 664, deviceScaleFactor: 3, mobile: true)
+    visit root_url(locale: :en)
+    bottom = evaluate_script("[...document.querySelectorAll('.home-hero .cta-button')].pop().getBoundingClientRect().bottom")
+    assert_operator bottom, :<=, 664
+  ensure
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+  end
+
+  test "About's location line keeps room to spare beside the photo, so it stays on one line" do
+    [ 360, 390 ].each do |width|
+      phone(width)
+      visit about_url(locale: :en)
+      spare = evaluate_script(<<~'JS')
+        (() => {
+          const main = document.querySelector('.about-hero-main');
+          const room = document.querySelector('.about-hero-container').getBoundingClientRect().width -
+            main.firstElementChild.getBoundingClientRect().width - parseFloat(getComputedStyle(main).gap);
+          const line = [...document.querySelectorAll('.about-bio-title-container')].pop();
+          const text = line.querySelector('.about-bio-title-text');
+          const probe = document.createElement('span');
+          const style = getComputedStyle(text);
+          probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${style.font};letter-spacing:${style.letterSpacing}`;
+          probe.textContent = text.textContent.trim();
+          document.body.appendChild(probe);
+          const needed = line.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(line).gap) +
+            probe.getBoundingClientRect().width;
+          probe.remove();
+          return room - needed;
+        })()
+      JS
+      assert_operator spare, :>=, 8, "#{width}px: only #{spare.round(1)}px to spare"
+    end
+  ensure
+    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+  end
+
   test "Trofy's demo, a YouTube Short, plays in a vertical player" do
     phone(375)
     visit pages_trofy_url(locale: :en)

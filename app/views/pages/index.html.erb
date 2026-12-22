@@ -98,7 +98,7 @@
             <ul class="home-proof-links">
               <% proofs[area].each do |key, url| %>
                 <% external = url.start_with?("http") %>
-                <li><%= link_to url, class: "home-proof-link", target: ("_blank" if external), rel: ("noopener" if external) do %><%= t(key) %><span class="home-proof-arrow" aria-hidden="true"><%= external ? "↗" : "→" %></span><% end %></li>
+                <li><%= link_to url, class: "home-proof-link", target: ("_blank" if external), rel: ("noopener" if external) do %><%= t(key) %><% if external %><svg class="home-proof-arrow home-proof-arrow-out" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" /></svg><% else %><span class="home-proof-arrow" aria-hidden="true">→</span><% end %><% end %></li>
               <% end %>
             </ul>
           </article>

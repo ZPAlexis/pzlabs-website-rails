@@ -6,6 +6,13 @@
   padding: 80px 20px 8px 20px;
 }
 
+/* Phones: the game's page starts close under the header */
+@media (max-width: 600px) {
+  .play-intro-section {
+    padding-top: 24px;
+  }
+}
+
 .play-intro-container {
   display: flex;
   flex-direction: column;
