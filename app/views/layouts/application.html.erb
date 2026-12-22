@@ -27,10 +27,12 @@
 
     <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <%# The favicon: the pixel-art face (made from about-image.png). /icon.png is the home-screen and app icon. %>
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%# The favicon: the pixel-art face (made from about-image.png). /icon.png is the home-screen and app icon. The ?v=
+        version makes browsers fetch them again when they change (they cache favicons for a long time): raise it with
+        the icons, in the manifest too. v=2: the face turned to look right (2026-12-21). %>
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" sizes="64x64">
+    <link rel="apple-touch-icon" href="/icon.png?v=2">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app %>

@@ -126,6 +126,13 @@
   }
 }
 
+/* Phones: the Projects and Game Prototypes pages start close under the header */
+@media (max-width: 600px) {
+  .about-projects-container.about-projects-container--top {
+    margin-top: 24px;
+  }
+}
+
 .about-projects-title, .about-projects-description {
   text-align: left;
   max-width: 720px;

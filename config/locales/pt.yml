@@ -104,11 +104,11 @@ pt:
     hero:
       bubble: "Oi! Sou o Alexis"
       bubble_lines:
-        - "Espero que goste do que vê!"
         - "Automatizo e resolvo gargalos"
         - "Adoro um bom fluxograma"
-        - "Tem um jogo da moeda no /play"
         - "Confira meus projetos!"
+        - "Espero que goste do que vê!"
+        - "Tem um jogo da moeda no /play"
       title: "GTM Engineer · Revenue Operations"
       value_html: "Construo os sistemas que geram e gerenciam pipeline de receita: <span>arquitetura de CRM</span>, <span>automação de workflows</span> e <span>governança de agentes de IA</span>."
       open_to: "Aberto a vagas de GTM Engineer, RevOps e Sales Ops · Remoto"

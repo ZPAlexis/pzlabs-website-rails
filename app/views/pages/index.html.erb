@@ -98,7 +98,7 @@
             <ul class="home-proof-links">
               <% proofs[area].each do |key, url| %>
                 <% external = url.start_with?("http") %>
-                <li><%= link_to url, class: "home-proof-link", target: ("_blank" if external), rel: ("noopener" if external) do %><%= t(key) %><span class="home-proof-arrow" aria-hidden="true"><%= external ? "↗" : "→" %></span><% end %></li>
+                <li><%= link_to url, class: "home-proof-link", target: ("_blank" if external), rel: ("noopener" if external) do %><%= t(key) %><% if external %><svg class="home-proof-arrow home-proof-arrow-out" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" /></svg><% else %><span class="home-proof-arrow" aria-hidden="true">→</span><% end %><% end %></li>
               <% end %>
             </ul>
           </article>
@@ -117,11 +117,15 @@
         <div class="process-cycle">
         <ol class="process-loop" aria-labelledby="process-title">
           <% %i[review propose implement monitor].each_with_index do |step, i| %>
+            <%# Like the focus cards above (their heading, icon, title and text): the icon beside the title as the first
+                row, the step's number top right %>
             <li class="process-step process-step-<%= i + 1 %>">
               <span class="process-step-number" aria-hidden="true"><%= format("%02d", i + 1) %></span>
-              <%= line_icon(step, class: "process-step-icon") %>
-              <h3 class="process-step-title"><%= t("home.process.#{step}.title") %></h3>
-              <p class="process-step-text"><%= t("home.process.#{step}.text") %></p>
+              <div class="home-focus-heading process-step-heading">
+                <%= line_icon(step, class: "home-focus-icon process-step-icon") %>
+                <h3 class="home-focus-title process-step-title"><%= t("home.process.#{step}.title") %></h3>
+              </div>
+              <p class="home-focus-text process-step-text"><%= t("home.process.#{step}.text") %></p>
             </li>
           <% end %>
         </ol>
@@ -132,9 +136,11 @@
         </svg>
         </div>
         <div class="process-band">
-          <%= line_icon(:document, class: "process-step-icon") %>
-          <h3 class="process-step-title"><%= t('home.process.document.title') %></h3>
-          <p class="process-step-text"><%= t('home.process.document.text') %></p>
+          <div class="home-focus-heading process-step-heading">
+            <%= line_icon(:document, class: "home-focus-icon process-step-icon") %>
+            <h3 class="home-focus-title process-step-title"><%= t('home.process.document.title') %></h3>
+          </div>
+          <p class="home-focus-text process-step-text"><%= t('home.process.document.text') %></p>
         </div>
       </div>
     </div>

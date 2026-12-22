@@ -482,11 +482,13 @@
    350px wide, where they would no longer fit, do they step down. */
 @media (max-width: 600px) {
   .about-hero-section {
-    padding-top: 48px;
+    padding-top: 24px;
   }
 
+  /* 12px between the photo and the bio, so "São Paulo, Brazil" keeps a few pixels to spare on one line (the photo
+     takes all the rest of the width: the --photo-size-phone token) */
   .about-hero-main {
-    gap: 20px;
+    gap: 12px;
   }
 
   .about-hero-image-container {
@@ -505,7 +507,7 @@
 
 @media (max-width: 360px) {
   .about-hero-main {
-    gap: 16px;
+    gap: 10px;
   }
 }
 
