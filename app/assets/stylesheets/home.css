@@ -491,53 +491,28 @@
 .process-step-3 { grid-area: s3; }
 .process-step-4 { grid-area: s4; }
 
+/* The steps and the Document band are cards like the focus cards above: the same padding and gaps, and the same
+   heading (icon beside the title), title and text (their .home-focus-* classes) */
 .process-step,
 .process-band {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px;
+  gap: 14px;
+  padding: var(--padding-card);
   background-color: var(--color-surface);
   border-radius: var(--radius-card);
   box-shadow: var(--ring-card);
 }
 
-/* Each step's icon, top right, opposite its number: thin blue lines, like the loop icon */
-.process-step-icon {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
+/* Each step's number, its first row (top left), close above the icon and title (8px: the card's 14px gap, less 6) */
 .process-step-number {
+  margin-bottom: -6px;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-tag);
   line-height: var(--leading-small);
   letter-spacing: var(--tracking-label);
   color: var(--color-accent);
-}
-
-.process-step-title {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-text);
-  line-height: var(--leading-text);
-  letter-spacing: var(--tracking-title);
-  font-weight: var(--font-weight-title);
-  color: var(--color-heading);
-}
-
-.process-step-text {
-  font-size: var(--font-size-small);
-  line-height: var(--leading-small);
-  letter-spacing: var(--tracking-text);
-  color: var(--color-text);
 }
 
 /* The arrows between the steps, in the gaps: right, down, left, up */
@@ -575,22 +550,13 @@
 }
 
 /* Document: under the whole loop, as the base every step stands on: its title on top, the text below, like the steps.
-   Its dashed line sits where the cards draw their thin ring (4px out from the box), so every box's outer edge
-   lines up. */
+   Its dashed line is 2px (a dash grows with the line's width: at 1px they're specks) and ends where the cards' thin
+   ring ends (5px out from the box), so every box's outer edge lines up. */
 .process-band {
   background-color: transparent;
   box-shadow: none;
-  outline: 1px dashed var(--color-line-strong);
-  outline-offset: 4px;
-}
-
-/* Room for Document's icon, top right like the steps', level with the title (its first row) */
-.process-band {
-  padding-right: 60px;
-}
-
-.process-band .process-step-icon {
-  top: 25px;
+  outline: 2px dashed rgba(255, 255, 255, 0.28);
+  outline-offset: 3px;
 }
 
 /* 6. Selected work: the project cards in the page's column, then "All projects" */

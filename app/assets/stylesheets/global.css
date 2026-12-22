@@ -143,3 +143,22 @@ html {
     transition-delay: 0s !important;
   }
 }
+
+/* Inside cards (on --color-surface), the grey text is a step lighter and a touch heavier than on the page, so it reads
+   on dimmed phone screens: 8.5:1 against the card, while white titles stay well above it (15.6:1). The variables are
+   redefined, so rules that name them follow; color and weight are set here too, for text that only inherits them. */
+.home-focus-card,
+.process-step,
+.process-band,
+.project-container,
+.about-skills-card,
+.post-overview,
+.post-side-index-box,
+.post-quote-box,
+.post-table,
+.post-result-card {
+  --color-text: #bcc0c6;
+  --font-weight-regular: 400;
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}

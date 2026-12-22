@@ -370,6 +370,10 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".process-band svg.process-step-icon", 1
     assert_select ".process-loop .process-step-title", text: "Review"
     assert_select ".process-band .process-step-title", "Document"
+    # Built like the focus cards (the icon beside the title, then the text), with the step's number as the first row
+    assert_select ".process-step > .process-step-number:first-child + .home-focus-heading.process-step-heading > svg.home-focus-icon + h3.home-focus-title", 4
+    assert_select ".process-step > .process-step-heading + p.home-focus-text.process-step-text", 4
+    assert_select ".process-band > .home-focus-heading > svg.home-focus-icon + h3.home-focus-title", 1
 
     assert_select ".home-section .project-container", 3
     assert_select ".home-section .project-container:nth-child(1) .project-title-text", "Provenance Pipeline"

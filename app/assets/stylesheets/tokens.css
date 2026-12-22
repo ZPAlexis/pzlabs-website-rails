@@ -1,7 +1,8 @@
 :root {
   /* Neutrals: the site stays dark, with neutral greys */
   --color-background: #0c0d0f;
-  --color-surface: #1c1e21;
+  /* Cards a touch lighter than the page, for phones with the brightness turned down (contrast 1.25:1) */
+  --color-surface: #212428;
   --color-line: #ffffff1f;
   --color-line-strong: #ffffff33;
 
@@ -115,9 +116,9 @@
      an 18px radius and generous padding */
   --radius-card: 18px;
   --padding-card: 24px;
-  --ring-card: 0 0 0 4px var(--color-background), 0 0 0 5px rgba(255, 255, 255, 0.1);
-  --ring-card-hover: 0 0 0 4px var(--color-background), 0 0 0 5px rgba(255, 255, 255, 0.22);
-  --color-surface-hover: #222428;
+  --ring-card: 0 0 0 4px var(--color-background), 0 0 0 5px rgba(255, 255, 255, 0.16);
+  --ring-card-hover: 0 0 0 4px var(--color-background), 0 0 0 5px rgba(255, 255, 255, 0.28);
+  --color-surface-hover: #272a2f;
 
   /* Buttons: pills; circles when they hold only an icon */
   --button-height: 40px;
